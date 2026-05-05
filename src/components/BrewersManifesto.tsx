@@ -16,10 +16,10 @@ export default function BrewersManifesto() {
           >
             <span className="section-tag">Origin Story</span>
             <h2 className="section-title">A Labor of Love</h2>
-            <p className="text-body">
+            <p className="text-body readable-block">
               Te Kombucha started in a small kitchen with a single glass jar and a curiosity for the "living brew." What began as a personal ritual to find balance in a busy city evolved into a partnership dedicated to the search for the perfect fizz and the purest botanicals.
             </p>
-            <p className="text-body">
+            <p className="text-body readable-block">
               Every bottle is a culmination of collective trial, error, and patience. We don't believe in shortcuts—just organic tea, raw sugar, and time.
             </p>
             <div className="manifesto-signature">

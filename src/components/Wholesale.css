@@ -8,17 +8,21 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2xl);
   align-items: center;
+  justify-items: center;
 }
 
 .wholesale-content {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-md);
+  text-align: center;
 }
 
 .wholesale-features {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
 }
@@ -39,7 +43,7 @@
 /* Partner Gate Card */
 .wholesale-gate {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 .gate-card {

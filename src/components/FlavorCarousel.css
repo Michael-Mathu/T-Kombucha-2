@@ -129,7 +129,9 @@
   padding: var(--space-md);
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-xs);
+  text-align: center;
 }
 
 .card-name {
@@ -152,7 +154,7 @@
 .variant-selector {
   display: flex;
   gap: 8px;
-  margin: var(--space-xs) 0;
+  margin: var(--space-xs) auto;
   background: var(--border-subtle);
   padding: 4px;
   border-radius: 12px;
@@ -179,10 +181,13 @@
 .card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-sm);
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
   border-top: 1px solid var(--border-subtle);
+  width: 100%;
 }
 
 .card-price {

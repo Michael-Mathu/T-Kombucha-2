@@ -125,7 +125,7 @@ export default function EventCalendarPage() {
           >
             <span className="section-tag">Community</span>
             <h1 className="page-title">Event Calendar</h1>
-            <p className="page-subtitle">Secure your spot at our upcoming pop-ups, exclusive tastings, and city stands.</p>
+            <p className="page-subtitle readable-block">Secure your spot at our upcoming pop-ups, exclusive tastings, and city stands.</p>
           </motion.div>
         </header>
 
