@@ -7,6 +7,12 @@
   --accent: var(--brew-copper);
   --logo-invert: 0;
   
+  /* Semantic Surfaces & Borders */
+  --surface: #FFFFFF;
+  --surface-frosted: rgba(249, 249, 245, 0.7);
+  --border-subtle: rgba(30, 47, 43, 0.08);
+  --shadow-subtle: rgba(30, 47, 43, 0.08);
+  
   /* Spacing Scale */
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -37,6 +43,11 @@
   --ferment-glow: #7BBF96;
   --bubble-alpha: 0.1;
   --logo-invert: 1;
+  
+  --surface: #16221F;
+  --surface-frosted: rgba(22, 34, 31, 0.7);
+  --border-subtle: rgba(249, 249, 245, 0.1);
+  --shadow-subtle: rgba(0, 0, 0, 0.4);
 }
 
 * {
@@ -110,8 +121,8 @@ button:active {
 /* Glassmorphism / Frosted Glass */
 .frosted {
   backdrop-filter: blur(12px);
-  background: rgba(249, 249, 245, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--surface-frosted);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Layout Utilities */

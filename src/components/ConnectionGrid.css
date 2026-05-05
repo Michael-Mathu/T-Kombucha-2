@@ -12,9 +12,8 @@
 /* Main Card */
 .connection-card.main-card {
   padding: var(--space-xl);
-  border-radius: 32px;
-  background: rgba(163, 228, 188, 0.05);
-  border: 1px solid rgba(163, 228, 188, 0.1);
+  background: var(--surface-frosted);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
 }
@@ -74,7 +73,7 @@
 
 .btn-wa:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(30, 47, 43, 0.15);
+  box-shadow: 0 10px 25px var(--shadow-subtle);
 }
 
 /* Social Subgrid */
@@ -91,16 +90,15 @@
   padding: var(--space-md);
   border-radius: 20px;
   text-decoration: none;
-  color: var(--effervescent-dark);
-  background: rgba(30, 47, 43, 0.02);
-  border: 1px solid rgba(30, 47, 43, 0.05);
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   transition: all 0.3s ease;
 }
 
 .social-card:hover {
-  background: white;
+  background: var(--surface);
   transform: translateX(8px);
-  box-shadow: 0 10px 30px rgba(30, 47, 43, 0.05);
+  box-shadow: 0 10px 30px var(--shadow-subtle);
   border-color: var(--ferment-glow);
 }
 
@@ -108,12 +106,12 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: white;
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--brew-copper);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 12px var(--shadow-subtle);
 }
 
 .s-info h4 {

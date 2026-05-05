@@ -45,10 +45,10 @@
 }
 
 .te-event-card-v2 {
-  background: white;
+  background: var(--surface);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(30, 47, 43, 0.05);
+  box-shadow: 0 20px 50px var(--shadow-subtle);
   display: flex;
   flex-direction: column;
   transition: transform 0.4s var(--ease-liquid);
@@ -60,7 +60,7 @@
 
 .te-media-wrapper {
   aspect-ratio: 4 / 5;
-  background: #f0f0f0;
+  background: var(--border-subtle);
   overflow: hidden;
 }
 
@@ -72,7 +72,7 @@
 
 .te-event-info {
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--surface-frosted);
   backdrop-filter: blur(8px);
 }
 
@@ -119,6 +119,6 @@
 }
 
 .te-join-button:hover {
-  background: #2a413c;
+  opacity: 0.9;
   transform: scale(0.98);
 }

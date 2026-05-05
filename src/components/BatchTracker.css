@@ -17,9 +17,9 @@
 
 .brew-card {
   padding: var(--space-lg);
-  background: white;
+  background: var(--surface);
   border-radius: 24px;
-  border: 1px solid rgba(30, 47, 43, 0.05);
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -28,7 +28,7 @@
 
 .brew-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(30, 47, 43, 0.05);
+  box-shadow: 0 10px 30px var(--shadow-subtle);
 }
 
 .brew-card-header {
