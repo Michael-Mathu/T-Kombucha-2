@@ -22,7 +22,7 @@ export default function PartnershipPage() {
             className="header-content"
           >
             <span className="section-tag">Network</span>
-            <h1 className="page-title">future supplier / distributor</h1>
+            <h1 className="page-title">Future Supplier / Distributor</h1>
             <p className="page-subtitle">Collaborate with the brew alchemists. For stockists, events, and community projects.</p>
           </motion.div>
         </header>

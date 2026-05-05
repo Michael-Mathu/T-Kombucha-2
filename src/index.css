@@ -10,6 +10,8 @@
   /* Semantic Surfaces & Borders */
   --surface: #FFFFFF;
   --surface-frosted: rgba(249, 249, 245, 0.7);
+  --surface-inverse: #1E2F2B;
+  --text-inverse: #F9F9F5;
   --border-subtle: rgba(30, 47, 43, 0.08);
   --shadow-subtle: rgba(30, 47, 43, 0.08);
   
@@ -46,6 +48,8 @@
   
   --surface: #16221F;
   --surface-frosted: rgba(22, 34, 31, 0.7);
+  --surface-inverse: #16221F;
+  --text-inverse: #F9F9F5;
   --border-subtle: rgba(249, 249, 245, 0.1);
   --shadow-subtle: rgba(0, 0, 0, 0.4);
 }
