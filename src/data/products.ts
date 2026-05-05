@@ -22,6 +22,12 @@ export interface ProductSKU {
     totalBottles: number;
   };
   variants: ProductVariant[];
+  wholesale?: {
+    case12Price: number;
+    case6Price: number;
+    kegAvailable: boolean;
+    moq: number;
+  };
 }
 
 export const PRODUCTS: ProductSKU[] = [
@@ -44,7 +50,13 @@ export const PRODUCTS: ProductSKU[] = [
     variants: [
       { id: 'hibiscus-strawberry-500ml', packSize: '500ml', price: 250, inventoryCount: 25 },
       { id: 'hibiscus-strawberry-6pk', packSize: '6pk', price: 1200, inventoryCount: 15 },
-    ]
+    ],
+    wholesale: {
+      case12Price: 2400,
+      case6Price: 1600,
+      kegAvailable: false,
+      moq: 2
+    }
   },
   {
     id: 'mango-basil',
@@ -65,7 +77,13 @@ export const PRODUCTS: ProductSKU[] = [
     variants: [
       { id: 'mango-basil-500ml', packSize: '500ml', price: 250, inventoryCount: 40 },
       { id: 'mango-basil-6pk', packSize: '6pk', price: 1200, inventoryCount: 20 },
-    ]
+    ],
+    wholesale: {
+      case12Price: 2400,
+      case6Price: 1600,
+      kegAvailable: true,
+      moq: 2
+    }
   },
   {
     id: 'lemon-ginger',
@@ -86,7 +104,13 @@ export const PRODUCTS: ProductSKU[] = [
     variants: [
       { id: 'lemon-ginger-500ml', packSize: '500ml', price: 250, inventoryCount: 55 },
       { id: 'lemon-ginger-6pk', packSize: '6pk', price: 1200, inventoryCount: 30 },
-    ]
+    ],
+    wholesale: {
+      case12Price: 2400,
+      case6Price: 1600,
+      kegAvailable: true,
+      moq: 2
+    }
   }
 ];
 

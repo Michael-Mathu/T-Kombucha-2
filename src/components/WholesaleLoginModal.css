@@ -1,0 +1,137 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 47, 43, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-xl);
+  border-radius: 32px;
+  background: var(--surface-frosted);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.login-header {
+  margin-bottom: var(--space-xl);
+}
+
+.lock-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--border-subtle);
+  color: var(--brew-copper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-md);
+}
+
+.login-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.login-header p {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.login-form input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: var(--ferment-glow);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(163, 228, 188, 0.1);
+}
+
+.login-form input.error {
+  border-color: #FF6B6B;
+}
+
+.error-text {
+  display: block;
+  font-size: 0.8rem;
+  color: #FF6B6B;
+  margin-top: 8px;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--effervescent-dark);
+  color: var(--base);
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

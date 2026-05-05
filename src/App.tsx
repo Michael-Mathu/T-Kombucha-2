@@ -15,6 +15,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 const EventCalendarPage = React.lazy(() => import('./components/EventCalendarPage'));
 const AboutPage = React.lazy(() => import('./components/AboutPage'));
 const PartnershipPage = React.lazy(() => import('./components/PartnershipPage'));
+const Wholesale = React.lazy(() => import('./components/Wholesale'));
 const PrivacyPage = React.lazy(() => import('./components/PrivacyPage'));
 const TermsPage = React.lazy(() => import('./components/TermsPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
@@ -72,6 +73,7 @@ function App() {
                 <Route path="/events" element={<EventCalendarPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/partnership" element={<PartnershipPage />} />
+                <Route path="/wholesale" element={<Wholesale />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="*" element={<NotFoundPage />} />

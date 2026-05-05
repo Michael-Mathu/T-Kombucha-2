@@ -9,8 +9,8 @@ const NAV_LINKS = [
   { label: 'Shop', href: '/#shop' },
   { label: 'Batches', href: '/#batches' },
   { label: 'Our Story', href: '/about' },
-  { label: 'Partnership', href: '/partnership' },
-  { label: 'Wholesale', href: '/#wholesale' },
+  { label: 'Wholesale', href: '/partnership' },
+  { label: 'Events', href: '/events' },
 ];
 
 interface NavProps {
