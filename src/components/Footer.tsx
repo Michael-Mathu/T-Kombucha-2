@@ -9,9 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <span className="logo-te">Té</span>
-              <span className="logo-dot">·</span>
-              <span className="logo-kombucha">Kombucha</span>
+              <img src="/logo.png" alt="Té Kombucha" className="brand-logo" />
             </Link>
             <p className="footer-tagline">
               Raw culture. No shortcuts.

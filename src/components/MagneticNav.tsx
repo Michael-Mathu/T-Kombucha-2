@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, Sun, Moon } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import './MagneticNav.css';
 
@@ -13,7 +13,12 @@ const NAV_LINKS = [
   { label: 'Wholesale', href: '/#wholesale' },
 ];
 
-export default function MagneticNav() {
+interface NavProps {
+  theme?: string;
+  toggleTheme?: () => void;
+}
+
+export default function MagneticNav({ theme, toggleTheme }: NavProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const cartCount = useCartStore((s) => s.cartCount());
@@ -34,9 +39,7 @@ export default function MagneticNav() {
     >
       <div className="nav-inner">
         <Link to="/" className="nav-logo">
-          <span className="logo-te">Té</span>
-          <span className="logo-dot">·</span>
-          <span className="logo-kombucha">Kombucha</span>
+          <img src="/logo.png" alt="Té Kombucha" className="brand-logo" />
         </Link>
 
         <nav className="nav-links-desktop">
@@ -48,6 +51,14 @@ export default function MagneticNav() {
         </nav>
 
         <div className="nav-actions">
+          <button 
+            className="theme-toggle" 
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+          >
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+
           <button className="cart-trigger" onClick={toggleCart} aria-label="Open cart">
             <ShoppingBag size={20} strokeWidth={1.5} />
             {cartCount > 0 && (

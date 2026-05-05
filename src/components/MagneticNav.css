@@ -28,13 +28,15 @@
 /* Logo */
 .nav-logo {
   text-decoration: none;
-  color: var(--effervescent-dark);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
   display: flex;
   align-items: center;
-  gap: 2px;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  filter: invert(var(--logo-invert, 0));
+  transition: filter var(--duration-smooth) var(--ease-liquid);
 }
 
 .logo-dot {
@@ -90,7 +92,7 @@
   gap: var(--space-sm);
 }
 
-.cart-trigger {
+.theme-toggle, .cart-trigger {
   position: relative;
   display: flex;
   align-items: center;
@@ -102,7 +104,7 @@
   transition: background var(--duration-smooth) var(--ease-liquid);
 }
 
-.cart-trigger:hover {
+.theme-toggle:hover, .cart-trigger:hover {
   background: rgba(163, 228, 188, 0.15);
 }
 

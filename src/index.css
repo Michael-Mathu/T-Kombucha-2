@@ -5,6 +5,7 @@
   --ferment-glow: #A3E4BC;
   --effervescent-dark: #1E2F2B;
   --accent: var(--brew-copper);
+  --logo-invert: 0;
   
   /* Spacing Scale */
   --space-2xs: 4px;
@@ -29,6 +30,15 @@
   --bubble-transition: 0.6s var(--ease-liquid);
 }
 
+[data-theme='dark'] {
+  --base: #0F1614;
+  --effervescent-dark: #F9F9F5;
+  --brew-copper: #D4B59A;
+  --ferment-glow: #7BBF96;
+  --bubble-alpha: 0.1;
+  --logo-invert: 1;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -47,6 +57,8 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   line-height: 1.5;
+  transition: background-color var(--duration-smooth) var(--ease-liquid),
+              color var(--duration-smooth) var(--ease-liquid);
 }
 
 .app-shell {

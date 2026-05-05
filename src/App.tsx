@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MagneticNav from './components/MagneticNav';
 import HeroLiquidCanvas from './components/HeroLiquidCanvas';
@@ -28,12 +28,27 @@ function PageLoader() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('te-theme') || 'light';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('te-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
   return (
     <ErrorBoundary>
       <Router>
         <div className="app-shell">
           <EffervescenceCanvas />
-          <MagneticNav />
+                    <MagneticNav theme={theme} toggleTheme={toggleTheme} />
           <main>
             <Suspense fallback={<PageLoader />}>
               <Routes>
