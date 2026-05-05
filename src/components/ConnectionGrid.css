@@ -90,6 +90,7 @@
   padding: var(--space-md);
   border-radius: 20px;
   text-decoration: none;
+  color: var(--effervescent-dark);
   background: var(--border-subtle);
   border: 1px solid var(--border-subtle);
   transition: all 0.3s ease;
