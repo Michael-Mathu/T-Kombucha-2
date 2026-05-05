@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, ArrowRight, ChevronLeft } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
@@ -14,16 +15,16 @@ export default function CartDrawerSmooth() {
   const clearCart = useCartStore((s) => s.clearCart);
   const cartTotal = useCartStore((s) => s.cartTotal());
 
-  const [view, setView] = React.useState<'CART' | 'CHECKOUT'>('CART');
+  const [view, setView] = useState<'CART' | 'CHECKOUT'>('CART');
 
   // Reset view when drawer closes
-  React.useEffect(() => {
+  useEffect(() => {
     if (!isOpen) {
       setTimeout(() => setView('CART'), 300);
     }
   }, [isOpen]);
 
-  const handlePaymentSuccess = (receipt: string) => {
+  const handlePaymentSuccess = () => {
     // Optionally show a success animation before closing
     setTimeout(() => {
       clearCart();
