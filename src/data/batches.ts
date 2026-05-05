@@ -10,6 +10,7 @@ export interface Batch {
   meetup: {
     location: string;
     date: string;
+    isoDate: string;
     link: string;
   };
 }
@@ -27,6 +28,7 @@ export const BATCHES: Batch[] = [
     meetup: {
       location: 'The Garden Studio, Nairobi',
       date: 'May 15th, 6:00 PM',
+      isoDate: '2026-05-15T18:00:00',
       link: '#'
     }
   },
@@ -42,6 +44,7 @@ export const BATCHES: Batch[] = [
     meetup: {
       location: 'Urban Coffee, Westlands',
       date: 'May 22nd, 5:30 PM',
+      isoDate: '2026-05-22T17:30:00',
       link: '#'
     }
   },
@@ -57,6 +60,7 @@ export const BATCHES: Batch[] = [
     meetup: {
       location: 'Lavington Mall Rooftop',
       date: 'May 10th, 4:00 PM',
+      isoDate: '2026-05-10T16:00:00',
       link: '#'
     }
   }

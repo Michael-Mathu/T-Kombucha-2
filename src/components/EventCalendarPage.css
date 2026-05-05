@@ -1,124 +1,286 @@
 .event-page {
   padding-top: 120px;
-  padding-bottom: var(--space-2xl);
-  background: var(--base);
   min-height: 100vh;
-  min-height: 100dvh;
+  background: var(--base);
 }
 
 .page-header {
   margin-bottom: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--effervescent-dark);
+  gap: 4px;
+  color: var(--brew-copper);
   text-decoration: none;
+  font-weight: 500;
   font-size: 0.9rem;
-  opacity: 0.6;
-  margin-bottom: 32px;
+  margin-bottom: var(--space-md);
   transition: opacity 0.3s ease;
 }
 
 .back-link:hover {
-  opacity: 1;
+  opacity: 0.8;
+}
+
+.header-content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--brew-copper);
+  margin-bottom: var(--space-sm);
+  display: block;
+  font-weight: 600;
 }
 
 .page-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 500;
-  margin: 12px 0;
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--effervescent-dark);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+  text-transform: capitalize;
 }
 
 .page-subtitle {
   font-size: 1.1rem;
+  color: var(--effervescent-dark);
   opacity: 0.7;
-  max-width: 50ch;
+  line-height: 1.6;
 }
 
-.event-grid-v2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: var(--space-lg);
-}
-
-.te-event-card-v2 {
-  background: var(--surface);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px var(--shadow-subtle);
+/* Timeline Layout */
+.event-timeline {
   display: flex;
   flex-direction: column;
-  transition: transform 0.4s var(--ease-liquid);
+  gap: var(--space-lg);
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: var(--space-2xl);
 }
 
-.te-event-card-v2:hover {
-  transform: translateY(-10px);
+.month-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
-.te-media-wrapper {
-  aspect-ratio: 4 / 5;
-  background: var(--border-subtle);
+.month-header {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--effervescent-dark);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+/* Ticket Card Design */
+.ticket-card {
+  display: flex;
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  border-radius: 16px;
   overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px var(--shadow-subtle);
+  transition: transform var(--duration-smooth) var(--ease-liquid);
 }
 
-.te-event-thumbnail, .te-event-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.ticket-card:hover {
+  transform: translateY(-4px);
 }
 
-.te-event-info {
-  padding: 2rem;
-  background: var(--surface-frosted);
-  backdrop-filter: blur(8px);
+/* The perforated edge effect */
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 120px;
+  width: 2px;
+  background-image: linear-gradient(to bottom, var(--border-subtle) 50%, transparent 50%);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
 }
 
-.te-batch-label {
-  font-size: 0.75rem;
+/* Left side: Date Block */
+.ticket-date {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: rgba(0,0,0,0.15); /* Slight darkening for the stub */
+  flex-shrink: 0;
+}
+
+.t-month {
+  font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--brew-copper);
   font-weight: 600;
 }
 
-.te-event-title {
-  font-size: 1.5rem;
-  margin: 8px 0 20px;
+.t-day {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 4px 0;
 }
 
-.te-event-details {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-
-.te-detail-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.95rem;
+.t-time {
+  font-size: 0.8rem;
   opacity: 0.7;
 }
 
-.te-join-button {
-  width: 100%;
-  padding: 16px;
-  background: var(--effervescent-dark);
-  color: var(--base);
-  border-radius: 14px;
-  font-weight: 600;
+/* Right side: Event Details */
+.ticket-body {
+  flex: 1;
+  padding: var(--space-md) var(--space-lg);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: all 0.3s ease;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.te-join-button:hover {
-  opacity: 0.9;
-  transform: scale(0.98);
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.t-batch {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ferment-glow);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ticket-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ticket-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-inverse);
+  opacity: 0.8;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.ticket-location:hover {
+  opacity: 1;
+  color: var(--brew-copper);
+}
+
+.ticket-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.btn-rsvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--ferment-glow);
+  color: #1E2F2B;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-rsvp:hover {
+  transform: translateY(-2px);
+}
+
+.btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-inverse);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-calendar:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.2rem;
+  }
+  
+  .ticket-card {
+    flex-direction: column;
+  }
+  
+  .ticket-card::after {
+    top: 80px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background-image: linear-gradient(to right, var(--border-subtle) 50%, transparent 50%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+  }
+  
+  .ticket-date {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: var(--space-sm) var(--space-md);
+  }
+  
+  .t-month { font-size: 0.8rem; }
+  .t-day { font-size: 1.5rem; margin: 0; }
+  
+  .ticket-body {
+    padding: var(--space-md);
+  }
+  
+  .ticket-actions {
+    flex-direction: column;
+  }
+  
+  .btn-rsvp, .btn-calendar {
+    width: 100%;
+    justify-content: center;
+  }
 }
