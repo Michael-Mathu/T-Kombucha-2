@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, type ProductSKU, type ProductVariant } from '../data/products';
 import { useCartStore } from '../store/useCartStore';
 import { useFlavorStore, type Flavor } from '../store/useFlavorStore';
 import { LiquidRipple } from './LiquidRipple';
+import { usePageTitle } from '../utils/usePageTitle';
 import './FlavorCarousel.css';
 
 export default function FlavorCarousel() {
+  usePageTitle();
   const scrollRef = useRef<HTMLDivElement>(null);
   const addItem = useCartStore((s) => s.addItem);
   const setActiveFlavor = useFlavorStore((s) => s.setActiveFlavor);
@@ -39,7 +41,14 @@ export default function FlavorCarousel() {
   );
 }
 
-function FlavorCard({ product, index, addItem, setActiveFlavor }: any) {
+interface FlavorCardProps {
+  product: ProductSKU;
+  index: number;
+  addItem: (product: ProductSKU, variant: ProductVariant) => void;
+  setActiveFlavor: (flavor: Flavor) => void;
+}
+
+function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProps) {
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const variant = product.variants[selectedVariantIdx];
 
@@ -80,11 +89,12 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: any) {
         <p className="card-taste">{product.description.taste}</p>
         
         <div className="variant-selector">
-          {product.variants.map((v: any, idx: number) => (
+          {product.variants.map((v: ProductVariant, idx: number) => (
             <button 
               key={v.id}
               className={`variant-btn ${selectedVariantIdx === idx ? 'active' : ''}`}
               onClick={() => setSelectedVariantIdx(idx)}
+              aria-label={`Select ${v.packSize}`}
             >
               {v.packSize}
             </button>
@@ -110,3 +120,4 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: any) {
     </motion.article>
   );
 }
+

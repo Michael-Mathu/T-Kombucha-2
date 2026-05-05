@@ -1,22 +1,15 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
 import { MapPin, Clock, ExternalLink, ChevronLeft } from 'lucide-react';
 import { BATCHES, type Batch } from '../data/batches';
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../utils/usePageTitle';
+import { useIsMobile } from '../utils/useIsMobile';
 import './EventCalendarPage.css';
 
 function EventCard({ batch, index }: { batch: Batch; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const isMobile = useIsMobile();
 
   return (
     <motion.div 
@@ -74,6 +67,7 @@ function EventCard({ batch, index }: { batch: Batch; index: number }) {
 }
 
 export default function EventCalendarPage() {
+  usePageTitle('Event Calendar');
   return (
     <div className="event-page">
       <div className="container">

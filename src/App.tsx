@@ -1,3 +1,4 @@
+import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MagneticNav from './components/MagneticNav';
 import HeroLiquidCanvas from './components/HeroLiquidCanvas';
@@ -7,45 +8,66 @@ import BatchTracker from './components/BatchTracker';
 import Wholesale from './components/Wholesale';
 import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';
-import EventCalendarPage from './components/EventCalendarPage';
 import EffervescenceCanvas from './components/EffervescenceCanvas';
-import AboutPage from './components/AboutPage';
-import PartnershipPage from './components/PartnershipPage';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+/* Lazy-loaded sub-pages — only fetched when the route is visited */
+const EventCalendarPage = React.lazy(() => import('./components/EventCalendarPage'));
+const AboutPage = React.lazy(() => import('./components/AboutPage'));
+const PartnershipPage = React.lazy(() => import('./components/PartnershipPage'));
+const PrivacyPage = React.lazy(() => import('./components/PrivacyPage'));
+const TermsPage = React.lazy(() => import('./components/TermsPage'));
+const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
+
+function PageLoader() {
+  return (
+    <div style={{ padding: '6rem 2rem', textAlign: 'center', opacity: 0.4 }}>
+      Loading…
+    </div>
+  );
+}
 
 function App() {
   return (
-    <Router>
-      <div className="app-shell">
-        <EffervescenceCanvas />
-        <MagneticNav />
-        <main>
-          <Routes>
-            <Route path="/" element={
-              <>
-                <HeroLiquidCanvas />
-                <section className="reveal-section">
-                  <FlavorCarousel />
-                </section>
-                <section className="reveal-section">
-                  <BatchTracker />
-                </section>
-                <section className="reveal-section">
-                  <LivingBrew />
-                </section>
-                <section className="reveal-section">
-                  <Wholesale />
-                </section>
-              </>
-            } />
-            <Route path="/events" element={<EventCalendarPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/partnership" element={<PartnershipPage />} />
-          </Routes>
-        </main>
-        <Footer />
-        <CartDrawerSmooth />
-      </div>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <div className="app-shell">
+          <EffervescenceCanvas />
+          <MagneticNav />
+          <main>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={
+                  <>
+                    <HeroLiquidCanvas />
+                    <section className="reveal-section">
+                      <FlavorCarousel />
+                    </section>
+                    <section className="reveal-section">
+                      <BatchTracker />
+                    </section>
+                    <section className="reveal-section">
+                      <LivingBrew />
+                    </section>
+                    <section className="reveal-section">
+                      <Wholesale />
+                    </section>
+                  </>
+                } />
+                <Route path="/events" element={<EventCalendarPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/partnership" element={<PartnershipPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+          <CartDrawerSmooth />
+        </div>
+      </Router>
+    </ErrorBoundary>
   );
 }
 

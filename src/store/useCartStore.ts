@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-
+import type { ProductSKU, ProductVariant } from '../data/products';
 import { triggerHaptic } from '../utils/haptics';
 
 export interface CartItem {
@@ -17,7 +17,7 @@ interface CartState {
   orderMode: 'self-checkout' | 'pos-terminal';
   
   // Actions
-  addItem: (product: any, variant: any) => void;
+  addItem: (product: ProductSKU, variant: ProductVariant) => void;
   removeItem: (itemId: string) => void;
   incrementQty: (itemId: string) => void;
   decrementQty: (itemId: string) => void;

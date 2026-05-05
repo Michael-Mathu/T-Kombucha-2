@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion';
 import { MessageCircle, Mail, Camera, Music, ChevronLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BRAND } from '../data/brand';
+import { usePageTitle } from '../utils/usePageTitle';
 import './PartnershipPage.css';
 
 export default function PartnershipPage() {
-  const WHATSAPP_LINK = 'https://wa.me/254783941509';
-  const INSTAGRAM_LINK = 'https://www.instagram.com/te_kombucha254?igsh=a200cWh4dWxleGNx';
-  const TIKTOK_LINK = 'https://www.tiktok.com/@te_kombucha254?_r=1&_t=ZS-965Mx8DIrPb';
-  const EMAIL = 'thebrewalchemists@gmail.com';
+  usePageTitle('Partnership');
 
   return (
     <div className="partnership-page">
@@ -41,7 +40,7 @@ export default function PartnershipPage() {
               <h2>Direct Connection</h2>
             </div>
             <p>Our WhatsApp concierge is open for wholesale inquiries, bulk orders, and real-time support.</p>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="wa-button">
+            <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="wa-button">
               Chat on WhatsApp
               <ArrowRight size={20} />
             </a>
@@ -50,7 +49,7 @@ export default function PartnershipPage() {
           {/* Secondary Links */}
           <div className="portal-links">
             <motion.a 
-              href={`mailto:${EMAIL}`}
+              href={`mailto:${BRAND.email}`}
               className="link-card"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -59,12 +58,12 @@ export default function PartnershipPage() {
               <Mail />
               <div>
                 <h3>Email Us</h3>
-                <span>{EMAIL}</span>
+                <span>{BRAND.email}</span>
               </div>
             </motion.a>
 
             <motion.a 
-              href={INSTAGRAM_LINK}
+              href={BRAND.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="link-card"
@@ -75,12 +74,12 @@ export default function PartnershipPage() {
               <Camera />
               <div>
                 <h3>Instagram</h3>
-                <span>@te_kombucha254</span>
+                <span>{BRAND.instagramHandle}</span>
               </div>
             </motion.a>
 
             <motion.a 
-              href={TIKTOK_LINK}
+              href={BRAND.tiktok}
               target="_blank"
               rel="noopener noreferrer"
               className="link-card"
@@ -91,7 +90,7 @@ export default function PartnershipPage() {
               <Music />
               <div>
                 <h3>TikTok</h3>
-                <span>@te_kombucha254</span>
+                <span>{BRAND.tiktokHandle}</span>
               </div>
             </motion.a>
           </div>

@@ -47,6 +47,7 @@ export default function EffervescenceCanvas() {
   const activeFlavor = useFlavorStore((s) => s.activeFlavor);
   const currentColor = useRef(FLAVOR_COLORS.default);
   const targetColor = useRef(FLAVOR_COLORS.default);
+  const alphaRef = useRef(0.15);
 
   useEffect(() => {
     targetColor.current = FLAVOR_COLORS[activeFlavor];
@@ -58,6 +59,10 @@ export default function EffervescenceCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Cache the alpha value once on mount to avoid getComputedStyle in the loop
+    const style = getComputedStyle(document.documentElement);
+    alphaRef.current = parseFloat(style.getPropertyValue('--bubble-alpha')) || 0.15;
+
     let animationFrameId: number;
     let particles: Bubble[] = [];
     const particleCount = window.innerWidth < 768 ? 60 : 120;
@@ -65,15 +70,22 @@ export default function EffervescenceCanvas() {
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      particles = Array.from({ length: particleCount }, () => new Bubble(canvas.width, canvas.height));
+      // Re-randomize positions on resize but don't clear the array if it exists to avoid visual jump
+      if (particles.length === 0) {
+        particles = Array.from({ length: particleCount }, () => new Bubble(canvas.width, canvas.height));
+      } else {
+        particles.forEach(p => {
+          if (p.x > canvas.width) p.x = Math.random() * canvas.width;
+          if (p.y > canvas.height) p.y = Math.random() * canvas.height;
+        });
+      }
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     const animate = () => {
-      const style = getComputedStyle(document.documentElement);
-      const baseAlpha = parseFloat(style.getPropertyValue('--bubble-alpha')) || 0.15;
+      const baseAlpha = alphaRef.current;
 
       // Smooth color transition
       currentColor.current.r += (targetColor.current.r - currentColor.current.r) * 0.05;
@@ -83,7 +95,6 @@ export default function EffervescenceCanvas() {
       const { r, g, b } = currentColor.current;
       const colorStr = `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, `;
 
-      // Back to clean clear for 'airy' feel (no trails)
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((p) => {
@@ -91,7 +102,6 @@ export default function EffervescenceCanvas() {
         
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        // Soft but saturated fill
         ctx.fillStyle = colorStr + `${p.opacity * baseAlpha * 6})`; 
         ctx.fill();
       });

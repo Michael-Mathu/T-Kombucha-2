@@ -3,9 +3,11 @@ import BrewersManifesto from './BrewersManifesto';
 import TeamSection from './TeamSection';
 import { ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../utils/usePageTitle';
 import './AboutPage.css';
 
 export default function AboutPage() {
+  usePageTitle('Our Story');
   return (
     <div className="about-page">
       <div className="container">

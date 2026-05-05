@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
+import { BRAND } from '../data/brand';
 import './Footer.css';
 
 export default function Footer() {
-  const WHATSAPP_LINK = 'https://wa.me/254783941509';
-  const INSTAGRAM_LINK = 'https://www.instagram.com/te_kombucha254?igsh=a200cWh4dWxleGNx';
-  const TIKTOK_LINK = 'https://www.tiktok.com/@te_kombucha254?_r=1&_t=ZS-965Mx8DIrPb';
-  const EMAIL = 'thebrewalchemists@gmail.com';
-
   return (
     <footer className="site-footer">
       <div className="container">
@@ -39,18 +35,18 @@ export default function Footer() {
 
           <div className="footer-col">
             <h4 className="footer-heading">Connect</h4>
-            <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href={TIKTOK_LINK} target="_blank" rel="noopener noreferrer">TikTok</a>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a href={`mailto:${EMAIL}`}>Email</a>
+            <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={BRAND.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={`mailto:${BRAND.email}`}>Email</a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2024 Te Kombucha. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Te Kombucha. All rights reserved.</span>
           <div className="footer-legal">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
           </div>
         </div>
       </div>

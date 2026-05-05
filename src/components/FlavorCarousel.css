@@ -218,7 +218,17 @@
 }
 
 @media (max-width: 768px) {
+  .carousel-track {
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 0 var(--space-sm);
+    gap: 1.5rem;
+  }
+
   .flavor-card {
-    flex: 0 0 85vw;
+    flex: none;
+    width: 100%;
+    scroll-snap-align: none;
   }
 }

@@ -1,0 +1,35 @@
+.legal-page {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.legal-content {
+  max-width: 720px;
+  margin: var(--space-lg) auto 0;
+}
+
+.legal-content section {
+  margin-bottom: var(--space-lg);
+}
+
+.legal-content h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+}
+
+.legal-content p {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
+.legal-content a {
+  color: var(--brew-copper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-content a:hover {
+  opacity: 0.8;
+}

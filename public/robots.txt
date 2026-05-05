@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://te-kombucha.vercel.app/sitemap.xml

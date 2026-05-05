@@ -53,15 +53,27 @@ export default function BatchTracker() {
               </div>
 
               <div className="brew-progress-wrap">
-                <div className="progress-label">Fermentation Progress</div>
-                <div className="progress-bar-bg">
+                <div className="progress-label" id={`progress-label-${product.id}`}>Fermentation Progress</div>
+                <div 
+                  className="progress-bar-bg"
+                  role="progressbar"
+                  aria-labelledby={`progress-label-${product.id}`}
+                  aria-valuenow={Math.round((product.batchStatus.daysInPrimary / 21) * 100)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <motion.div 
                     className="progress-bar-fill"
                     style={{ backgroundColor: product.color }}
                     initial={{ width: 0 }}
                     whileInView={{ width: `${(product.batchStatus.daysInPrimary / 21) * 100}%` }}
                     transition={{ duration: 1.5, ease: "easeOut" }}
-                  />
+                  >
+                    <span className="sr-only">{Math.round((product.batchStatus.daysInPrimary / 21) * 100)}%</span>
+                  </motion.div>
+                </div>
+                <div className="progress-percent" aria-hidden="true">
+                  {Math.round((product.batchStatus.daysInPrimary / 21) * 100)}%
                 </div>
               </div>
             </motion.div>
