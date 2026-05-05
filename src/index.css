@@ -1,24 +1,24 @@
 :root {
   /* Colors - Light Theme (Default) */
-  --color-text-primary: #1a2b26;      /* deep, rich dark green */
-  --color-text-secondary: #4b5e58;    /* soft but high contrast */
-  --color-text-muted: #7b8f88;        /* legible for captions */
-  --color-text-inverse: #fcfcf9;      /* for text on dark backgrounds */
+  --color-text-primary: #141f1c;      /* obsidian charcoal */
+  --color-text-secondary: #364541;    /* deep graphite */
+  --color-text-muted: #52635f;        /* slate grey (highly legible) */
+  --color-text-inverse: #ffffff;
   --color-bg: #fcfcf9;
-  --color-card-bg: rgba(255, 255, 255, 0.6);
-  --color-card-border: rgba(0, 0, 0, 0.04);
+  --color-card-bg: #ffffff;
+  --color-card-border: rgba(20, 31, 28, 0.1);
 
   /* Legacy / Functional Tokens */
   --base: var(--color-bg);
-  --brew-copper: #C8A484;
-  --ferment-glow: #A3E4BC;
+  --brew-copper: #b38a6a;             /* slightly darkened for contrast */
+  --ferment-glow: #1a8b5c;            /* higher contrast green for light mode */
   --effervescent-dark: var(--color-text-primary);
   --surface: var(--color-card-bg);
-  --surface-frosted: var(--color-card-bg);
+  --surface-frosted: rgba(255, 255, 255, 0.85);
   --border-subtle: var(--color-card-border);
-  --shadow-subtle: rgba(30, 47, 43, 0.06);
+  --shadow-subtle: rgba(20, 31, 28, 0.08);
   --text-inverse: var(--color-text-inverse);
-  --surface-inverse: #1E2F2B;
+  --surface-inverse: #141f1c;
   
   /* Spacing Scale */
   --space-2xs: 4px;
@@ -51,22 +51,24 @@
 }
 
 [data-theme='dark'] {
-  --color-text-primary: #eff0eb;      /* bright off-white */
-  --color-text-secondary: #bcc5c0;    /* cool grey, well saturated */
-  --color-text-muted: #82918b;        /* subtle but never invisible */
-  --color-text-inverse: #1e2f2b;
-  --color-bg: #121b17;                /* deep warm dark green */
-  --color-card-bg: rgba(255, 255, 255, 0.05);
+  --color-text-primary: #f2f5f3;      /* bright off-white */
+  --color-text-secondary: #c2cfc9;    /* cool silver grey */
+  --color-text-muted: #8da399;        /* saturated muted green */
+  --color-text-inverse: #141f1c;
+  --color-bg: #0d1412;                /* deeper background for contrast */
+  --color-card-bg: rgba(255, 255, 255, 0.04);
   --color-card-border: rgba(255, 255, 255, 0.08);
 
   --base: var(--color-bg);
+  --brew-copper: #d4b59a;
+  --ferment-glow: #e2f452;            /* high contrast neon */
   --effervescent-dark: var(--color-text-primary);
   --surface: var(--color-card-bg);
-  --surface-frosted: var(--color-card-bg);
+  --surface-frosted: rgba(13, 20, 18, 0.7);
   --border-subtle: var(--color-card-border);
-  --shadow-subtle: rgba(0, 0, 0, 0.4);
+  --shadow-subtle: rgba(0, 0, 0, 0.5);
   --text-inverse: var(--color-text-inverse);
-  --surface-inverse: #fcfcf9;
+  --surface-inverse: #ffffff;
   --logo-invert: 1;
 }
 
@@ -205,7 +207,7 @@ button:active {
 .text-body {
   max-width: var(--line-length);
   font-size: 1.125rem;
-  opacity: 0.85;
+  color: var(--color-text-secondary);
 }
 
 /* Exception Handling for Long-form text */
