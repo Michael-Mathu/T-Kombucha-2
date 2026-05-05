@@ -45,7 +45,7 @@
 }
 
 .form-header p {
-  opacity: 0.6;
+  color: var(--color-text-secondary);
 }
 
 .stockist-form {
@@ -70,7 +70,7 @@
 .input-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  opacity: 0.6;
+  color: var(--color-text-muted);
   padding-left: 4px;
 }
 
@@ -84,7 +84,7 @@
   border: 1px solid var(--border-subtle);
   font-family: var(--font-sans);
   font-size: 1rem;
-  color: var(--effervescent-dark);
+  color: var(--color-text-primary);
   transition: all 0.3s ease;
 }
 

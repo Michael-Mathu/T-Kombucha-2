@@ -89,11 +89,12 @@
 /* Ticket Card Design */
 .ticket-card {
   display: flex;
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
+  background: var(--surface-frosted);
+  color: var(--color-text-secondary);
   border-radius: 16px;
   overflow: hidden;
   position: relative;
+  border: 1px solid var(--border-subtle);
   box-shadow: 0 10px 30px var(--shadow-subtle);
   transition: transform var(--duration-smooth) var(--ease-liquid);
 }
@@ -123,7 +124,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-md);
-  background: rgba(0,0,0,0.15); /* Slight darkening for the stub */
+  background: var(--border-subtle);
   flex-shrink: 0;
 }
 
@@ -177,6 +178,7 @@
   font-size: 1.5rem;
   font-weight: 600;
   margin: 0;
+  color: var(--color-text-primary);
 }
 
 .ticket-location {
@@ -184,8 +186,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.9rem;
-  color: var(--text-inverse);
-  opacity: 0.8;
+  color: var(--color-text-secondary);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -225,8 +226,8 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: rgba(255,255,255,0.1);
-  color: var(--text-inverse);
+  background: var(--border-subtle);
+  color: var(--color-text-primary);
   border-radius: 8px;
   font-weight: 500;
   font-size: 0.85rem;
