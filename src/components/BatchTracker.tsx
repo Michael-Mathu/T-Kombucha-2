@@ -1,79 +1,12 @@
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { Activity, Clock, MapPin, ExternalLink, Sparkles } from 'lucide-react';
+
+import { Activity, Clock, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, COMING_SOON } from '../data/products';
-import { BATCHES, type Batch } from '../data/batches';
+
 import './BatchTracker.css';
 
-function EventCard({ batch, index }: { batch: Batch; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  return (
-    <motion.div 
-      className="event-card"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.6 }}
-      onMouseEnter={() => !isMobile && setIsHovered(true)}
-      onMouseLeave={() => !isMobile && setIsHovered(false)}
-    >
-      <div className="event-media-wrapper">
-        {!isMobile && isHovered ? (
-          <video 
-            src={batch.videoUrl} 
-            autoPlay 
-            muted 
-            loop 
-            playsInline 
-            className="event-video fade-in"
-          />
-        ) : (
-          <img 
-            src={batch.thumbnail} 
-            alt={batch.title} 
-            className="event-thumbnail" 
-            loading="lazy" 
-          />
-        )}
-      </div>
-
-      <div className="event-main-content">
-        <div className="event-header">
-          <span className="batch-label">Batch #{batch.batchNumber} Launch</span>
-          <h3>{batch.title} Tasting</h3>
-        </div>
-        <div className="event-details">
-          <div className="detail-item">
-            <MapPin size={16} />
-            <span>{batch.meetup.location}</span>
-          </div>
-          <div className="detail-item">
-            <Clock size={16} />
-            <span>{batch.meetup.date}</span>
-          </div>
-        </div>
-      </div>
-      <div className="event-action">
-        <button className="join-button">
-          Join Tasting
-          <ExternalLink size={14} />
-        </button>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function BatchTracker() {
   return (

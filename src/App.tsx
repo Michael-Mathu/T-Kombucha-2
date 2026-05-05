@@ -4,8 +4,6 @@ import HeroLiquidCanvas from './components/HeroLiquidCanvas';
 import FlavorCarousel from './components/FlavorCarousel';
 import LivingBrew from './components/LivingBrew';
 import BatchTracker from './components/BatchTracker';
-import BrewersManifesto from './components/BrewersManifesto';
-import TeamSection from './components/TeamSection';
 import Wholesale from './components/Wholesale';
 import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';

@@ -19,7 +19,7 @@ Te Kombucha is a high‑performance, visually‑rich web platform built for Nair
 | **Cart (Cold‑Box)** | Variant‑aware cart store (`useCartStore`) – items identified by `id` (product + variant). |
 | **Localized Pricing** | All prices formatted in Kenyan Shillings (`KSh`). |
 | **Product Data** (`src/data/products.ts`) | Structured `ProductSKU` with `variants[]` and `batchStatus`. Added batch metadata for live status. |
-| **Partnership Page** | WhatsApp Business link (`+254 783 941 509`), Instagram, TikTok, email. Now labeled "future supplier / distributor". |
+| **The Brew Alchemists** | The team of craft brewers, formerly "The Alchemists". |
 | **future supplier / distributor** | Portal for stockists, distributors, and future suppliers. |
 | **Batch Tracker** | Live brew status grid using `batchStatus` data. |
 | **About Page** | Unified origin + team story. |
@@ -93,7 +93,8 @@ Deploy the `dist` folder to any static‑host (Netlify, Vercel, Cloudflare Pages
 - The wholesale partner ID validation is client‑side only; server‑side verification required for production.
 
 ## Contact & Ownership
-- **Repository**: `C:\Users\micha\.gemini\antigravity\scratch\te-kombucha`
+- **Repository**: [https://github.com/Michael-Mathu/te-kombucha](https://github.com/Michael-Mathu/te-kombucha)
+- **Local Path**: `C:\Users\micha\.gemini\antigravity\scratch\te-kombucha`
 - **Maintainer**: Antigravity Team (DeepMind)
 - **Brand Contacts**:
   - Instagram: `@te_kombucha254`

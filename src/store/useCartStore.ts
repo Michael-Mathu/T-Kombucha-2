@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ProductSKU } from '../data/products';
+
 import { triggerHaptic } from '../utils/haptics';
 
 export interface CartItem {
