@@ -5,15 +5,15 @@
 }
 
 .hero-centered {
-  margin: var(--space-xl) auto;
+  margin: var(--space-xl) 0;
   max-width: 800px;
-  text-align: center;
+  text-align: left;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-md);
   margin-top: var(--space-md);
 }
@@ -30,10 +30,10 @@
 .benefit-card {
   padding: var(--space-lg);
   border-radius: 24px;
-  text-align: center;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-sm);
   transition: transform 0.3s ease;
 }
@@ -75,7 +75,7 @@
 }
 
 .form-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--space-xl);
 }
 
@@ -146,10 +146,10 @@
 .success-state {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-md);
   padding: var(--space-xl) 0;
-  text-align: center;
+  text-align: left;
 }
 
 .icon-success {

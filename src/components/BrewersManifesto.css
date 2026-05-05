@@ -13,13 +13,16 @@
 .manifesto-story {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-md);
+  text-align: left;
 }
 
 .manifesto-signature {
   margin-top: var(--space-md);
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .manifesto-signature span {

@@ -79,20 +79,23 @@
 /* Social Subgrid */
 .social-subgrid {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 24px);
+  justify-content: flex-start;
 }
 
 .social-card {
+  flex: 1 1 180px;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: var(--space-md);
+  padding: clamp(12px, 3vw, 20px);
   border-radius: 20px;
   text-decoration: none;
   color: var(--effervescent-dark);
-  background: var(--border-subtle);
+  background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
   transition: all 0.3s ease;
 }
 
@@ -139,21 +142,27 @@
 
   .card-inner {
     flex-direction: column;
-    text-align: center;
+    text-align: left;
     gap: var(--space-md);
+    align-items: flex-start;
   }
 
   .card-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .card-content p {
-    text-align: center;
+    text-align: left;
   }
-  
-  .social-card:hover {
-    transform: translateY(-5px);
+
+  .social-subgrid {
+    justify-content: flex-start;
+  }
+
+  .social-card {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 140px;
   }
 }

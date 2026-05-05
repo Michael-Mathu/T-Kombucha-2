@@ -27,6 +27,11 @@ export interface ProductSKU {
     case6Price: number;
     kegAvailable: boolean;
     moq: number;
+    inventory: {
+      ready: number;
+      maturing: number;
+      nextReadyDate: string;
+    }
   };
 }
 
@@ -55,7 +60,12 @@ export const PRODUCTS: ProductSKU[] = [
       case12Price: 2400,
       case6Price: 1600,
       kegAvailable: false,
-      moq: 2
+      moq: 2,
+      inventory: {
+        ready: 4,
+        maturing: 20,
+        nextReadyDate: '2024-05-22'
+      }
     }
   },
   {
@@ -82,7 +92,12 @@ export const PRODUCTS: ProductSKU[] = [
       case12Price: 2400,
       case6Price: 1600,
       kegAvailable: true,
-      moq: 2
+      moq: 2,
+      inventory: {
+        ready: 8,
+        maturing: 15,
+        nextReadyDate: '2024-05-18'
+      }
     }
   },
   {
@@ -109,7 +124,12 @@ export const PRODUCTS: ProductSKU[] = [
       case12Price: 2400,
       case6Price: 1600,
       kegAvailable: true,
-      moq: 2
+      moq: 2,
+      inventory: {
+        ready: 12,
+        maturing: 10,
+        nextReadyDate: '2024-05-20'
+      }
     }
   }
 ];
