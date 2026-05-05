@@ -5,7 +5,6 @@ import HeroLiquidCanvas from './components/HeroLiquidCanvas';
 import FlavorCarousel from './components/FlavorCarousel';
 import LivingBrew from './components/LivingBrew';
 import BatchTracker from './components/BatchTracker';
-import Network from './components/Network';
 import ConnectionGrid from './components/ConnectionGrid';
 import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';
@@ -49,9 +48,6 @@ function App() {
                     </section>
                     <section className="reveal-section">
                       <LivingBrew />
-                    </section>
-                    <section className="reveal-section">
-                      <Network />
                     </section>
                     <section className="reveal-section">
                       <ConnectionGrid />
