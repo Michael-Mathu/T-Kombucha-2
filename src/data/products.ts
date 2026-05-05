@@ -91,9 +91,9 @@ export const PRODUCTS: ProductSKU[] = [
 ];
 
 export const COMING_SOON = {
-  name: 'Pineapple & Chili',
-  flavorProfile: 'Tropical & Spicy',
-  eta: 'Late May',
-  description: 'A bold, experimental batch using charred pineapple and bird\'s eye chili for a slow-burn finish.',
-  color: '#FF9E1B'
+  name: 'Plum & Cardamom',
+  flavorProfile: 'Stone Fruit & Aromatic Spice',
+  eta: 'June 2026',
+  description: 'A sophisticated experimental batch featuring the deep sweetness of ripe plums balanced by the warm, citrusy notes of fresh cardamom.',
+  color: '#6B3A5B'
 };
