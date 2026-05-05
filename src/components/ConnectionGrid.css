@@ -55,13 +55,14 @@
 }
 
 .card-content h3 {
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin-bottom: 12px;
+  color: var(--color-text-primary);
 }
 
 .card-content p {
   color: var(--color-text-secondary);
-  max-width: 32ch;
+  max-width: 44ch;
   line-height: 1.6;
   margin-bottom: 32px;
   text-align: center;
