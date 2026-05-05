@@ -23,7 +23,7 @@ export default function TermsPage() {
         <div className="legal-content">
           <section>
             <h2>1. General</h2>
-            <p>By accessing and using the Te Kombucha website, you agree to be bound by these Terms of Service. Te Kombucha is a brand operated in Nairobi, Kenya.</p>
+            <p>By accessing and using the Té Kombucha website, you agree to be bound by these Terms of Service. Té Kombucha is a brand operated in Nairobi, Kenya.</p>
           </section>
 
           <section>
@@ -43,12 +43,12 @@ export default function TermsPage() {
 
           <section>
             <h2>5. Intellectual Property</h2>
-            <p>All content on this website — including text, images, logos, and design — is the property of Te Kombucha and may not be reproduced without written permission.</p>
+            <p>All content on this website — including text, images, logos, and design — is the property of Té Kombucha and may not be reproduced without written permission.</p>
           </section>
 
           <section>
             <h2>6. Limitation of Liability</h2>
-            <p>Te Kombucha is a naturally fermented product containing trace amounts of alcohol (&lt;0.5% ABV). Consume responsibly. We are not liable for any adverse reactions resulting from allergies or sensitivities to ingredients listed on our product labels.</p>
+            <p>Té Kombucha is a naturally fermented product containing trace amounts of alcohol (&lt;0.5% ABV). Consume responsibly. We are not liable for any adverse reactions resulting from allergies or sensitivities to ingredients listed on our product labels.</p>
           </section>
 
           <section>

@@ -1,6 +1,6 @@
 /** Centralised brand constants — single source of truth */
 export const BRAND = {
-  name: 'Te · Kombucha',
+  name: 'Té · Kombucha',
   tagline: 'Live Balanced, Sip Real',
   email: 'thebrewalchemists@gmail.com',
   whatsapp: 'https://wa.me/254783941509',

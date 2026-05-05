@@ -1,4 +1,4 @@
-# Te Kombucha — Brand Platform v1.0
+# Té Kombucha — Brand Platform v1.0
 
 A high-performance, artisanal web platform for Nairobi's premier craft kombucha brand. Built with a focus on "airy" aesthetics, live fermentation tracking, and direct community connection.
 

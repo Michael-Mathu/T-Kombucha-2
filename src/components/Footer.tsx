@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <span className="logo-te">Te</span>
+              <span className="logo-te">Té</span>
               <span className="logo-dot">·</span>
               <span className="logo-kombucha">Kombucha</span>
             </Link>
@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Te Kombucha. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Té Kombucha. All rights reserved.</span>
           <div className="footer-legal">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

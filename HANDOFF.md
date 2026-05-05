@@ -1,7 +1,7 @@
-# Te Kombucha – Project Handoff
+# Té Kombucha – Project Handoff
 
 ## Overview
-Te Kombucha is a high‑performance, visually‑rich web platform built for Nairobi’s premier craft kombucha brand. The site showcases the brand story, product catalog, live‑brewing status, wholesale partnership portal, and a dynamic **Effervescence** particle animation that evokes the fizzy spirit of kombucha.
+Té Kombucha is a high‑performance, visually‑rich web platform built for Nairobi’s premier craft kombucha brand. The site showcases the brand story, product catalog, live‑brewing status, wholesale partnership portal, and a dynamic **Effervescence** particle animation that evokes the fizzy spirit of kombucha.
 
 ## Tech Stack
 - **Frontend**: React 19, Vite 8, TypeScript

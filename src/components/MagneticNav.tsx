@@ -34,7 +34,7 @@ export default function MagneticNav() {
     >
       <div className="nav-inner">
         <Link to="/" className="nav-logo">
-          <span className="logo-te">Te</span>
+          <span className="logo-te">Té</span>
           <span className="logo-dot">·</span>
           <span className="logo-kombucha">Kombucha</span>
         </Link>

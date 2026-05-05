@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 export function usePageTitle(subtitle?: string) {
   useEffect(() => {
     document.title = subtitle
-      ? `${subtitle} — Te · Kombucha`
-      : 'Te · Kombucha — Live Balanced, Sip Real';
+      ? `${subtitle} — Té · Kombucha`
+      : 'Té · Kombucha — Live Balanced, Sip Real';
   }, [subtitle]);
 }

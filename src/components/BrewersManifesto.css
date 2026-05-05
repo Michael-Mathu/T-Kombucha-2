@@ -66,6 +66,10 @@
 }
 
 @media (max-width: 900px) {
+  .manifesto-section {
+    padding: var(--space-xl) 0;
+  }
+
   .manifesto-grid {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
