@@ -10,6 +10,7 @@ import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';
 import EffervescenceCanvas from './components/EffervescenceCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import ScrollToTop from './components/ScrollToTop';
 
 /* Lazy-loaded sub-pages — only fetched when the route is visited */
 const EventCalendarPage = React.lazy(() => import('./components/EventCalendarPage'));
@@ -47,6 +48,7 @@ function App() {
   return (
     <ErrorBoundary>
       <Router>
+        <ScrollToTop />
         <div className="app-shell">
           <EffervescenceCanvas />
                     <MagneticNav theme={theme} toggleTheme={toggleTheme} />
