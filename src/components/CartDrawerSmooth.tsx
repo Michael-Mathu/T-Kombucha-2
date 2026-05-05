@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, ArrowRight } from 'lucide-react';
+import { X, Minus, Plus, ArrowRight, ChevronLeft } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import MpesaCheckout from './MpesaCheckout';
 import './CartDrawerSmooth.css';
 
 export default function CartDrawerSmooth() {
@@ -10,7 +11,25 @@ export default function CartDrawerSmooth() {
   const incrementQty = useCartStore((s) => s.incrementQty);
   const decrementQty = useCartStore((s) => s.decrementQty);
   const removeItem = useCartStore((s) => s.removeItem);
+  const clearCart = useCartStore((s) => s.clearCart);
   const cartTotal = useCartStore((s) => s.cartTotal());
+
+  const [view, setView] = React.useState<'CART' | 'CHECKOUT'>('CART');
+
+  // Reset view when drawer closes
+  React.useEffect(() => {
+    if (!isOpen) {
+      setTimeout(() => setView('CART'), 300);
+    }
+  }, [isOpen]);
+
+  const handlePaymentSuccess = (receipt: string) => {
+    // Optionally show a success animation before closing
+    setTimeout(() => {
+      clearCart();
+      closeCart();
+    }, 4000);
+  };
 
   return (
     <AnimatePresence>
@@ -35,7 +54,19 @@ export default function CartDrawerSmooth() {
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
           >
             <div className="cart-header">
-              <h2 className="cart-title">Your Cold-Box</h2>
+              {view === 'CHECKOUT' ? (
+                <button 
+                  className="cart-close" 
+                  onClick={() => setView('CART')}
+                  style={{ width: 'auto', padding: '0 12px', borderRadius: '100px' }}
+                >
+                  <ChevronLeft size={18} />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>Back</span>
+                </button>
+              ) : (
+                <h2 className="cart-title">Your Cold-Box</h2>
+              )}
+              
               <button className="cart-close" onClick={closeCart} aria-label="Close cart">
                 <X size={20} strokeWidth={1.5} />
               </button>
@@ -52,7 +83,7 @@ export default function CartDrawerSmooth() {
                 <p>Your ritual awaits.</p>
                 <span className="empty-sub">Add a flavor to begin.</span>
               </div>
-            ) : (
+            ) : view === 'CART' ? (
               <>
                 <ul className="cart-items">
                   {items.map((item) => (
@@ -106,7 +137,7 @@ export default function CartDrawerSmooth() {
                     <span>Total</span>
                     <span className="cart-total">KSh {cartTotal}</span>
                   </div>
-                  <button className="checkout-btn">
+                  <button className="checkout-btn" onClick={() => setView('CHECKOUT')}>
                     <span>Checkout</span>
                     <ArrowRight size={16} />
                   </button>
@@ -115,6 +146,21 @@ export default function CartDrawerSmooth() {
                   </p>
                 </div>
               </>
+            ) : null}
+            {view === 'CHECKOUT' && (
+              <div className="cart-checkout-view" style={{ padding: '0 var(--space-md)', flex: 1, overflowY: 'auto' }}>
+                <div style={{ marginTop: 'var(--space-md)', marginBottom: 'var(--space-md)' }}>
+                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '8px' }}>M-Pesa Express</h3>
+                  <p style={{ fontSize: '0.9rem', opacity: 0.7, lineHeight: 1.5 }}>
+                    Enter your Safaricom number. You will receive a prompt on your phone to complete the payment of <strong>KSh {cartTotal}</strong>.
+                  </p>
+                </div>
+                <MpesaCheckout 
+                  amount={cartTotal} 
+                  onSuccess={handlePaymentSuccess}
+                  onCancel={() => setView('CART')}
+                />
+              </div>
             )}
           </motion.aside>
         </>
