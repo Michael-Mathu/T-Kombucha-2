@@ -39,7 +39,7 @@ export default function BrewersManifesto() {
               <Leaf className="m-icon" />
               <div>
                 <h3>Hyper-Local Sourcing</h3>
-                <p>We source our honey from city hives and our herbs from local urban gardens whenever the season allows.</p>
+                <p>We source our honey from city hives, our <strong>green and purple tea</strong> from local farmers, and our herbs from local urban gardens whenever the season allows.</p>
               </div>
             </div>
             <div className="m-point">
