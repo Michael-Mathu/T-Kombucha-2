@@ -2,15 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ChevronLeft, 
-  Store, 
-  TrendingUp, 
-  Leaf, 
-  Clock, 
-  HeartHandshake, 
   ArrowRight,
   CheckCircle,
   Loader2,
-  Package
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../utils/usePageTitle';
@@ -18,38 +12,7 @@ import { useApplicationStore } from '../store/useApplicationStore';
 import WholesaleLoginModal from './WholesaleLoginModal';
 import './PartnershipPage.css';
 
-const BENEFITS = [
-  {
-    icon: <Package className="icon-glow" />,
-    title: 'Premium Product',
-    desc: 'Raw, unfiltered, and alive. A brew that stands out.'
-  },
-  {
-    icon: <Clock className="icon-glow" />,
-    title: 'Consistent Supply',
-    desc: 'Fermentation schedules aligned perfectly to your demand.'
-  },
-  {
-    icon: <TrendingUp className="icon-glow" />,
-    title: 'Healthy Margins',
-    desc: 'Competitive bulk pricing designed for sustainable growth.'
-  },
-  {
-    icon: <Store className="icon-glow" />,
-    title: 'Co-Branding Support',
-    desc: 'Custom menus, table talkers, and branded glassware.'
-  },
-  {
-    icon: <Leaf className="icon-glow" />,
-    title: 'Zero-Waste Ethos',
-    desc: 'Returnable bottles and locally sourced organic ingredients.'
-  },
-  {
-    icon: <HeartHandshake className="icon-glow" />,
-    title: 'Dedicated Support',
-    desc: 'Rapid response via our partner-exclusive WhatsApp line.'
-  }
-];
+
 
 export default function PartnershipPage() {
   usePageTitle('Stock the Ritual');
@@ -90,25 +53,7 @@ export default function PartnershipPage() {
           </motion.div>
         </header>
 
-        {/* Benefits Grid */}
-        <section className="benefits-section">
-          <div className="grid-breathe benefits-grid">
-            {BENEFITS.map((benefit, i) => (
-              <motion.div 
-                key={benefit.title}
-                className="benefit-card frosted"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                {benefit.icon}
-                <h3>{benefit.title}</h3>
-                <p>{benefit.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+
 
         {/* Application Form */}
         <section className="application-section" id="apply">
