@@ -1,0 +1,40 @@
+import { motion } from 'framer-motion';
+import BrewersManifesto from './BrewersManifesto';
+import TeamSection from './TeamSection';
+import { ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import './AboutPage.css';
+
+export default function AboutPage() {
+  return (
+    <div className="about-page">
+      <div className="container">
+        <header className="page-header">
+          <Link to="/" className="back-link">
+            <ChevronLeft size={20} />
+            Back to Brews
+          </Link>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="header-content"
+          >
+            <span className="section-tag">Our Story</span>
+            <h1 className="page-title">The Brew Alchemists</h1>
+            <p className="page-subtitle">Behind every bottle is a ritual of patience, curiosity, and a dedication to the living brew.</p>
+          </motion.div>
+        </header>
+
+        <div className="about-content">
+          <section className="about-manifesto">
+            <BrewersManifesto />
+          </section>
+          
+          <section className="about-team">
+            <TeamSection />
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}

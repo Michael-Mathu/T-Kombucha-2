@@ -1,0 +1,21 @@
+.about-page {
+  padding-top: 120px;
+  background: var(--base);
+  min-height: 100vh;
+}
+
+.about-content {
+  margin-top: var(--space-xl);
+}
+
+.about-manifesto {
+  margin-bottom: var(--space-2xl);
+}
+
+.about-manifesto .manifesto-section {
+  padding-top: 0;
+}
+
+.about-team {
+  padding-bottom: var(--space-2xl);
+}

@@ -1,0 +1,117 @@
+.journal-section {
+  padding: var(--space-2xl) 0;
+  background: rgba(30, 47, 43, 0.02);
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: transform 0.4s var(--ease-liquid);
+}
+
+.journal-card:hover {
+  transform: translateY(-8px);
+}
+
+.journal-img-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--base);
+}
+
+.journal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-liquid);
+  filter: grayscale(0.2) contrast(1.1);
+}
+
+.journal-card:hover img {
+  transform: scale(1.1);
+  filter: grayscale(0) contrast(1);
+}
+
+.journal-card-tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 6px 14px;
+  background: rgba(249, 249, 245, 0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.journal-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-date {
+  font-size: 0.75rem;
+  opacity: 0.4;
+  font-weight: 500;
+}
+
+.journal-card-title {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.journal-excerpt {
+  font-size: 0.95rem;
+  opacity: 0.6;
+  line-height: 1.6;
+  margin-bottom: var(--space-xs);
+}
+
+.read-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--effervescent-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  width: fit-content;
+}
+
+.read-more::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ferment-glow);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-liquid);
+}
+
+.journal-card:hover .read-more::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 768px) {
+  .journal-grid {
+    gap: var(--space-lg);
+  }
+}

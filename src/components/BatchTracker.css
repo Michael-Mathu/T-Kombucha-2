@@ -1,0 +1,191 @@
+.batch-tracker-section {
+  padding: var(--space-2xl) 0;
+  background: var(--base);
+}
+
+.section-header.events-header {
+  margin-top: var(--space-2xl);
+}
+
+/* Section 1: Brew Status Grid */
+.brew-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.brew-card {
+  padding: var(--space-lg);
+  background: white;
+  border-radius: 24px;
+  border: 1px solid rgba(30, 47, 43, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: all 0.3s ease;
+}
+
+.brew-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(30, 47, 43, 0.05);
+}
+
+.brew-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flavor-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.brew-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.brew-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.stat-val {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--effervescent-dark);
+}
+
+.brew-progress-wrap {
+  margin-top: auto;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.4;
+  margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: rgba(30, 47, 43, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* Teaser Card */
+.brew-card.teaser {
+  background: var(--effervescent-dark);
+  color: var(--base);
+  border: none;
+}
+
+.teaser-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ferment-glow);
+}
+
+.teaser-desc {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+.teaser-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.teaser-tag {
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.teaser-eta {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Section 2: Event Grid */
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .event-grid {
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  }
+}
+
+.events-cta {
+  margin-top: var(--space-2xl);
+  display: flex;
+  justify-content: center;
+}
+
+.cta-box {
+  background: var(--effervescent-dark);
+  color: var(--base);
+  padding: var(--space-xl);
+  border-radius: 32px;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.cta-box h3 {
+  font-size: 2rem;
+  margin: 12px 0;
+}
+
+.cta-box p {
+  opacity: 0.7;
+  margin-bottom: 32px;
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 16px 32px;
+  background: var(--brew-copper);
+  color: var(--effervescent-dark);
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #d4b59a;
+  transform: translateY(-2px);
+}

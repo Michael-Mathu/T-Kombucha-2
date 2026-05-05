@@ -1,0 +1,73 @@
+.manifesto-section {
+  padding: var(--space-2xl) 0;
+  background: var(--base);
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: flex-start;
+}
+
+.manifesto-story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.manifesto-signature {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.manifesto-signature span {
+  font-family: serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--brew-copper);
+}
+
+.manifesto-signature small {
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.manifesto-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.m-point {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.m-icon {
+  flex-shrink: 0;
+  color: var(--brew-copper);
+  margin-top: 4px;
+}
+
+.m-point h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.m-point p {
+  font-size: 0.95rem;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .manifesto-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}

@@ -1,0 +1,148 @@
+:root {
+  /* Color Palette */
+  --base: #F9F9F5;
+  --brew-copper: #C8A484;
+  --ferment-glow: #A3E4BC;
+  --effervescent-dark: #1E2F2B;
+  --accent: var(--brew-copper);
+  
+  /* Spacing Scale */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 32px;
+  --space-lg: 64px;
+  --space-xl: 96px;
+  --space-2xl: 128px;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --line-length: 80ch;
+  
+  /* Motion */
+  --ease-liquid: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-smooth: 400ms;
+  
+  /* Bubble Particles */
+  --bubble-alpha: 0.15;
+  --bubble-alpha-hover: 0.35;
+  --bubble-transition: 0.6s var(--ease-liquid);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--base);
+  color: var(--effervescent-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Smoothness Manifesto - Micro-interactions */
+button, .interactive {
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: transform var(--duration-smooth) var(--ease-liquid), 
+              filter var(--duration-smooth) var(--ease-liquid);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Liquid Ripple Effect Wrapper */
+.liquid-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-ripple {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(163, 228, 188, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms var(--ease-liquid);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Glassmorphism / Frosted Glass */
+.frosted {
+  backdrop-filter: blur(12px);
+  background: rgba(249, 249, 245, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Layout Utilities */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-breathe {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brew-copper);
+  border-radius: 10px;
+}
+
+/* Typography Overrides for Urban Feel */
+.headline-xl {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.1;
+  max-width: 15ch;
+}
+
+.text-body {
+  max-width: var(--line-length);
+  font-size: 1.125rem;
+  opacity: 0.85;
+}

@@ -1,0 +1,99 @@
+export interface ProductVariant {
+  id: string;
+  packSize: '500ml' | '6pk' | 'keg';
+  price: number;
+  inventoryCount: number;
+}
+
+export interface ProductSKU {
+  id: string; // Base ID for the flavor
+  name: string;
+  description: {
+    taste: string;
+    benefit: string;
+    ritual: string;
+  };
+  color: string;
+  image: string;
+  benefit: 'Focus' | 'Glow' | 'Digest';
+  batchStatus: {
+    daysInPrimary: number;
+    bottlingDate: string;
+    totalBottles: number;
+  };
+  variants: ProductVariant[];
+}
+
+export const PRODUCTS: ProductSKU[] = [
+  {
+    id: 'hibiscus-strawberry',
+    name: 'Hibiscus & Strawberry',
+    description: {
+      taste: 'Wild hibiscus petals paired with sun-ripened strawberries.',
+      benefit: 'Antioxidant-rich glow. A botanical infusion designed to brighten your complexion.',
+      ritual: 'Your moment, brewed. Best enjoyed at golden hour.'
+    },
+    color: '#FF6B6B',
+    image: '/products/hibiscus-strawberry.png',
+    benefit: 'Glow',
+    batchStatus: {
+      daysInPrimary: 12,
+      bottlingDate: '2024-05-15',
+      totalBottles: 48
+    },
+    variants: [
+      { id: 'hibiscus-strawberry-500ml', packSize: '500ml', price: 250, inventoryCount: 25 },
+      { id: 'hibiscus-strawberry-6pk', packSize: '6pk', price: 1200, inventoryCount: 15 },
+    ]
+  },
+  {
+    id: 'mango-basil',
+    name: 'Mango & Basil',
+    description: {
+      taste: 'Ripe mango sweetness with a crisp, peppery basil finish.',
+      benefit: 'Digestive harmony. A living ferment that supports gut health.',
+      ritual: 'Best served ice-cold after a midday yoga session.'
+    },
+    color: '#FFD93D',
+    image: '/products/mango-basil.png',
+    benefit: 'Digest',
+    batchStatus: {
+      daysInPrimary: 9,
+      bottlingDate: '2024-05-12',
+      totalBottles: 36
+    },
+    variants: [
+      { id: 'mango-basil-500ml', packSize: '500ml', price: 250, inventoryCount: 40 },
+      { id: 'mango-basil-6pk', packSize: '6pk', price: 1200, inventoryCount: 20 },
+    ]
+  },
+  {
+    id: 'lemon-ginger',
+    name: 'Lemon & Ginger',
+    description: {
+      taste: 'Cold-pressed lemon zest with a sharp, warming ginger kick.',
+      benefit: 'Immunity ritual. Packed with live cultures and gingerols.',
+      ritual: 'The ultimate morning reset or the perfect afternoon pick-me-up.'
+    },
+    color: '#F4CE14',
+    image: '/products/lemon-ginger.png',
+    benefit: 'Focus',
+    batchStatus: {
+      daysInPrimary: 14,
+      bottlingDate: '2024-05-10',
+      totalBottles: 60
+    },
+    variants: [
+      { id: 'lemon-ginger-500ml', packSize: '500ml', price: 250, inventoryCount: 55 },
+      { id: 'lemon-ginger-6pk', packSize: '6pk', price: 1200, inventoryCount: 30 },
+    ]
+  }
+];
+
+export const COMING_SOON = {
+  name: 'Pineapple & Chili',
+  flavorProfile: 'Tropical & Spicy',
+  eta: 'Late May',
+  description: 'A bold, experimental batch using charred pineapple and bird\'s eye chili for a slow-burn finish.',
+  color: '#FF9E1B'
+};

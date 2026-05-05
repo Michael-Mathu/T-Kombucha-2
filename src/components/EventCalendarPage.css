@@ -1,0 +1,123 @@
+.event-page {
+  padding-top: 120px;
+  padding-bottom: var(--space-2xl);
+  background: var(--base);
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: var(--space-xl);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--effervescent-dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  margin-bottom: 32px;
+  transition: opacity 0.3s ease;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  max-width: 50ch;
+}
+
+.event-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-lg);
+}
+
+.te-event-card-v2 {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(30, 47, 43, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-liquid);
+}
+
+.te-event-card-v2:hover {
+  transform: translateY(-10px);
+}
+
+.te-media-wrapper {
+  aspect-ratio: 4 / 5;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.te-event-thumbnail, .te-event-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.te-event-info {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.te-batch-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brew-copper);
+  font-weight: 600;
+}
+
+.te-event-title {
+  font-size: 1.5rem;
+  margin: 8px 0 20px;
+}
+
+.te-event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.te-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.te-join-button {
+  width: 100%;
+  padding: 16px;
+  background: var(--effervescent-dark);
+  color: var(--base);
+  border-radius: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.te-join-button:hover {
+  background: #2a413c;
+  transform: scale(0.98);
+}

@@ -1,0 +1,66 @@
+.team-section {
+  padding: var(--space-2xl) 0;
+  background: var(--base);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  border-left: 1px solid rgba(30, 47, 43, 0.05);
+  transition: all 0.4s var(--ease-liquid);
+}
+
+.team-member:hover {
+  border-left-color: var(--brew-copper);
+}
+
+.member-info h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--effervescent-dark);
+}
+
+.member-role {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brew-copper);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.member-bio {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.7;
+  max-width: 35ch;
+}
+
+@media (max-width: 1023px) {
+  .team-member {
+    border-left: none;
+    border-top: 1px solid rgba(30, 47, 43, 0.05);
+    padding-top: var(--space-md);
+  }
+  
+  .member-bio {
+    max-width: 100%;
+  }
+}

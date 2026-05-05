@@ -1,0 +1,125 @@
+.community-section {
+  padding: var(--space-2xl) 0;
+  background: white;
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.feedback-form-wrap {
+  padding: var(--space-xl);
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.form-header h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  font-size: 0.95rem;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+.form-icon {
+  color: var(--brew-copper);
+  margin-bottom: var(--space-sm);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 47, 43, 0.1);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: all 0.3s var(--ease-liquid);
+}
+
+.form-group textarea {
+  height: 120px;
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--ferment-glow);
+  background: white;
+}
+
+.submit-btn {
+  padding: 16px;
+  background: var(--effervescent-dark);
+  color: var(--base);
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.3s var(--ease-liquid);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sourcing-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sourcing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-sm);
+}
+
+.s-item {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.s-icon {
+  color: var(--brew-copper);
+  margin-top: 4px;
+}
+
+.s-item h4 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.s-item p {
+  font-size: 0.9rem;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .community-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}
