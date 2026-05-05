@@ -1,5 +1,5 @@
 .batch-tracker-section {
-  padding: var(--space-2xl) 0;
+  padding: var(--space-section) 0;
   background: var(--base);
 }
 
@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: var(--space-md);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
 }
 
 .brew-card {
@@ -154,7 +154,7 @@
 }
 
 .events-cta {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-section);
   display: flex;
   justify-content: center;
 }
@@ -171,7 +171,7 @@
 
 @media (max-width: 768px) {
   .cta-box {
-    padding: var(--space-lg) var(--space-md);
+    padding: var(--space-lg) var(--gutter);
     text-align: left;
     border-radius: 24px;
   }

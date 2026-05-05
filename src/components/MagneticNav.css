@@ -25,7 +25,6 @@
   height: 72px;
 }
 
-/* Logo */
 .nav-logo {
   text-decoration: none;
   display: flex;
@@ -39,18 +38,6 @@
   transition: filter var(--duration-smooth) var(--ease-liquid);
 }
 
-.logo-dot {
-  color: var(--ferment-glow);
-  font-weight: 700;
-  margin: 0 1px;
-}
-
-.logo-kombucha {
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-/* Desktop Links */
 .nav-links-desktop {
   display: flex;
   gap: var(--space-md);
@@ -85,7 +72,6 @@
   width: 100%;
 }
 
-/* Actions */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -124,44 +110,78 @@
   justify-content: center;
 }
 
-.mobile-toggle {
+/* Mobile Bottom Pill */
+.mobile-pill-nav {
   display: none;
-  color: var(--effervescent-dark);
 }
 
-/* Mobile */
 @media (max-width: 768px) {
-  .nav-links-desktop {
+  .nav-links-desktop, .cart-trigger {
     display: none;
   }
 
-  .mobile-toggle {
+  .mobile-pill-nav {
+    display: flex;
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90vw, 400px);
+    background: var(--surface-frosted);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 100px;
+    padding: 8px;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .pill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--effervescent-dark);
+    text-decoration: none;
+    opacity: 0.5;
+    padding: 8px 16px;
+    border-radius: 100px;
+    transition: all 0.3s var(--ease-liquid);
+    flex: 1;
+  }
+
+  .pill-item span {
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .pill-item.active {
+    opacity: 1;
+    background: rgba(30, 47, 43, 0.05);
+    color: var(--brew-copper);
+  }
+
+  .pill-cart-wrap {
+    position: relative;
+  }
+
+  .pill-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: var(--ferment-glow);
+    color: var(--effervescent-dark);
+    font-size: 0.6rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    padding: 0 4px;
   }
-}
-
-.nav-links-mobile {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-sm) var(--space-md) var(--space-md);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.nav-link-mobile {
-  text-decoration: none;
-  color: var(--effervescent-dark);
-  font-size: 1.1rem;
-  padding: var(--space-sm) 0;
-  border-bottom: 1px solid var(--border-subtle);
-  opacity: 0.75;
-  transition: opacity var(--duration-smooth) var(--ease-liquid);
-}
-
-.nav-link-mobile:hover {
-  opacity: 1;
 }

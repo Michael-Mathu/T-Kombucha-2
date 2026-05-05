@@ -16,6 +16,13 @@ export default function CartDrawerSmooth() {
   const cartTotal = useCartStore((s) => s.cartTotal());
 
   const [view, setView] = useState<'CART' | 'CHECKOUT'>('CART');
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Reset view when drawer closes
   useEffect(() => {
@@ -49,11 +56,23 @@ export default function CartDrawerSmooth() {
           {/* Drawer */}
           <motion.aside
             className="cart-drawer"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            variants={{
+              initial: isMobile ? { y: '100%' } : { x: '100%' },
+              animate: isMobile ? { y: 0 } : { x: 0 },
+              exit: isMobile ? { y: '100%' } : { x: '100%' },
+            }}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            drag={isMobile ? "y" : false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(_, info) => {
+              if (isMobile && info.offset.y > 150) closeCart();
+            }}
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
           >
+            {isMobile && <div className="cart-drag-handle" />}
             <div className="cart-header">
               {view === 'CHECKOUT' ? (
                 <button 

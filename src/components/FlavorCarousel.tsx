@@ -32,11 +32,17 @@ export default function FlavorCarousel() {
         </motion.div>
       </div>
 
-      <div className="carousel-track" ref={scrollRef}>
+      <motion.div 
+        className="carousel-track" 
+        ref={scrollRef}
+        drag="x"
+        dragConstraints={scrollRef}
+        dragElastic={0.2}
+      >
         {PRODUCTS.map((product, i) => (
           <FlavorCard key={product.id} product={product} index={i} addItem={addItem} setActiveFlavor={setActiveFlavor} />
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -65,7 +65,7 @@ export default function EffervescenceCanvas() {
 
     let animationFrameId: number;
     let particles: Bubble[] = [];
-    const particleCount = window.innerWidth < 768 ? 60 : 120;
+    const particleCount = window.innerWidth < 768 ? 40 : 100;
 
     const resize = () => {
       canvas.width = window.innerWidth;

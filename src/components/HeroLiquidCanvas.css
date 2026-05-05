@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-xl) var(--gutter);
 }
 
 /* SVG living blob */
@@ -138,7 +138,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: var(--space-lg) var(--space-sm);
+    padding: var(--space-lg) var(--gutter);
     min-height: 90vh;
     min-height: 90dvh;
   }

@@ -17,6 +17,16 @@
   display: flex;
   flex-direction: column;
   box-shadow: -20px 0 60px var(--shadow-subtle);
+  touch-action: none;
+}
+
+.cart-drag-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border-subtle);
+  border-radius: 2px;
+  margin: 12px auto 0;
+  flex-shrink: 0;
 }
 
 .cart-header {
@@ -208,8 +218,23 @@
   transform: scale(0.98);
 }
 
-.shipping-note {
-  text-align: center;
-  font-size: 0.75rem;
-  opacity: 0.45;
+@media (max-width: 768px) {
+  .cart-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 90vh;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .cart-header {
+    padding-top: var(--space-xs);
+  }
+
+  .cart-items {
+    padding-bottom: 120px; /* Space for bottom nav */
+  }
 }

@@ -24,9 +24,16 @@
   --space-xl: 120px;
   --space-2xl: 160px;
   
-  /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --line-length: 80ch;
+  /* Fluid Typography */
+  --text-h1: clamp(2.5rem, 8vw, 4.5rem);
+  --text-h2: clamp(1.8rem, 6vw, 3rem);
+  --text-body: clamp(1rem, 4vw, 1.125rem);
+  --text-small: clamp(0.75rem, 3vw, 0.875rem);
+  
+  /* Fluid Spacing & Layout */
+  --space-section: clamp(4rem, 12vw, 10rem);
+  --space-card-padding: clamp(16px, 5vw, 40px);
+  --gutter: clamp(16px, 5vw, 32px);
   
   /* Motion */
   --ease-liquid: cubic-bezier(0.23, 1, 0.32, 1);
@@ -69,9 +76,10 @@ html {
 body {
   background-color: var(--base);
   color: var(--effervescent-dark);
-  font-family: var(--font-sans);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
+  font-size: var(--text-body);
   text-align: left;
   transition: background-color var(--duration-smooth) var(--ease-liquid),
               color var(--duration-smooth) var(--ease-liquid);
@@ -93,6 +101,11 @@ button, .interactive {
   cursor: pointer;
   border: none;
   background: none;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform var(--duration-smooth) var(--ease-liquid), 
               filter var(--duration-smooth) var(--ease-liquid);
 }
@@ -134,7 +147,7 @@ button:active {
 .container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 var(--space-md);
+  padding: 0 var(--gutter);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -148,7 +161,8 @@ button:active {
 
 .grid-breathe {
   display: grid;
-  gap: 2.5rem;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 /* Custom Scrollbar */
@@ -167,7 +181,7 @@ button:active {
 
 /* Typography Overrides for Urban Feel */
 .headline-xl {
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: var(--text-h1);
   line-height: 1.1;
   max-width: 20ch;
 }
