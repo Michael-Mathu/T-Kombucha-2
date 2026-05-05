@@ -30,10 +30,10 @@
 
 .greeting-row {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  justify-content: center;
+  align-items: center;
   gap: var(--space-md);
-  text-align: left;
+  text-align: center;
 }
 
 .greeting-text h1 {
@@ -131,8 +131,8 @@
 .v-label {
   display: flex;
   flex-direction: column;
-  text-align: left;
-  align-items: flex-start;
+  text-align: center;
+  align-items: center;
 }
 
 .v-label span {

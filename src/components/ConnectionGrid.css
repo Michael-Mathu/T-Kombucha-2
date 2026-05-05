@@ -22,6 +22,8 @@
   display: flex;
   gap: var(--space-lg);
   align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .icon-wrap {
@@ -46,16 +48,23 @@
   margin-bottom: 8px;
 }
 
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .card-content h3 {
   font-size: 2rem;
   margin-bottom: 12px;
 }
 
 .card-content p {
-  opacity: 0.6;
+  color: var(--color-text-secondary);
   max-width: 32ch;
   line-height: 1.6;
   margin-bottom: 32px;
+  text-align: center;
 }
 
 .btn-wa {
@@ -81,7 +90,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: clamp(12px, 3vw, 24px);
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .social-card {
@@ -142,19 +151,19 @@
 
   .card-inner {
     flex-direction: column;
-    text-align: left;
+    text-align: center;
     gap: var(--space-md);
-    align-items: flex-start;
+    align-items: center;
   }
 
   .card-content {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .card-content p {
-    text-align: left;
+    text-align: center;
   }
 
   .social-subgrid {

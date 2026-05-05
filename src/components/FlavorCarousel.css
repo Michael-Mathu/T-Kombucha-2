@@ -1,10 +1,13 @@
 .carousel-section {
-  padding: var(--space-xl) 0;
+  padding: var(--space-section) 0;
 }
 
 .section-header {
   text-align: center;
   margin-bottom: var(--space-lg);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .section-tag {
@@ -21,32 +24,28 @@
   font-size: var(--text-h2);
   line-height: 1.15;
   margin-bottom: var(--space-sm);
-}
-
-.section-subtitle {
-  margin: 0 auto;
   text-align: center;
 }
 
-/* Horizontal Scroll Track */
-.carousel-track {
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding: 2rem var(--gutter) 4rem;
-  scrollbar-width: none;
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-secondary);
 }
 
-.carousel-track::-webkit-scrollbar {
-  display: none;
+/* Flavor Grid */
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+  width: 100%;
+  padding-top: var(--space-md);
 }
 
 /* Flavor Card */
 .flavor-card {
-  flex: 0 0 340px;
-  scroll-snap-align: center;
+  width: 100%;
+  max-width: 360px;
+  justify-self: center;
   background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
   border-radius: 24px;
@@ -63,7 +62,7 @@
 /* Card Visual */
 .card-visual {
   position: relative;
-  aspect-ratio: 4/3;
+  aspect-ratio: 1;
   width: 100%;
   height: auto;
   display: flex;
@@ -78,22 +77,22 @@
 }
 
 .card-orb {
-  width: 140px;
-  height: 140px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 35%,
     var(--card-accent),
     transparent 70%
   );
-  opacity: 0.5;
+  opacity: 0.4;
   filter: blur(30px);
   transition: opacity var(--duration-smooth) var(--ease-liquid),
               transform var(--duration-smooth) var(--ease-liquid);
 }
 
 .flavor-card:hover .card-orb {
-  opacity: 0.75;
+  opacity: 0.6;
   transform: scale(1.15);
 }
 
@@ -102,7 +101,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 15%;
   z-index: 1;
   transition: transform var(--duration-smooth) var(--ease-liquid);
 }
@@ -113,8 +113,8 @@
 
 .low-stock-whisper {
   position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
+  top: 16px;
+  right: 16px;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -123,6 +123,7 @@
   backdrop-filter: blur(8px);
   padding: 4px 12px;
   border-radius: 100px;
+  z-index: 2;
 }
 
 /* Card Body */
@@ -130,26 +131,22 @@
   padding: var(--space-md);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-xs);
-  text-align: left;
+  text-align: center;
 }
 
 .card-name {
   font-size: 1.4rem;
   font-weight: 500;
+  color: var(--color-text-primary);
 }
 
 .card-taste {
   font-size: 0.88rem;
-  opacity: 0.65;
+  color: var(--color-text-secondary);
   line-height: 1.55;
-}
-
-.card-benefit {
-  font-size: 0.82rem;
-  opacity: 0.5;
-  line-height: 1.5;
+  max-width: 28ch;
 }
 
 .variant-selector {
@@ -168,13 +165,13 @@
   font-weight: 500;
   border-radius: 10px;
   transition: all 0.3s ease;
-  color: var(--effervescent-dark);
+  color: var(--color-text-primary);
   opacity: 0.6;
 }
 
 .variant-btn.active {
   background: var(--surface);
-  color: var(--effervescent-dark);
+  color: var(--color-text-primary);
   opacity: 1;
   box-shadow: 0 4px 12px var(--shadow-subtle);
 }
@@ -193,24 +190,18 @@
 .card-price {
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--effervescent-dark);
+  color: var(--color-text-primary);
 }
 
-.add-btn-ripple {
-  width: auto !important;
-}
-
-/* Add Button */
 .add-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 24px;
+  padding: 12px 20px;
   min-height: 48px;
-  background: var(--effervescent-dark);
-  color: var(--base);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  font-size: 0.85rem;
   font-weight: 600;
   border-radius: 100px;
   transition: transform var(--duration-smooth) var(--ease-liquid),
@@ -222,22 +213,17 @@
   box-shadow: 0 6px 20px var(--shadow-subtle);
 }
 
-.add-btn:active {
-  transform: scale(0.95);
-}
-
 @media (max-width: 768px) {
-  .carousel-track {
-    padding: 1rem var(--gutter) 3rem;
-    gap: 1rem;
+  .flavor-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
   }
 
   .flavor-card {
-    flex: 0 0 calc(100vw - (2 * var(--gutter)));
-    min-width: 280px;
+    max-width: 100%;
   }
 
   .card-name {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 }

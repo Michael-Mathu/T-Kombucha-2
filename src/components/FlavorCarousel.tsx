@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { PRODUCTS, type ProductSKU, type ProductVariant } from '../data/products';
@@ -10,7 +10,6 @@ import './FlavorCarousel.css';
 
 export default function FlavorCarousel() {
   usePageTitle();
-  const scrollRef = useRef<HTMLDivElement>(null);
   const addItem = useCartStore((s) => s.addItem);
   const setActiveFlavor = useFlavorStore((s) => s.setActiveFlavor);
 
@@ -30,19 +29,19 @@ export default function FlavorCarousel() {
             Each flavor is brewed with intention — raw, alive, and crafted for the city that never stops moving.
           </p>
         </motion.div>
-      </div>
 
-      <motion.div 
-        className="carousel-track" 
-        ref={scrollRef}
-        drag="x"
-        dragConstraints={scrollRef}
-        dragElastic={0.2}
-      >
-        {PRODUCTS.map((product, i) => (
-          <FlavorCard key={product.id} product={product} index={i} addItem={addItem} setActiveFlavor={setActiveFlavor} />
-        ))}
-      </motion.div>
+        <div className="flavor-grid">
+          {PRODUCTS.map((product, i) => (
+            <FlavorCard 
+              key={product.id} 
+              product={product} 
+              index={i} 
+              addItem={addItem} 
+              setActiveFlavor={setActiveFlavor} 
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -61,9 +60,9 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
   return (
     <motion.article
       className="flavor-card"
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, margin: '-10% 0px -10% 0px' }}
+      viewport={{ once: true, margin: '-50px' }}
       onViewportEnter={() => {
         const id = product.id.split('-')[0] as Flavor;
         setActiveFlavor(id);
@@ -71,7 +70,7 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
       transition={{
         duration: 0.6,
         ease: [0.23, 1, 0.32, 1],
-        delay: index * 0.12,
+        delay: index * 0.1,
       }}
     >
       <div
@@ -126,4 +125,3 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
     </motion.article>
   );
 }
-
