@@ -69,7 +69,7 @@ function TicketCard({ batch, index }: { batch: Batch; index: number }) {
         </div>
 
         <div className="ticket-actions">
-          <a href={`mailto:hello@tekombucha.com?subject=RSVP:%20${batch.title}%20Tasting`} className="btn-rsvp">
+          <a href={`mailto:hello@tekombucha.com?subject=RSVP:%20${batch.title}%20Tasting`} className="btn-accent">
             <Mail size={16} />
             RSVP Now
           </a>
@@ -78,7 +78,7 @@ function TicketCard({ batch, index }: { batch: Batch; index: number }) {
               href={generateGCalLink(batch)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-calendar"
+              className="btn-outline"
             >
               <CalendarPlus size={16} />
               Add to Calendar
@@ -111,7 +111,7 @@ export default function EventCalendarPage() {
   });
 
   return (
-    <div className="event-page">
+    <div className="event-page noise-overlay">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
@@ -123,8 +123,8 @@ export default function EventCalendarPage() {
             animate={{ opacity: 1, y: 0 }}
             className="header-content"
           >
-            <span className="section-tag">Community</span>
-            <h1 className="page-title">Event Calendar</h1>
+            <span className="section-badge">Community</span>
+            <h1 className="mega-title">Event <span className="accent">Calendar</span></h1>
             <p className="page-subtitle readable-block">Secure your spot at our upcoming pop-ups, exclusive tastings, and city stands.</p>
           </motion.div>
         </header>

@@ -4,7 +4,7 @@ import MagneticNav from './components/MagneticNav';
 import HeroLiquidCanvas from './components/HeroLiquidCanvas';
 import FlavorCarousel from './components/FlavorCarousel';
 import LivingBrew from './components/LivingBrew';
-import BatchTracker from './components/BatchTracker';
+import TeamSection from './components/TeamSection';
 import ConnectionGrid from './components/ConnectionGrid';
 import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';
@@ -19,6 +19,7 @@ const PartnershipPage = React.lazy(() => import('./components/PartnershipPage'))
 const Wholesale = React.lazy(() => import('./components/Wholesale'));
 const PrivacyPage = React.lazy(() => import('./components/PrivacyPage'));
 const TermsPage = React.lazy(() => import('./components/TermsPage'));
+const FlavorDetailPage = React.lazy(() => import('./components/FlavorDetailPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
 
 function PageLoader() {
@@ -62,10 +63,10 @@ function App() {
                       <FlavorCarousel />
                     </section>
                     <section className="reveal-section">
-                      <BatchTracker />
+                      <LivingBrew />
                     </section>
                     <section className="reveal-section">
-                      <LivingBrew />
+                      <TeamSection />
                     </section>
                     <section className="reveal-section">
                       <ConnectionGrid />
@@ -78,6 +79,7 @@ function App() {
                 <Route path="/wholesale" element={<Wholesale />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
+                <Route path="/flavor/:id" element={<FlavorDetailPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

@@ -1,3 +1,7 @@
+/* ============================================================
+   Hero — Gigi-style product-forward 2-column
+   ============================================================ */
+
 .hero {
   position: relative;
   min-height: 100vh;
@@ -6,10 +10,22 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: var(--space-xl) var(--gutter);
+  padding: var(--space-xl) var(--gutter) var(--space-md);
+  background: var(--color-bg);
 }
 
-/* SVG living blob */
+/* Ambient background gradients */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 600px 400px at 15% 30%, var(--accent-glow), transparent),
+    radial-gradient(ellipse 500px 500px at 85% 70%, var(--accent-glow), transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* SVG living blob — kept as subtle accent */
 .hero-svg {
   position: absolute;
   inset: 0;
@@ -17,6 +33,7 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
+  opacity: 0.4;
 }
 
 .hero-blob {
@@ -24,134 +41,174 @@
   transform-origin: center;
 }
 
-/* Floating effervescent bubbles */
-.hero-bubbles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.bubble {
-  position: absolute;
-  bottom: -20px;
-  border-radius: 50%;
-  background: var(--ferment-glow);
-  animation: float-up linear infinite;
-}
-
-@keyframes float-up {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.3;
-  }
-  90% {
-    opacity: 0.15;
-  }
-  100% {
-    transform: translateY(-100vh) scale(0.4);
-    opacity: 0;
-  }
-}
-
-/* Hero Content */
+/* ─── Hero Content ─── */
 .hero-content {
   position: relative;
   z-index: 2;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── 2-Column Grid ─── */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+  padding-top: 24px;
+}
+
+/* ─── Left: Copy ─── */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.hero-headline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
 }
 
 .hero-headline {
-  color: var(--effervescent-dark);
+  text-align: left;
+  line-height: 0.92 !important;
 }
 
 .hero-subhead {
-  text-align: center;
-  max-width: 44ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 440px;
+  text-align: left;
 }
 
-/* CTA Buttons */
 .hero-cta-row {
   display: flex;
-  gap: var(--space-sm);
+  gap: 12px;
   flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.cta-arrow {
+  transition: transform var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-accent:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* ─── Right: Product ─── */
+.hero-product {
+  position: relative;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: var(--space-xs);
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 36px;
-  background: var(--effervescent-dark);
-  color: var(--base);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
-  border-radius: 100px;
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  transition: transform var(--duration-smooth) var(--ease-liquid),
-              box-shadow var(--duration-smooth) var(--ease-liquid);
+.hero-product-glow {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.15;
+  filter: blur(80px);
+  transform: scale(0.8);
+  pointer-events: none;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(30, 47, 43, 0.18);
+.hero-product-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.25))
+          drop-shadow(0 12px 30px rgba(0, 0, 0, 0.15))
+          contrast(1.08)
+          saturate(1.05);
+  transition: transform 0.8s var(--ease-liquid),
+              filter 0.8s var(--ease-liquid);
 }
 
-.btn-primary:active {
-  transform: scale(0.97);
+.hero-product:hover .hero-product-img {
+  transform: scale(1.05) translateY(-8px);
+  filter: drop-shadow(0 60px 100px rgba(0, 0, 0, 0.35))
+          drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2))
+          contrast(1.12)
+          saturate(1.08);
 }
 
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 36px;
-  background: transparent;
-  color: var(--color-text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 500;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 100px;
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  transition: border-color var(--duration-smooth) var(--ease-liquid),
-              background var(--duration-smooth) var(--ease-liquid);
+/* ─── Scroll Indicator ─── */
+.hero-scroll-indicator {
+  margin-top: 48px;
 }
 
-.btn-ghost:hover {
-  border-color: var(--ferment-glow);
-  background: var(--border-subtle);
-}
+/* ============================================================
+   Responsive
+   ============================================================ */
 
 @media (max-width: 768px) {
   .hero {
-    padding: var(--space-lg) var(--gutter);
-    min-height: 90vh;
-    min-height: 90dvh;
+    padding: calc(var(--space-lg) + 40px) var(--gutter) var(--space-md);
+    min-height: 100svh;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+    order: 2;
+  }
+
+  .hero-headline {
+    text-align: center !important;
+  }
+
+  .hero-subhead {
+    text-align: center;
+  }
+
+  .hero-product {
+    order: 1;
+  }
+
+  .hero-product-img {
+    max-width: 240px;
   }
 
   .hero-cta-row {
     flex-direction: column;
     width: 100%;
-    padding: 0 var(--space-sm);
   }
 
-  .btn-primary,
-  .btn-ghost {
+  .feature-pills {
     justify-content: center;
-    width: 100%;
+  }
+
+  .hero-scroll-indicator {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-product-img {
+    max-width: 300px;
   }
 }

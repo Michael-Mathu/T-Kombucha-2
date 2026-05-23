@@ -1,7 +1,30 @@
+/* ============================================================
+   Flavor Grid — Gigi-style D2C storefront
+   ============================================================ */
+
 .carousel-section {
   padding: var(--space-section) 0;
+  background: var(--color-bg);
+  position: relative;
+  overflow: hidden;
 }
 
+/* ─── Section Header ─── */
+.shop-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.shop-mega-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-align: center;
+}
+
+/* Legacy section-header (still used in sub-pages) */
 .section-header {
   text-align: center;
   margin-bottom: var(--space-lg);
@@ -32,51 +55,55 @@
   color: var(--color-text-secondary);
 }
 
-/* Flavor Grid */
+/* ─── Grid ─── */
 .flavor-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   width: 100%;
-  padding-top: var(--space-md);
 }
 
-/* Flavor Card */
+/* ─── Flavor Card ─── */
 .flavor-card {
   width: 100%;
-  max-width: 360px;
-  justify-self: center;
-  background: var(--surface-frosted);
-  border: 1px solid var(--border-subtle);
+  background: var(--color-card-bg);
+  border: 2px solid var(--color-card-border);
   border-radius: 24px;
   overflow: hidden;
   transition: transform var(--duration-smooth) var(--ease-liquid),
-              box-shadow var(--duration-smooth) var(--ease-liquid);
+              box-shadow var(--duration-smooth) var(--ease-liquid),
+              border-color var(--duration-smooth) var(--ease-liquid);
 }
 
 .flavor-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 60px var(--shadow-subtle);
+  box-shadow: 0 24px 64px var(--shadow-subtle);
+  border-color: var(--accent);
 }
 
-/* Card Visual */
+/* ─── Card Visual (image area) ─── */
+.card-visual-link {
+  text-decoration: none;
+  display: block;
+}
+
 .card-visual {
   position: relative;
   aspect-ratio: 1;
   width: 100%;
-  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(
     145deg,
-    rgba(249, 249, 245, 0.9),
-    rgba(249, 249, 245, 0.5)
+    rgba(249, 249, 245, 0.95),
+    rgba(249, 249, 245, 0.6)
   );
   overflow: hidden;
 }
 
 .card-orb {
+  position: absolute;
   width: 160px;
   height: 160px;
   border-radius: 50%;
@@ -85,15 +112,15 @@
     var(--card-accent),
     transparent 70%
   );
-  opacity: 0.4;
-  filter: blur(30px);
+  opacity: 0.3;
+  filter: blur(40px);
   transition: opacity var(--duration-smooth) var(--ease-liquid),
               transform var(--duration-smooth) var(--ease-liquid);
 }
 
 .flavor-card:hover .card-orb {
-  opacity: 0.6;
-  transform: scale(1.15);
+  opacity: 0.5;
+  transform: scale(1.3);
 }
 
 .card-product-img {
@@ -102,20 +129,28 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 15%;
+  padding: 12%;
   z-index: 1;
-  transition: transform var(--duration-smooth) var(--ease-liquid);
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.16))
+          contrast(1.06)
+          saturate(1.02);
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              filter var(--duration-smooth) var(--ease-liquid);
 }
 
 .flavor-card:hover .card-product-img {
-  transform: scale(1.04);
+  transform: scale(1.08) translateY(-6px);
+  filter: drop-shadow(0 35px 70px rgba(0, 0, 0, 0.24))
+          contrast(1.1)
+          saturate(1.05);
 }
 
 .low-stock-whisper {
   position: absolute;
   top: 16px;
   right: 16px;
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--brew-copper);
@@ -126,34 +161,98 @@
   z-index: 2;
 }
 
-/* Card Body */
+/* View details overlay on hover */
+.card-view-cta {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 100px;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.3s, transform 0.3s var(--ease-liquid);
+}
+
+.flavor-card:hover .card-view-cta {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── Card Body ─── */
 .card-body {
-  padding: var(--space-md);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-  text-align: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.card-name-link {
+  text-decoration: none;
 }
 
 .card-name {
-  font-size: 1.4rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
   color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: color var(--duration-smooth);
+}
+
+.card-name-link:hover .card-name {
+  color: var(--accent);
 }
 
 .card-taste {
-  font-size: 0.88rem;
-  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
   line-height: 1.55;
-  max-width: 28ch;
+  font-family: var(--font-sans);
 }
 
+/* ─── Tags ─── */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.card-benefit-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-tag-pill {
+  padding: 3px 10px;
+  background: rgba(18, 18, 18, 0.04);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Variant Selector ─── */
 .variant-selector {
   display: flex;
-  gap: 8px;
-  margin: var(--space-xs) 0;
-  background: var(--border-subtle);
+  gap: 6px;
+  margin: 6px 0;
+  background: rgba(18, 18, 18, 0.04);
   padding: 4px;
   border-radius: 12px;
   width: fit-content;
@@ -161,36 +260,40 @@
 
 .variant-btn {
   padding: 6px 16px;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
   border-radius: 10px;
   transition: all 0.3s ease;
   color: var(--color-text-primary);
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 .variant-btn.active {
-  background: var(--surface);
+  background: var(--color-card-bg);
   color: var(--color-text-primary);
   opacity: 1;
   box-shadow: 0 4px 12px var(--shadow-subtle);
 }
 
+/* ─── Card Footer ─── */
 .card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--border-subtle);
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-card-border);
   width: 100%;
 }
 
 .card-price {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
   color: var(--color-text-primary);
+  letter-spacing: -0.02em;
 }
 
 .add-btn {
@@ -198,11 +301,13 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  min-height: 48px;
+  min-height: 44px;
   background: var(--color-text-primary);
   color: var(--color-bg);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   border-radius: 100px;
   transition: transform var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid);
@@ -213,17 +318,156 @@
   box-shadow: 0 6px 20px var(--shadow-subtle);
 }
 
-@media (max-width: 768px) {
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .flavor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .flavor-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    gap: 32px;
   }
 
   .flavor-card {
     max-width: 100%;
   }
 
-  .card-name {
-    font-size: 1.6rem;
+  .card-body {
+    padding: 20px;
+    text-align: center;
+    align-items: center;
   }
+
+  .card-name {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .card-tags {
+    justify-content: center;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   Ritual Compass Selector
+   ============================================================ */
+.ritual-compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 12px;
+  padding: 0 var(--gutter);
+}
+
+.compass-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin: 0;
+}
+
+.compass-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.intention-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.intention-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 38px;
+  min-width: auto;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  color: var(--color-text-secondary);
+  transition: all var(--duration-smooth) var(--ease-liquid);
+}
+
+.intention-btn:hover {
+  border-color: var(--btn-accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+}
+
+.intention-btn.active {
+  background: var(--btn-accent-color);
+  border-color: var(--btn-accent-color);
+  color: var(--color-text-inverse) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.intent-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transition: all var(--duration-smooth) var(--ease-liquid);
+}
+
+.intention-btn.active .intent-dot {
+  background-color: var(--color-text-inverse) !important;
+  transform: scale(1.2);
+}
+
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  min-height: 38px;
+  min-width: auto;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FF6B6B;
+  transition: opacity 0.3s;
+}
+
+.reset-btn:hover {
+  opacity: 0.8;
 }

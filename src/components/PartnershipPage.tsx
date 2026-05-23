@@ -25,7 +25,7 @@ export default function PartnershipPage() {
   };
 
   return (
-    <div className="partnership-page">
+    <div className="partnership-page noise-overlay">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
@@ -38,15 +38,15 @@ export default function PartnershipPage() {
             animate={{ opacity: 1, y: 0 }}
             className="hero-centered"
           >
-            <span className="section-tag">Partnership</span>
-            <h1 className="headline-xl">Stock the Ritual</h1>
+            <span className="section-badge">Partnership</span>
+            <h1 className="mega-title">Stock the <span className="accent">Ritual</span></h1>
             <p className="text-body readable-block">
               Bring living culture to your café, studio, or shop. Small-batch, direct-delivery, and a commitment to urban wellness.
             </p>
             
             <div className="hero-actions">
-              <a href="#apply" className="btn-primary">Apply Now</a>
-              <button className="btn-ghost" onClick={() => setIsLoginOpen(true)}>
+              <a href="#apply" className="btn-accent">Apply Now</a>
+              <button className="btn-outline" onClick={() => setIsLoginOpen(true)}>
                 Already a partner? Sign In
               </button>
             </div>
@@ -69,7 +69,7 @@ export default function PartnershipPage() {
                   <CheckCircle size={64} className="icon-success" />
                   <h2>Your application is brewing</h2>
                   <p>We've received your details. Our team will review your space and be in touch within 24 hours.</p>
-                  <Link to="/" className="btn-primary">Return Home</Link>
+                  <Link to="/" className="btn-accent">Return Home</Link>
                 </motion.div>
               ) : (
                 <motion.div 
@@ -173,7 +173,7 @@ export default function PartnershipPage() {
                       />
                     </div>
 
-                    <button type="submit" className="btn-primary form-submit" disabled={isSubmitting}>
+                    <button type="submit" className="btn-accent form-submit" disabled={isSubmitting}>
                       {isSubmitting ? <Loader2 className="spin" size={20} /> : (
                         <>
                           Submit Application

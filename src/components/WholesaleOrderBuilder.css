@@ -30,12 +30,16 @@
 }
 
 .header-info h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
   font-size: 1.5rem;
-  font-weight: 600;
 }
 
 .header-info p {
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   opacity: 0.5;
 }
 
@@ -47,7 +51,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all var(--duration-smooth) var(--ease-liquid);
 }
 
 .builder-close:hover {
@@ -126,9 +130,10 @@
 }
 
 .item-price {
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--brew-copper);
+  color: var(--accent);
 }
 
 .item-controls {
@@ -203,10 +208,24 @@
 
 .whatsapp-submit {
   width: 100%;
-  padding: 20px;
-  font-size: 1.1rem;
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
   background: #25D366 !important;
   color: white !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.whatsapp-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
 }
 
 .footer-note {

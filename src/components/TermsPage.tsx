@@ -6,7 +6,7 @@ export default function TermsPage() {
   usePageTitle('Terms of Service');
 
   return (
-    <div className="legal-page">
+    <div className="legal-page noise-overlay">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
@@ -14,8 +14,8 @@ export default function TermsPage() {
             Back to Brews
           </Link>
           <div className="header-content">
-            <span className="section-tag">Legal</span>
-            <h1 className="page-title">Terms of Service</h1>
+            <span className="section-badge">Legal</span>
+            <h1 className="mega-title">Terms of <span className="accent">Service</span></h1>
             <p className="page-subtitle">Last updated: May 2026</p>
           </div>
         </header>

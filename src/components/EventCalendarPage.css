@@ -202,41 +202,12 @@
   margin-top: var(--space-md);
 }
 
-.btn-rsvp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.ticket-actions .btn-accent,
+.ticket-actions .btn-outline {
   padding: 10px 20px;
-  background: var(--ferment-glow);
-  color: #1E2F2B;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.btn-rsvp:hover {
-  transform: translateY(-2px);
-}
-
-.btn-calendar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  background: var(--border-subtle);
-  color: var(--color-text-primary);
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 0.85rem;
-  text-decoration: none;
-  transition: background 0.2s ease;
-}
-
-.btn-calendar:hover {
-  background: rgba(255,255,255,0.15);
+  min-height: auto;
+  font-size: 0.8rem;
+  border-radius: 100px;
 }
 
 /* Mobile Adjustments */
@@ -280,7 +251,8 @@
     flex-direction: column;
   }
   
-  .btn-rsvp, .btn-calendar {
+  .ticket-actions .btn-accent,
+  .ticket-actions .btn-outline {
     width: 100%;
     justify-content: center;
   }

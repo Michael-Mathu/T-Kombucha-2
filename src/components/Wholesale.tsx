@@ -114,7 +114,7 @@ export default function Wholesale() {
   }
 
   return (
-    <div className="wholesale-dashboard">
+    <div className="wholesale-dashboard noise-overlay">
       <div className="container">
         <header className="dashboard-header">
           <div className="header-top">
@@ -127,7 +127,7 @@ export default function Wholesale() {
           
           <div className="greeting-row">
             <div className="greeting-text">
-              <span className="section-tag">Partner Portal</span>
+              <span className="section-badge">Partner Portal</span>
               <h1>Welcome back, {partnerName}</h1>
               <p>Your current order cycle closes this Friday at 4:00 PM.</p>
             </div>

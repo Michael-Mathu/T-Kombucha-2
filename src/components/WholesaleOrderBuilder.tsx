@@ -103,7 +103,7 @@ export default function WholesaleOrderBuilder({ isOpen, onClose }: WholesaleOrde
                   <span className="total-amount">KSh {cartTotal.toLocaleString()}</span>
                 </div>
                 
-                <button className="btn-primary whatsapp-submit" onClick={handleWhatsAppSubmit}>
+                <button className="btn-accent whatsapp-submit" onClick={handleWhatsAppSubmit}>
                   <MessageSquare size={20} />
                   Submit via WhatsApp
                   <ArrowRight size={20} />

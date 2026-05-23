@@ -33,7 +33,7 @@ export default function Network() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="section-tag">Network</span>
+            <span className="section-badge">Network</span>
             <h2 className="section-title">Rooted in Place</h2>
             <p className="text-body">
               We aren't a massive entity. We are a collective part of the city we brew in. That means sourcing our ingredients from the people and places we know, and growing together.
@@ -68,11 +68,11 @@ export default function Network() {
                 Collaborate with the brew alchemists. Whether you're a stockist, an event organizer, or a community project — let's build something real.
               </p>
               <div className="cta-actions">
-                <Link to="/partnership" className="btn-primary">
+                <Link to="/partnership" className="btn-accent">
                   Partner Portal
                   <ArrowRight size={18} />
                 </Link>
-                <a href="mailto:thebrewalchemists@gmail.com" className="btn-ghost">
+                <a href="mailto:thebrewalchemists@gmail.com" className="btn-outline">
                   Direct Inquiry
                 </a>
               </div>

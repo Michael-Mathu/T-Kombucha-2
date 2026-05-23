@@ -1,3 +1,7 @@
+/* ============================================================
+   MagneticNav — Gigi-style fixed architectural nav
+   ============================================================ */
+
 .magnetic-nav {
   position: fixed;
   top: 0;
@@ -21,76 +25,87 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-sm) var(--space-md);
+  padding: 0 var(--gutter);
   height: 72px;
 }
 
+/* ─── Logo ─── */
 .nav-logo {
   text-decoration: none;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  height: 48px;
+  height: 44px;
   width: auto;
   filter: invert(var(--logo-invert, 0));
   transition: filter var(--duration-smooth) var(--ease-liquid);
 }
 
+/* ─── Desktop Links ─── */
 .nav-links-desktop {
   display: flex;
-  gap: var(--space-md);
+  gap: 36px;
+  align-items: center;
 }
 
 .nav-link {
   text-decoration: none;
-  color: var(--effervescent-dark);
-  font-size: 0.9rem;
-  font-weight: 600;
-  opacity: 0.65;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
   transition: opacity var(--duration-smooth) var(--ease-liquid);
   position: relative;
+  padding: 4px 0;
 }
 
-.nav-link::after {
-  content: '';
+.nav-link-underline {
   position: absolute;
-  bottom: -4px;
+  bottom: -2px;
   left: 0;
-  width: 0;
-  height: 1.5px;
-  background: var(--ferment-glow);
-  transition: width var(--duration-smooth) var(--ease-liquid);
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-smooth) var(--ease-liquid);
 }
 
 .nav-link:hover {
   opacity: 1;
 }
 
-.nav-link:hover::after {
-  width: 100%;
+.nav-link:hover .nav-link-underline {
+  transform: scaleX(1);
 }
 
+/* ─── Actions ─── */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 12px;
 }
 
-.theme-toggle, .cart-trigger {
+.theme-toggle,
+.cart-trigger {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  color: var(--effervescent-dark);
+  color: var(--color-text-primary);
   transition: background var(--duration-smooth) var(--ease-liquid);
 }
 
-.theme-toggle:hover, .cart-trigger:hover {
+.theme-toggle:hover,
+.cart-trigger:hover {
   background: var(--border-subtle);
 }
 
@@ -98,28 +113,113 @@
   position: absolute;
   top: 2px;
   right: 2px;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
-  background: var(--ferment-glow);
-  color: var(--effervescent-dark);
-  font-size: 0.65rem;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--color-text-primary);
+  font-size: 0.6rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Mobile Bottom Pill */
+/* ─── CTA Button (desktop) ─── */
+.nav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.nav-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.mobile-menu-trigger {
+  display: none;
+  color: var(--color-text-primary);
+}
+
+/* ─── Mobile Dropdown ─── */
+.mobile-dropdown {
+  display: none;
+}
+
+/* ─── Mobile Bottom Pill ─── */
 .mobile-pill-nav {
   display: none;
 }
 
+/* ============================================================
+   Responsive
+   ============================================================ */
+
 @media (max-width: 768px) {
-  .nav-links-desktop, .cart-trigger {
+  .nav-links-desktop {
     display: none;
   }
 
+  .nav-cta-btn {
+    display: none;
+  }
+
+  .cart-trigger {
+    display: flex;
+  }
+
+  .mobile-menu-trigger {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .mobile-dropdown {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--gutter) 24px;
+    gap: 4px;
+    overflow: hidden;
+    background: var(--surface-frosted);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mobile-nav-link {
+    text-decoration: none;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    transition: color var(--duration-smooth);
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--accent);
+  }
+
+  .mobile-cta {
+    margin-top: 12px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Bottom pill nav */
   .mobile-pill-nav {
     display: flex;
     position: fixed;
@@ -144,7 +244,7 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    color: var(--effervescent-dark);
+    color: var(--color-text-primary);
     text-decoration: none;
     opacity: 0.5;
     padding: 8px 16px;
@@ -161,7 +261,7 @@
   .pill-item.active {
     opacity: 1;
     background: rgba(30, 47, 43, 0.05);
-    color: var(--brew-copper);
+    color: var(--accent);
   }
 
   .pill-cart-wrap {
@@ -172,8 +272,8 @@
     position: absolute;
     top: -6px;
     right: -10px;
-    background: var(--ferment-glow);
-    color: var(--effervescent-dark);
+    background: var(--accent);
+    color: var(--color-text-primary);
     font-size: 0.6rem;
     font-weight: 700;
     min-width: 16px;

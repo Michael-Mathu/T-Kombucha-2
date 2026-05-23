@@ -1,26 +1,40 @@
+/* ============================================================
+   Té Kombucha — Global Design System
+   Gigi-inspired architectural aesthetic
+   ============================================================ */
+
 :root {
-  /* Colors - Light Theme (Default) */
-  --color-text-primary: #141f1c;      /* obsidian charcoal */
-  --color-text-secondary: #364541;    /* deep graphite */
-  --color-text-muted: #52635f;        /* slate grey (highly legible) */
+  /* ─── Typography ─── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* ─── Colors — Light Theme (Default) ─── */
+  --color-text-primary: #121212;
+  --color-text-secondary: #364541;
+  --color-text-muted: #52635f;
   --color-text-inverse: #ffffff;
   --color-bg: #fcfcf9;
   --color-card-bg: #ffffff;
-  --color-card-border: rgba(20, 31, 28, 0.1);
+  --color-card-border: rgba(18, 18, 18, 0.10);
+
+  /* Accent — kombucha green */
+  --accent: #1a8b5c;
+  --accent-glow: rgba(26, 139, 92, 0.25);
 
   /* Legacy / Functional Tokens */
   --base: var(--color-bg);
-  --brew-copper: #b38a6a;             /* slightly darkened for contrast */
-  --ferment-glow: #1a8b5c;            /* higher contrast green for light mode */
+  --brew-copper: #b38a6a;
+  --ferment-glow: var(--accent);
   --effervescent-dark: var(--color-text-primary);
   --surface: var(--color-card-bg);
   --surface-frosted: rgba(255, 255, 255, 0.85);
   --border-subtle: var(--color-card-border);
   --shadow-subtle: rgba(20, 31, 28, 0.08);
   --text-inverse: var(--color-text-inverse);
-  --surface-inverse: #141f1c;
-  
-  /* Spacing Scale */
+  --surface-inverse: #121212;
+
+  /* ─── Spacing Scale ─── */
   --space-2xs: 4px;
   --space-xs: 8px;
   --space-sm: 24px;
@@ -28,40 +42,46 @@
   --space-lg: 80px;
   --space-xl: 120px;
   --space-2xl: 160px;
-  
-  /* Fluid Typography */
+
+  /* ─── Fluid Typography ─── */
+  --text-mega: clamp(2.8rem, 8vw + 1rem, 5rem);
   --text-h1: clamp(2.5rem, 8vw, 4.5rem);
   --text-h2: clamp(1.8rem, 6vw, 3rem);
   --text-body: clamp(1rem, 4vw, 1.125rem);
   --text-small: clamp(0.75rem, 3vw, 0.875rem);
-  
-  /* Fluid Spacing & Layout */
+
+  /* ─── Fluid Spacing & Layout ─── */
   --space-section: clamp(4rem, 12vw, 10rem);
   --space-card-padding: clamp(16px, 5vw, 40px);
   --gutter: clamp(16px, 5vw, 32px);
-  
-  /* Motion */
+
+  /* ─── Motion ─── */
   --ease-liquid: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-smooth: 400ms;
-  
-  /* Bubble Particles */
+  --duration-slow: 800ms;
+
+  /* ─── Bubble Particles ─── */
   --bubble-alpha: 0.15;
   --bubble-alpha-hover: 0.35;
   --bubble-transition: 0.6s var(--ease-liquid);
 }
 
 [data-theme='dark'] {
-  --color-text-primary: #f2f5f3;      /* bright off-white */
-  --color-text-secondary: #c2cfc9;    /* cool silver grey */
-  --color-text-muted: #8da399;        /* saturated muted green */
-  --color-text-inverse: #141f1c;
-  --color-bg: #0d1412;                /* deeper background for contrast */
+  --color-text-primary: #f2f5f3;
+  --color-text-secondary: #c2cfc9;
+  --color-text-muted: #8da399;
+  --color-text-inverse: #121212;
+  --color-bg: #0d1412;
   --color-card-bg: rgba(255, 255, 255, 0.04);
   --color-card-border: rgba(255, 255, 255, 0.08);
 
+  --accent: #e2f452;
+  --accent-glow: rgba(226, 244, 82, 0.20);
+
   --base: var(--color-bg);
   --brew-copper: #d4b59a;
-  --ferment-glow: #e2f452;            /* high contrast neon */
+  --ferment-glow: var(--accent);
   --effervescent-dark: var(--color-text-primary);
   --surface: var(--color-card-bg);
   --surface-frosted: rgba(13, 20, 18, 0.7);
@@ -71,6 +91,10 @@
   --surface-inverse: #ffffff;
   --logo-invert: 1;
 }
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
 
 * {
   margin: 0;
@@ -87,7 +111,7 @@ html {
 body {
   background-color: var(--color-bg);
   color: var(--color-text-secondary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
   line-height: 1.6;
   font-size: var(--text-body);
@@ -103,6 +127,10 @@ body {
   min-height: 100vh;
 }
 
+/* ============================================================
+   Typography System
+   ============================================================ */
+
 h1, h2, h3, h4 {
   color: var(--color-text-primary);
   text-align: center;
@@ -114,7 +142,114 @@ h1, h2, h3, h4 {
   color: var(--color-text-muted);
 }
 
-/* Smoothness Manifesto - Micro-interactions */
+/* Gigi-style mega headings */
+.mega-title {
+  font-family: var(--font-display);
+  font-size: var(--text-mega);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.mega-title .accent {
+  color: var(--accent);
+}
+
+/* Section badge — mono, uppercase, small */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.section-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.section-badge.dark {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  padding: 0;
+}
+
+.section-badge.dark::before {
+  display: none;
+}
+
+/* Section sub-label — mono tracker */
+.section-mono {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Feature pills row */
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.feature-pill::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Noise Overlay — Gigi texture
+   ============================================================ */
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
 button, .interactive {
   cursor: pointer;
   border: none;
@@ -124,7 +259,7 @@ button, .interactive {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--duration-smooth) var(--ease-liquid), 
+  transition: transform var(--duration-smooth) var(--ease-liquid),
               filter var(--duration-smooth) var(--ease-liquid);
 }
 
@@ -132,7 +267,126 @@ button:active {
   transform: scale(0.96);
 }
 
-/* Liquid Ripple Effect Wrapper */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-accent:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid var(--color-text-primary);
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background var(--duration-smooth) var(--ease-liquid),
+              border-color var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: rgba(26, 139, 92, 0.05);
+}
+
+/* Legacy btn-primary / btn-ghost — keep for sub-pages */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: var(--effervescent-dark);
+  color: var(--base);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(30, 47, 43, 0.18);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: border-color var(--duration-smooth) var(--ease-liquid),
+              background var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ferment-glow);
+  background: var(--border-subtle);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform var(--duration-smooth) var(--ease-liquid);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   Liquid Ripple Effect
+   ============================================================ */
+
 .liquid-wrap {
   position: relative;
   overflow: hidden;
@@ -154,14 +408,20 @@ button:active {
   }
 }
 
-/* Glassmorphism / Frosted Glass */
+/* ============================================================
+   Glassmorphism / Frosted Glass
+   ============================================================ */
+
 .frosted {
   backdrop-filter: blur(12px);
   background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
 }
 
-/* Layout Utilities */
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
+
 .container {
   max-width: 1400px;
   margin: 0 auto;
@@ -183,7 +443,10 @@ button:active {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
-/* Custom Scrollbar */
+/* ============================================================
+   Custom Scrollbar
+   ============================================================ */
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -197,7 +460,10 @@ button:active {
   border-radius: 10px;
 }
 
-/* Typography Overrides for Urban Feel */
+/* ============================================================
+   Typography Overrides
+   ============================================================ */
+
 .headline-xl {
   font-size: var(--text-h1);
   line-height: 1.1;
@@ -207,6 +473,37 @@ button:active {
 .text-body {
   max-width: var(--line-length);
   font-size: 1.125rem;
+  color: var(--color-text-secondary);
+}
+
+/* Section header shared */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brew-copper);
+  margin-bottom: var(--space-xs);
+}
+
+.section-title {
+  font-size: var(--text-h2);
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
   color: var(--color-text-secondary);
 }
 
@@ -221,4 +518,36 @@ button:active {
     text-align: left;
     padding: 0;
   }
+
+  .btn-accent, .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   Scroll indicator widget (Gigi-style)
+   ============================================================ */
+
+.scroll-indicator {
+  width: 22px;
+  height: 36px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-dot {
+  width: 4px;
+  height: 8px;
+  background: var(--color-text-muted);
+  border-radius: 100px;
+  animation: scroll-bounce 2s var(--ease-liquid) infinite;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.3; }
 }

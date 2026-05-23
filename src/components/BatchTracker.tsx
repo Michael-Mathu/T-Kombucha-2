@@ -19,7 +19,7 @@ export default function BatchTracker() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <span className="section-tag">Live Status</span>
+          <span className="section-badge">Live Status</span>
           <h2 className="section-title">Current Brews</h2>
           <p className="section-subtitle">Real-time data from the primary fermenters.</p>
         </motion.div>
@@ -108,10 +108,10 @@ export default function BatchTracker() {
           transition={{ delay: 0.4 }}
         >
           <div className="cta-box">
-            <span className="section-tag">Community</span>
+            <span className="section-badge">Community</span>
             <h3>Join our upcoming tastings</h3>
             <p>We host pop-up events and city stands across Nairobi. Find out where we'll be next.</p>
-            <Link to="/events" className="btn-secondary">View Event Calendar</Link>
+            <Link to="/events" className="btn-accent">View Event Calendar</Link>
           </div>
         </motion.div>
       </div>

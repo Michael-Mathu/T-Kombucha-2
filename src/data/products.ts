@@ -40,7 +40,7 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'hibiscus-strawberry',
     name: 'Hibiscus & Strawberry',
     description: {
-      taste: 'Wild hibiscus petals paired with sun-ripened strawberries.',
+      taste: 'A moment of creative pause. "For when your mind is buzzing and you need a burst of bright, juicy clarity. Steep yourself in a sunset-hued glass of this blend—a vibrant companion to your morning journaling, a sketch break, or simply watching the city move from your window."',
       benefit: 'Antioxidant-rich glow. A botanical infusion designed to brighten your complexion.',
       ritual: 'Your moment, brewed. Best enjoyed at golden hour.'
     },
@@ -72,7 +72,7 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'mango-basil',
     name: 'Mango & Basil',
     description: {
-      taste: 'Ripe mango sweetness with a crisp, peppery basil finish.',
+      taste: 'Fuel for the forward momentum. "When your to-do list is a challenge you can\'t wait to conquer. The lush sweetness of mango meets the crisp, herbaceous focus of basil—your crisp, herbal co-pilot for powering through deep work, your post-workout cool-down, or pre-presentation prep."',
       benefit: 'Digestive harmony. A living ferment that supports gut health.',
       ritual: 'Best served ice-cold after a midday yoga session.'
     },
@@ -104,7 +104,7 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'lemon-ginger',
     name: 'Lemon & Ginger',
     description: {
-      taste: 'Cold-pressed lemon zest with a sharp, warming ginger kick.',
+      taste: 'Ritual of resilience. "For mornings that demand you show up, or for a gentler reset after a long day. This blend’s bright, sharp zest and warming kick is a daily reset button—bold enough for your morning routine, comforting enough for evening wind-down."',
       benefit: 'Immunity ritual. Packed with live cultures and gingerols.',
       ritual: 'The ultimate morning reset or the perfect afternoon pick-me-up.'
     },

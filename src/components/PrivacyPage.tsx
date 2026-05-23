@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   usePageTitle('Privacy Policy');
 
   return (
-    <div className="legal-page">
+    <div className="legal-page noise-overlay">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
@@ -14,8 +14,8 @@ export default function PrivacyPage() {
             Back to Brews
           </Link>
           <div className="header-content">
-            <span className="section-tag">Legal</span>
-            <h1 className="page-title">Privacy Policy</h1>
+            <span className="section-badge">Legal</span>
+            <h1 className="mega-title">Privacy <span className="accent">Policy</span></h1>
             <p className="page-subtitle">Last updated: May 2026</p>
           </div>
         </header>
