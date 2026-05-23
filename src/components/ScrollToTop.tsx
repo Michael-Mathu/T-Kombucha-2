@@ -6,16 +6,22 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      // Find the element by the hash id (without the '#')
       const id = hash.substring(1);
-      const element = document.getElementById(id);
-      if (element) {
-        // Subtle timeout to allow dynamic content rendering or route transition to complete
-        const timer = setTimeout(() => {
+      
+      // Polling loop to wait for lazy-loaded components to render target elements in the DOM
+      let retries = 0;
+      const interval = setInterval(() => {
+        const element = document.getElementById(id);
+        if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 150);
-        return () => clearTimeout(timer);
-      }
+          clearInterval(interval);
+        } else if (retries > 30) { // Limit to 3 seconds max (30 * 100ms)
+          clearInterval(interval);
+        }
+        retries++;
+      }, 100);
+
+      return () => clearInterval(interval);
     } else {
       window.scrollTo({
         top: 0,

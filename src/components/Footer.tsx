@@ -68,9 +68,9 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col">
             <h4 className="footer-heading">Products</h4>
-            <Link to="/#shop">Hibiscus & Strawberry</Link>
-            <Link to="/#shop">Mango & Basil</Link>
-            <Link to="/#shop">Lemon & Ginger</Link>
+            <Link to="/flavor/hibiscus-strawberry">Hibiscus & Strawberry</Link>
+            <Link to="/flavor/mango-basil">Mango & Basil</Link>
+            <Link to="/flavor/lemon-ginger">Lemon & Ginger</Link>
           </div>
 
           <div className="footer-col">
