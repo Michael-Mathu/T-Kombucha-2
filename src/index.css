@@ -317,6 +317,51 @@ button:active {
   background: rgba(26, 139, 92, 0.05);
 }
 
+/* ─── Global Back Button — Pill/Badge Aesthetic ─── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--surface-frosted);
+  border: 1px solid var(--border-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 100px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px var(--shadow-subtle);
+  transition: all var(--duration-smooth) var(--ease-liquid);
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 10;
+}
+
+.back-link svg {
+  transition: transform var(--duration-smooth) var(--ease-liquid);
+}
+
+.back-link:hover {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.back-link:hover svg {
+  transform: translateX(-4px);
+}
+
+.back-link:active {
+  transform: scale(0.97);
+}
+
 /* Legacy btn-primary / btn-ghost — keep for sub-pages */
 .btn-primary {
   display: inline-flex;
