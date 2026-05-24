@@ -280,7 +280,7 @@ export default function FlavorDetailPage() {
                           exit={{ opacity: 0, y: -10 }}
                         >
                           <Check size={18} />
-                          Added to Cold-Box
+                          Added
                         </motion.span>
                       ) : (
                         <motion.span 
@@ -291,7 +291,7 @@ export default function FlavorDetailPage() {
                           exit={{ opacity: 0, y: 10 }}
                         >
                           <ShoppingBag size={18} />
-                          Add to Cold-Box
+                          Add
                         </motion.span>
                       )}
                     </AnimatePresence>

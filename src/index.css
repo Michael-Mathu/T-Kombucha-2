@@ -270,16 +270,15 @@ button:active {
 .btn-accent {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
+  gap: 6px;
+  padding: 10px 22px;
   background: var(--accent);
-  color: var(--color-text-primary);
+  color: var(--color-text-inverse);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   border-radius: 100px;
-  text-decoration: none;
   position: relative;
   overflow: hidden;
   transition: transform var(--duration-smooth) var(--ease-liquid),
@@ -298,11 +297,11 @@ button:active {
 .btn-outline {
   display: inline-flex;
   align-items: center;
-  padding: 14px 28px;
+  padding: 10px 22px;
   background: transparent;
   color: var(--color-text-primary);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   border: 2px solid var(--color-text-primary);
   border-radius: 100px;

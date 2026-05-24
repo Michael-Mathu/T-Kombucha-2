@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../utils/usePageTitle';
+import './LegalPage.css';
 
 export default function TermsPage() {
   usePageTitle('Terms of Service');

@@ -79,7 +79,9 @@ export default function FlavorCarousel() {
                   filter: isDimmed ? 'grayscale(35%)' : 'none',
                   transform: isHighlighted && activeIntention !== null ? 'scale(1.03)' : 'scale(1)',
                   boxShadow: isHighlighted && activeIntention !== null ? `0 20px 40px rgba(0, 0, 0, 0.08), 0 0 30px ${product.color}25` : 'none',
-                  borderRadius: '24px'
+                  borderRadius: '24px',
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}
               >
                 <FlavorCard
@@ -190,7 +192,7 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
               aria-label={`Add ${product.name} ${variant.packSize} to cold-box`}
             >
               <Plus size={16} strokeWidth={2.5} />
-              <span>Add to Cold-Box</span>
+              <span>Add</span>
             </button>
           </LiquidRipple>
         </div>

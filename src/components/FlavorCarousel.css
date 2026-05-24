@@ -73,6 +73,9 @@
   transition: transform var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid),
               border-color var(--duration-smooth) var(--ease-liquid);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .flavor-card:hover {
@@ -195,6 +198,7 @@
   flex-direction: column;
   gap: 8px;
   text-align: left;
+  flex: 1;
 }
 
 .card-name-link {
@@ -282,7 +286,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
-  margin-top: 8px;
+  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--color-card-border);
   width: 100%;
@@ -290,18 +294,19 @@
 
 .card-price {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--color-text-primary);
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .add-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  min-height: 44px;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 38px;
   background: var(--color-text-primary);
   color: var(--color-bg);
   font-family: var(--font-display);
