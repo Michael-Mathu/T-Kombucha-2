@@ -52,8 +52,8 @@ export default function TeamSection() {
               transition={{ delay: i * 0.12, duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
             >
               {/* Member initial avatar */}
-              <div className="member-avatar">
-                <span className="member-initial">
+              <div className="member-avatar" aria-label={`Avatar for ${member.name}`}>
+                <span className="member-initial" aria-hidden="true">
                   {member.name.split(' ').map(n => n[0]).join('')}
                 </span>
               </div>

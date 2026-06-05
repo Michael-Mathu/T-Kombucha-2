@@ -30,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { phone, amount, reference = 'Te Kombucha' } = req.body;
+    const { phone, amount, reference = 'Té · Kombucha' } = req.body;
 
     if (!phone || !amount) {
       return res.status(400).json({ error: 'Phone and amount are required' });
@@ -64,7 +64,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       PhoneNumber: phone,
       CallBackURL: DARAJA_CALLBACK_URL,
       AccountReference: reference,
-      TransactionDesc: 'Payment for Te Kombucha'
+      TransactionDesc: 'Payment for Té · Kombucha'
     };
 
     const response = await fetch(`${DARAJA_API_URL}/mpesa/stkpush/v1/processrequest`, {

@@ -58,7 +58,7 @@ export default function Footer() {
           transition={{ delay: 0.3 }}
         >
           <p>
-            Té Kombucha is a craft-brewed, raw kombucha made in Nairobi with
+            Té · Kombucha is a craft-brewed, raw kombucha made in Nairobi with
             locally sourced botanicals, live cultures, and zero shortcuts.
             Live balanced. Sip real.
           </p>
@@ -83,7 +83,7 @@ export default function Footer() {
 
           <div className="footer-col">
             <h4 className="footer-heading">Company</h4>
-            <Link to="/about">Our Story</Link>
+            <Link to="/about">Story</Link>
             <Link to="/partnership">Partnership</Link>
             <Link to="/events">Events</Link>
             <a href={`mailto:${BRAND.email}`}>Contact</a>
@@ -101,11 +101,11 @@ export default function Footer() {
         <div className="footer-bottom">
           <div className="footer-bottom-brand">
             <Link to="/" className="footer-logo">
-              <img src="/logo.png" alt="Té Kombucha" className="footer-brand-logo" />
+              <img src="/logo.png" alt="Té · Kombucha" className="footer-brand-logo" />
             </Link>
           </div>
           <span className="footer-copy">
-            © {new Date().getFullYear()} Té Kombucha. All rights reserved.
+            © {new Date().getFullYear()} Té · Kombucha. All rights reserved.
           </span>
           <div className="footer-legal">
             <Link to="/privacy">Privacy</Link>

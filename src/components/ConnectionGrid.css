@@ -1,6 +1,6 @@
 .connection-section {
   padding: var(--space-lg) 0 var(--space-xl);
-  background: var(--base);
+  background: transparent;
 }
 
 .connection-grid {
@@ -18,6 +18,8 @@
   border-radius: 24px;
   display: flex;
   align-items: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: border-color var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid);
 }

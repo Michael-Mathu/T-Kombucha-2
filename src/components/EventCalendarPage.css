@@ -1,7 +1,7 @@
 .event-page {
   padding-top: 120px;
   min-height: 100vh;
-  background: var(--base);
+  background: transparent;
 }
 
 .page-header {

@@ -7,7 +7,7 @@
   padding-top: 140px; /* Generous top padding for premium breathing room */
   padding-bottom: 120px;
   min-height: 100vh;
-  background: var(--base);
+  background: transparent;
   text-align: left;
 }
 

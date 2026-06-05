@@ -45,7 +45,7 @@ export const PRODUCTS: ProductSKU[] = [
       ritual: 'Your moment, brewed. Best enjoyed at golden hour.'
     },
     color: '#FF6B6B',
-    image: '/products/hibiscus-strawberry.png',
+    image: '/products/hibiscus-strawberry.jpg',
     benefit: 'Glow',
     batchStatus: {
       daysInPrimary: 12,
@@ -77,7 +77,7 @@ export const PRODUCTS: ProductSKU[] = [
       ritual: 'Best served ice-cold after a midday yoga session.'
     },
     color: '#FFD93D',
-    image: '/products/mango-basil.png',
+    image: '/products/mango-basil.jpg',
     benefit: 'Digest',
     batchStatus: {
       daysInPrimary: 9,
@@ -109,7 +109,7 @@ export const PRODUCTS: ProductSKU[] = [
       ritual: 'The ultimate morning reset or the perfect afternoon pick-me-up.'
     },
     color: '#F4CE14',
-    image: '/products/lemon-ginger.png',
+    image: '/products/lemon-ginger.jpg',
     benefit: 'Focus',
     batchStatus: {
       daysInPrimary: 14,

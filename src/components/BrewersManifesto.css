@@ -1,6 +1,6 @@
 .manifesto-section {
   padding: var(--space-2xl) 0;
-  background: var(--base);
+  background: transparent;
 }
 
 .manifesto-grid {

@@ -1,9 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import './HeroLiquidCanvas.css';
+import { PRODUCTS } from '../data/products';
 
 export default function HeroLiquidCanvas() {
   const blobRef = useRef<SVGCircleElement>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(1); // 1 is Mango & Basil
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % PRODUCTS.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     // Subtle mouse-parallax on desktop
@@ -78,7 +87,7 @@ export default function HeroLiquidCanvas() {
             />
           </filter>
           <radialGradient id="brew-gradient" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.15" />
+            <stop offset="0%" stopColor={PRODUCTS[currentImageIndex].color} stopOpacity="0.15" style={{ transition: 'stop-color 1s ease' }} />
             <stop offset="50%" stopColor="var(--brew-copper)" stopOpacity="0.08" />
             <stop offset="100%" stopColor="var(--base)" stopOpacity="0" />
           </radialGradient>
@@ -110,9 +119,7 @@ export default function HeroLiquidCanvas() {
 
             <div className="hero-headline-wrap">
               <motion.h1 className="mega-title hero-headline" variants={fadeUp}>
-                Live Balanced,
-              </motion.h1>
-              <motion.h1 className="mega-title hero-headline" variants={fadeUp}>
+                Live Balanced,<br />
                 <span className="accent">Sip Real.</span>
               </motion.h1>
             </div>
@@ -145,12 +152,38 @@ export default function HeroLiquidCanvas() {
 
           {/* Right Column — Product Image */}
           <motion.div className="hero-product" variants={productReveal}>
-            <div className="hero-product-glow" />
-            <img
-              src="/products/mango-basil.png"
-              alt="Té Kombucha — Mango & Basil"
-              className="hero-product-img"
+            <div 
+              className="hero-product-glow" 
+              style={{ background: PRODUCTS[currentImageIndex].color, transition: 'background 1s ease' }}
             />
+            
+            {/* Invisible placeholder for sizing */}
+            <img
+              src={PRODUCTS[0].image}
+              alt=""
+              className="hero-product-img"
+              style={{ visibility: 'hidden', position: 'relative' }}
+            />
+
+            {PRODUCTS.map((product, index) => (
+              <motion.img
+                key={product.id}
+                src={product.image}
+                alt={`Té · Kombucha — ${product.name}`}
+                className="hero-product-img"
+                initial={false}
+                animate={{ opacity: currentImageIndex === index ? 1 : 0 }}
+                transition={{ duration: 0.8 }}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  pointerEvents: currentImageIndex === index ? 'auto' : 'none',
+                }}
+              />
+            ))}
           </motion.div>
         </motion.div>
 

@@ -4,7 +4,9 @@
 
 .living-brew {
   padding: var(--space-section) 0;
-  background: #121212;
+  background: rgba(18, 18, 18, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   position: relative;
   overflow: hidden;
 }
@@ -14,7 +16,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #121212, #0a0a0a, #121212);
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.4), rgba(10, 10, 10, 0.4), rgba(18, 18, 18, 0.4));
   z-index: 0;
 }
 
@@ -90,7 +92,7 @@
 
 .bento-inner {
   position: relative;
-  background: #1a1a1a;
+  background: rgba(26, 26, 26, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 24px;
@@ -99,6 +101,8 @@
   height: 100%;
   min-height: 200px;
   overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: border-color 0.4s;
   text-align: left;
   align-items: flex-start;
@@ -202,4 +206,46 @@
   .brew-bento {
     grid-template-columns: 1fr;
   }
+}
+
+/* ============================================================
+   Light Mode Overrides
+   ============================================================ */
+[data-theme='light'] .living-brew {
+  background: transparent;
+}
+
+[data-theme='light'] .living-brew::before {
+  display: none;
+}
+
+[data-theme='light'] .brew-title {
+  color: #0f0f11;
+}
+
+[data-theme='light'] .bento-inner {
+  background: rgba(18, 18, 18, 0.03);
+  border: 1px solid rgba(18, 18, 18, 0.08);
+}
+
+[data-theme='light'] .bento-card:hover .bento-inner {
+  border-color: rgba(18, 18, 18, 0.15);
+  background: rgba(18, 18, 18, 0.05);
+}
+
+[data-theme='light'] .bento-stat {
+  color: #0f0f11;
+}
+
+[data-theme='light'] .bento-title {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .bento-desc {
+  color: #364541;
+}
+
+[data-theme='light'] .bento-detail {
+  color: #52635f;
 }

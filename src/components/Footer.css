@@ -4,7 +4,9 @@
 
 .site-footer {
   position: relative;
-  background: #121212;
+  background: rgba(18, 18, 18, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: var(--space-section) 0 var(--space-md);
   overflow: hidden;
 }
@@ -240,4 +242,88 @@
   .footer-cta-title {
     font-size: clamp(2rem, 10vw, 3.5rem);
   }
+}
+
+/* ============================================================
+   Light Mode Overrides
+   ============================================================ */
+[data-theme='light'] .site-footer {
+  background: rgba(249, 249, 245, 0.7);
+  border-top: 1px solid rgba(18, 18, 18, 0.08);
+}
+
+[data-theme='light'] .footer-cta-title {
+  color: #000000;
+}
+
+[data-theme='light'] .signup-input {
+  background: rgba(18, 18, 18, 0.04);
+  border: 2px solid rgba(18, 18, 18, 0.15);
+  color: #0f0f11;
+}
+
+[data-theme='light'] .signup-input::placeholder {
+  color: rgba(18, 18, 18, 0.45);
+}
+
+[data-theme='light'] .signup-input:focus {
+  border-color: var(--accent);
+}
+
+[data-theme='light'] .signup-btn {
+  color: #ffffff;
+}
+
+[data-theme='light'] .signup-note {
+  color: #52635f;
+}
+
+[data-theme='light'] .footer-brand-desc p {
+  color: #0f0f11;
+  font-weight: 500;
+}
+
+[data-theme='light'] .footer-grid {
+  border-top: 1px solid rgba(18, 18, 18, 0.08);
+}
+
+[data-theme='light'] .footer-heading {
+  color: #000000;
+  font-weight: 700;
+}
+
+[data-theme='light'] .footer-col a {
+  color: #0f0f11;
+  font-weight: 500;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+[data-theme='light'] .footer-col a:hover {
+  color: #0f0f11;
+  opacity: 0.65;
+}
+
+[data-theme='light'] .footer-bottom {
+  border-top: 1px solid rgba(18, 18, 18, 0.08);
+}
+
+[data-theme='light'] .footer-brand-logo {
+  filter: none;
+  opacity: 0.95;
+}
+
+[data-theme='light'] .footer-copy {
+  color: #52635f;
+}
+
+[data-theme='light'] .footer-legal a {
+  color: #364541;
+}
+
+[data-theme='light'] .footer-legal a:hover {
+  color: #000000;
+}
+
+[data-theme='light'] .footer-watermark {
+  color: rgba(18, 18, 18, 0.03);
 }

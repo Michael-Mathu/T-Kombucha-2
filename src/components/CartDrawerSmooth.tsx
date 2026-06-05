@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, ArrowRight, ChevronLeft } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import MpesaCheckout from './MpesaCheckout';
+import { BRAND } from '../data/brand';
 import './CartDrawerSmooth.css';
 
 export default function CartDrawerSmooth() {
@@ -16,6 +17,7 @@ export default function CartDrawerSmooth() {
   const cartTotal = useCartStore((s) => s.cartTotal());
 
   const [view, setView] = useState<'CART' | 'CHECKOUT'>('CART');
+  const [checkoutMethod, setCheckoutMethod] = useState<'MPESA' | 'WHATSAPP'>('WHATSAPP');
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   useEffect(() => {
@@ -39,6 +41,23 @@ export default function CartDrawerSmooth() {
     }, 4000);
   };
 
+  const handleCheckout = () => {
+    if (checkoutMethod === 'WHATSAPP') {
+      const itemList = items
+        .map((item) => `- ${item.quantity}x ${item.name} (${item.packSize === '500ml' ? '500ml bottle' : '6-pack'}) @ KSh ${item.price} each`)
+        .join('%0A');
+      
+      const message = `Té · Kombucha Order:%0A%0AItems:%0A${itemList}%0A%0ATotal: KSh ${cartTotal}%0A%0APlease confirm delivery details.`;
+      
+      const cleanPhone = BRAND.whatsapp.replace(/\D/g, '');
+      window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+      clearCart();
+      closeCart();
+    } else {
+      setView('CHECKOUT');
+    }
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -56,6 +75,9 @@ export default function CartDrawerSmooth() {
           {/* Drawer */}
           <motion.aside
             className="cart-drawer"
+            role="dialog"
+            aria-label="Shopping Cart"
+            aria-modal="true"
             variants={{
               initial: isMobile ? { y: '100%' } : { x: '100%' },
               animate: isMobile ? { y: 0 } : { x: 0 },
@@ -129,14 +151,14 @@ export default function CartDrawerSmooth() {
                       <div className="item-qty">
                         <button
                           onClick={() => decrementQty(item.id)}
-                          aria-label="Decrease quantity"
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           <Minus size={14} />
                         </button>
                         <span>{item.quantity}</span>
                         <button
                           onClick={() => incrementQty(item.id)}
-                          aria-label="Increase quantity"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           <Plus size={14} />
                         </button>
@@ -152,13 +174,64 @@ export default function CartDrawerSmooth() {
                   ))}
                 </ul>
 
-                <div className="cart-footer">
+                 <div className="cart-footer">
+                  <div className="checkout-method-selector" style={{ marginBottom: '16px', borderTop: '1px solid var(--color-card-border)', paddingTop: '16px' }}>
+                    <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '8px' }}>
+                      Checkout Method
+                    </span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button 
+                        className={`method-btn ${checkoutMethod === 'WHATSAPP' ? 'active' : ''}`}
+                        onClick={() => setCheckoutMethod('WHATSAPP')}
+                        style={{
+                          flex: 1,
+                          padding: '10px',
+                          borderRadius: '8px',
+                          border: checkoutMethod === 'WHATSAPP' ? '1px solid var(--accent)' : '1px solid var(--color-card-border)',
+                          background: checkoutMethod === 'WHATSAPP' ? 'var(--color-card-bg)' : 'rgba(18, 18, 18, 0.02)',
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          transition: 'all 0.2s',
+                          color: 'var(--color-text-primary)'
+                        }}
+                      >
+                        WhatsApp
+                      </button>
+                      <button 
+                        className={`method-btn ${checkoutMethod === 'MPESA' ? 'active' : ''}`}
+                        onClick={() => setCheckoutMethod('MPESA')}
+                        style={{
+                          flex: 1,
+                          padding: '10px',
+                          borderRadius: '8px',
+                          border: checkoutMethod === 'MPESA' ? '1px solid var(--accent)' : '1px solid var(--color-card-border)',
+                          background: checkoutMethod === 'MPESA' ? 'var(--color-card-bg)' : 'rgba(18, 18, 18, 0.02)',
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          transition: 'all 0.2s',
+                          color: 'var(--color-text-primary)'
+                        }}
+                      >
+                        M-Pesa Express
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="cart-total-row">
                     <span>Total</span>
                     <span className="cart-total">KSh {cartTotal}</span>
                   </div>
-                  <button className="checkout-btn" onClick={() => setView('CHECKOUT')}>
-                    <span>Checkout</span>
+
+                  {checkoutMethod === 'WHATSAPP' && (
+                    <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', textAlign: 'center', margin: '8px 0 12px 0' }}>
+                      Checkout completes via WhatsApp
+                    </p>
+                  )}
+
+                  <button className="checkout-btn" onClick={handleCheckout}>
+                    <span>{checkoutMethod === 'WHATSAPP' ? 'Order via WhatsApp' : 'Continue to Payment'}</span>
                     <ArrowRight size={16} />
                   </button>
                   <p className="shipping-note">

@@ -44,12 +44,31 @@ export default function FlavorCarousel() {
           <p className="compass-question">What energy do you need for your next ritual?</p>
           <p className="compass-sub">Choose your intention, and we'll pair the flavor.</p>
           
-          <div className="intention-pills">
+          <div className="intention-pills" role="group" aria-label="Filter products by intention">
+            <button
+              className={`intention-btn ${activeIntention === null ? 'active' : ''}`}
+              onClick={() => setActiveIntention(null)}
+              aria-pressed={activeIntention === null}
+              style={{
+                '--btn-accent-color': 'var(--color-text-primary)'
+              } as React.CSSProperties}
+            >
+              All
+            </button>
             {INTENTIONS.map(intent => (
               <button
                 key={intent.id}
                 className={`intention-btn ${activeIntention === intent.id ? 'active' : ''}`}
-                onClick={() => setActiveIntention(prev => prev === intent.id ? null : intent.id)}
+                onClick={() => {
+                  setActiveIntention(intent.id);
+                  setTimeout(() => {
+                    const cardElement = document.getElementById(`product-card-${intent.flavorId}`);
+                    if (cardElement) {
+                      cardElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                  }, 100);
+                }}
+                aria-pressed={activeIntention === intent.id}
                 style={{
                   '--btn-accent-color': intent.color
                 } as React.CSSProperties}
@@ -58,11 +77,6 @@ export default function FlavorCarousel() {
                 {intent.label}
               </button>
             ))}
-            {activeIntention && (
-              <button className="reset-btn" onClick={() => setActiveIntention(null)}>
-                Show All
-              </button>
-            )}
           </div>
         </div>
 
@@ -73,6 +87,7 @@ export default function FlavorCarousel() {
             return (
               <div 
                 key={product.id}
+                id={`product-card-${product.id}`}
                 style={{
                   transition: 'all 0.5s cubic-bezier(0.23, 1, 0.32, 1)',
                   opacity: isDimmed ? 0.35 : 1,
@@ -161,7 +176,16 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
 
         {/* Benefit badge */}
         <div className="card-tags">
-          <span className="card-benefit-tag" style={{ color: product.color }}>
+          <span 
+            className="card-benefit-tag" 
+            style={{ 
+              color: 'var(--color-text-primary)', 
+              backgroundColor: `${product.color}20`,
+              border: `1px solid ${product.color}40`,
+              padding: '3px 10px',
+              borderRadius: '100px'
+            }}
+          >
             {product.benefit}
           </span>
           <span className="card-tag-pill">Raw & Alive</span>
@@ -169,21 +193,37 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
         </div>
 
         <div className="variant-selector">
-          {product.variants.map((v: ProductVariant, idx: number) => (
-            <button
-              key={v.id}
-              className={`variant-btn ${selectedVariantIdx === idx ? 'active' : ''}`}
-              onClick={() => setSelectedVariantIdx(idx)}
-              aria-label={`Select ${v.packSize}`}
-            >
-              {v.packSize}
-            </button>
-          ))}
+          {product.variants.map((v: ProductVariant, idx: number) => {
+            let label = '';
+            if (v.packSize === '500ml') {
+              label = 'Single bottle';
+            } else if (v.packSize === '6pk') {
+              const singlePrice = product.variants.find((pv: ProductVariant) => pv.packSize === '500ml')?.price || 250;
+              const savings = singlePrice * 6 - v.price;
+              const pct = Math.round((savings / (singlePrice * 6)) * 100);
+              label = `6-pack — KSh ${v.price} (save ${pct}%)`;
+            } else {
+              label = v.packSize;
+            }
+
+            return (
+              <button
+                key={v.id}
+                className={`variant-btn ${selectedVariantIdx === idx ? 'active' : ''}`}
+                onClick={() => setSelectedVariantIdx(idx)}
+                aria-label={`Select ${v.packSize}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="card-footer">
           <span className="card-price">
-            KSh {variant.price}
+            KSh {variant.price} <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 'normal' }}>
+              / {variant.packSize === '500ml' ? '500ml bottle' : variant.packSize === '6pk' ? '6-pack' : variant.packSize}
+            </span>
           </span>
           <LiquidRipple className="add-btn-ripple">
             <button

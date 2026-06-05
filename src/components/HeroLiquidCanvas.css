@@ -11,7 +11,7 @@
   justify-content: center;
   overflow: hidden;
   padding: var(--space-xl) var(--gutter) var(--space-md);
-  background: var(--color-bg);
+  background: transparent;
 }
 
 /* Ambient background gradients */
@@ -186,11 +186,7 @@
   }
 
   .hero-product {
-    order: 1;
-  }
-
-  .hero-product-img {
-    max-width: 240px;
+    display: none !important;
   }
 
   .hero-cta-row {

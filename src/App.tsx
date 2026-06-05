@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MagneticNav from './components/MagneticNav';
 import HeroLiquidCanvas from './components/HeroLiquidCanvas';
 import FlavorCarousel from './components/FlavorCarousel';
+import FulfillmentInfo from './components/FulfillmentInfo';
 import LivingBrew from './components/LivingBrew';
 import TeamSection from './components/TeamSection';
 import ConnectionGrid from './components/ConnectionGrid';
@@ -61,6 +62,9 @@ function App() {
                     <HeroLiquidCanvas />
                     <section className="reveal-section">
                       <FlavorCarousel />
+                    </section>
+                    <section className="reveal-section">
+                      <FulfillmentInfo />
                     </section>
                     <section className="reveal-section">
                       <LivingBrew />

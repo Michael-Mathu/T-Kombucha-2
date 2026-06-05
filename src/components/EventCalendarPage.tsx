@@ -3,6 +3,7 @@ import { MapPin, ChevronLeft, CalendarPlus, Mail } from 'lucide-react';
 import { BATCHES, type Batch } from '../data/batches';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../utils/usePageTitle';
+import { BRAND } from '../data/brand';
 import './EventCalendarPage.css';
 
 // Helper to generate Google Calendar Link
@@ -15,7 +16,7 @@ const generateGCalLink = (batch: Batch) => {
   
   const formatTime = (d: Date) => d.toISOString().replace(/-|:|\.\d\d\d/g, '');
   
-  const title = encodeURIComponent(`${batch.title} Tasting - Té Kombucha`);
+  const title = encodeURIComponent(`${batch.title} Tasting - Té · Kombucha`);
   const details = encodeURIComponent(`Join us for the exclusive tasting of Batch #${batch.batchNumber}: ${batch.title}.`);
   const location = encodeURIComponent(batch.meetup.location);
   const dates = `${formatTime(date)}/${formatTime(endDate)}`;
@@ -69,7 +70,7 @@ function TicketCard({ batch, index }: { batch: Batch; index: number }) {
         </div>
 
         <div className="ticket-actions">
-          <a href={`mailto:hello@tekombucha.com?subject=RSVP:%20${batch.title}%20Tasting`} className="btn-accent">
+          <a href={`mailto:${BRAND.email}?subject=RSVP:%20${batch.title}%20Tasting`} className="btn-accent">
             <Mail size={16} />
             RSVP Now
           </a>

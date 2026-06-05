@@ -1,6 +1,6 @@
 .network-section {
   padding: var(--space-2xl) 0;
-  background: var(--base);
+  background: transparent;
   position: relative;
   overflow: hidden;
 }

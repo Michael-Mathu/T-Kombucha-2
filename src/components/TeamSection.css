@@ -4,7 +4,9 @@
 
 .team-section {
   padding: var(--space-section) 0;
-  background: #121212;
+  background: rgba(18, 18, 18, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   position: relative;
   overflow: hidden;
 }
@@ -68,7 +70,9 @@
   padding: 40px 24px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: all 0.4s var(--ease-liquid);
 }
 
@@ -160,4 +164,38 @@
   .team-member {
     padding: 32px 20px;
   }
+}
+
+/* ============================================================
+   Light Mode Overrides
+   ============================================================ */
+[data-theme='light'] .team-section {
+  background: transparent;
+}
+
+[data-theme='light'] .team-title {
+  color: #0f0f11;
+}
+
+[data-theme='light'] .team-subtitle {
+  color: #364541;
+}
+
+[data-theme='light'] .team-member {
+  border-color: rgba(18, 18, 18, 0.08);
+  background: rgba(18, 18, 18, 0.02);
+}
+
+[data-theme='light'] .team-member:hover {
+  border-color: rgba(18, 18, 18, 0.15);
+  background: rgba(18, 18, 18, 0.04);
+}
+
+[data-theme='light'] .member-name {
+  color: #0f0f11;
+  font-weight: 700;
+}
+
+[data-theme='light'] .member-bio {
+  color: #52635f;
 }

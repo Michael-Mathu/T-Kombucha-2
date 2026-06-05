@@ -1,6 +1,6 @@
 .about-page {
   padding-top: 120px;
-  background: var(--base);
+  background: transparent;
   min-height: 100vh;
 }
 

@@ -1,7 +1,7 @@
 .partnership-page {
   padding-top: 120px;
   padding-bottom: var(--space-2xl);
-  background: var(--base);
+  background: transparent;
 }
 
 .hero-centered {

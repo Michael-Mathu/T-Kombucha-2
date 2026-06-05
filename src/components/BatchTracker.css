@@ -1,6 +1,6 @@
 .batch-tracker-section {
   padding: var(--space-section) 0;
-  background: var(--base);
+  background: transparent;
 }
 
 .section-header.events-header {
