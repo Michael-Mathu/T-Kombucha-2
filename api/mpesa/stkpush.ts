@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { kv } from '../utils/kv';
+import { kv } from '../utils/kv.js';
 
 const {
   DARAJA_API_URL,
