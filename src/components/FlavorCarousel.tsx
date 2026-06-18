@@ -7,6 +7,7 @@ import { useCartStore } from '../store/useCartStore';
 import { useFlavorStore, type Flavor } from '../store/useFlavorStore';
 import { LiquidRipple } from './LiquidRipple';
 import { usePageTitle } from '../utils/usePageTitle';
+import OptimizedImage from '../utils/optimizedImage';
 import './FlavorCarousel.css';
 
 const INTENTIONS = [
@@ -152,11 +153,11 @@ function FlavorCard({ product, index, addItem, setActiveFlavor }: FlavorCardProp
           style={{ '--card-accent': product.color } as React.CSSProperties}
         >
           <div className="card-orb" />
-          <img
+          <OptimizedImage
             src={product.image}
             alt={product.name}
             className="card-product-img"
-            loading="lazy"
+            lazy={true}
           />
           {variant.inventoryCount <= 10 && (
             <span className="low-stock-whisper">Small batch — limited</span>

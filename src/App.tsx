@@ -1,6 +1,7 @@
 import React, { Suspense, useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import MagneticNav from './components/MagneticNav';
+import { captureEvent } from './utils/posthog';
 import HeroLiquidCanvas from './components/HeroLiquidCanvas';
 import FlavorCarousel from './components/FlavorCarousel';
 import FulfillmentInfo from './components/FulfillmentInfo';
@@ -22,6 +23,8 @@ const PrivacyPage = React.lazy(() => import('./components/PrivacyPage'));
 const TermsPage = React.lazy(() => import('./components/TermsPage'));
 const FlavorDetailPage = React.lazy(() => import('./components/FlavorDetailPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
+const CheckoutPage = React.lazy(() => import('./components/CheckoutPage'));
+const OrderTrackingPage = React.lazy(() => import('./components/OrderTrackingPage'));
 
 function PageLoader() {
   return (
@@ -29,6 +32,14 @@ function PageLoader() {
       Loading…
     </div>
   );
+}
+
+function PageTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    captureEvent('page_view', { path: location.pathname, search: location.search });
+  }, [location]);
+  return null;
 }
 
 function App() {
@@ -47,50 +58,72 @@ function App() {
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
+
+  /* Pages that render with the full app shell (nav + footer + cart) */
+  function AppShell() {
+    return (
+      <div className="app-shell">
+        <EffervescenceCanvas />
+        <MagneticNav theme={theme} toggleTheme={toggleTheme} />
+        <main>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={
+                <>
+                  <HeroLiquidCanvas />
+                  <section className="reveal-section">
+                    <FlavorCarousel />
+                  </section>
+                  <section className="reveal-section">
+                    <FulfillmentInfo />
+                  </section>
+                  <section className="reveal-section">
+                    <LivingBrew />
+                  </section>
+                  <section className="reveal-section">
+                    <TeamSection />
+                  </section>
+                  <section className="reveal-section">
+                    <ConnectionGrid />
+                  </section>
+                </>
+              } />
+              <Route path="/events" element={<EventCalendarPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/partnership" element={<PartnershipPage />} />
+              <Route path="/wholesale" element={<Wholesale />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/flavor/:id" element={<FlavorDetailPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+        <CartDrawerSmooth />
+      </div>
+    );
+  }
+
+  /* Standalone pages (checkout, order tracking) render without shell */
+  function StandaloneRoute({ children }: { children: React.ReactNode }) {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        {children}
+      </Suspense>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <Router>
         <ScrollToTop />
-        <div className="app-shell">
-          <EffervescenceCanvas />
-                    <MagneticNav theme={theme} toggleTheme={toggleTheme} />
-          <main>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={
-                  <>
-                    <HeroLiquidCanvas />
-                    <section className="reveal-section">
-                      <FlavorCarousel />
-                    </section>
-                    <section className="reveal-section">
-                      <FulfillmentInfo />
-                    </section>
-                    <section className="reveal-section">
-                      <LivingBrew />
-                    </section>
-                    <section className="reveal-section">
-                      <TeamSection />
-                    </section>
-                    <section className="reveal-section">
-                      <ConnectionGrid />
-                    </section>
-                  </>
-                } />
-                <Route path="/events" element={<EventCalendarPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/partnership" element={<PartnershipPage />} />
-                <Route path="/wholesale" element={<Wholesale />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route path="/terms" element={<TermsPage />} />
-                <Route path="/flavor/:id" element={<FlavorDetailPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-          <CartDrawerSmooth />
-        </div>
+        <PageTracker />
+        <Routes>
+          <Route path="/checkout" element={<StandaloneRoute><CheckoutPage /></StandaloneRoute>} />
+          <Route path="/order/:orderId" element={<StandaloneRoute><OrderTrackingPage /></StandaloneRoute>} />
+          <Route path="*" element={<AppShell />} />
+        </Routes>
       </Router>
     </ErrorBoundary>
   );

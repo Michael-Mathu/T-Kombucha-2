@@ -157,12 +157,17 @@ export default function HeroLiquidCanvas() {
               style={{ background: PRODUCTS[currentImageIndex].color, transition: 'background 1s ease' }}
             />
             
-            {/* Invisible placeholder for sizing */}
-            <img
-              src={PRODUCTS[0].image}
-              alt=""
+            {/* Placeholder shim prevents layout shift */}
+            <div
               className="hero-product-img"
-              style={{ visibility: 'hidden', position: 'relative' }}
+              aria-hidden="true"
+              style={{
+                visibility: 'hidden',
+                position: 'relative',
+                width: '100%',
+                maxWidth: '380px',
+                aspectRatio: '1 / 1',
+              }}
             />
 
             {PRODUCTS.map((product, index) => (
@@ -171,6 +176,8 @@ export default function HeroLiquidCanvas() {
                 src={product.image}
                 alt={`Té · Kombucha — ${product.name}`}
                 className="hero-product-img"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 initial={false}
                 animate={{ opacity: currentImageIndex === index ? 1 : 0 }}
                 transition={{ duration: 0.8 }}

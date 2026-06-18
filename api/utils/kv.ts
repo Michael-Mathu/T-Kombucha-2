@@ -1,26 +1,52 @@
 /**
- * This is an abstract Key-Value store implementation.
- * In a true Serverless environment (like Vercel), global memory is NOT shared reliably
- * between function invocations (the Webhook and the Polling request might hit different instances).
- * 
- * For PRODUCTION: Replace this with Vercel KV (@vercel/kv), Redis, or Supabase.
- * Example with @vercel/kv: 
- *   import { kv } from '@vercel/kv';
- *   await kv.set(key, value, { ex: 3600 });
+ * Key-Value store abstraction.
+ * Uses @vercel/kv in production (Redis on Vercel).
+ * Falls back to in-memory cache for local development.
  */
 
+const useMemoryFallback = !process.env.KV_URL;
+
+let vercelKv: any;
+if (!useMemoryFallback) {
+  // Dynamic import to avoid crashing if not installed locally
+  try {
+    vercelKv = require('@vercel/kv');
+  } catch {
+    // fall through to memory
+  }
+}
+
 const memoryCache = new Map<string, any>();
+const memoryTimeouts = new Map<string, NodeJS.Timeout>();
 
 export const kv = {
   get: async (key: string) => {
-    // return await kv.get(key); // For Vercel KV
+    if (vercelKv?.kv && !useMemoryFallback) {
+      return vercelKv.kv.get(key);
+    }
     return memoryCache.get(key);
   },
+
   set: async (key: string, value: any, options?: { ex: number }) => {
-    // return await kv.set(key, value, options); // For Vercel KV
+    if (vercelKv?.kv && !useMemoryFallback) {
+      return vercelKv.kv.set(key, value, options);
+    }
     memoryCache.set(key, value);
     if (options?.ex) {
-      setTimeout(() => memoryCache.delete(key), options.ex * 1000);
+      const existing = memoryTimeouts.get(key);
+      if (existing) clearTimeout(existing);
+      const timeout = setTimeout(() => memoryCache.delete(key), options.ex * 1000);
+      memoryTimeouts.set(key, timeout);
     }
+  },
+
+  del: async (key: string) => {
+    if (vercelKv?.kv && !useMemoryFallback) {
+      return vercelKv.kv.del(key);
+    }
+    memoryCache.delete(key);
+    const existing = memoryTimeouts.get(key);
+    if (existing) clearTimeout(existing);
+    memoryTimeouts.delete(key);
   }
 };

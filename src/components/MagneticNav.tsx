@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Sun, Moon, Menu, X } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import OptimizedImage from '../utils/optimizedImage';
 import './MagneticNav.css';
 
 const NAV_LINKS = [
@@ -42,7 +43,7 @@ export default function MagneticNav({ theme, toggleTheme }: NavProps) {
       >
         <div className="nav-inner">
           <Link to="/" className="nav-logo">
-            <img src="/logo.png" alt="Té · Kombucha" className="brand-logo" />
+            <OptimizedImage src="/logo.png" alt="Té · Kombucha" className="brand-logo" lazy={false} />
           </Link>
 
           <nav className="nav-links-desktop">

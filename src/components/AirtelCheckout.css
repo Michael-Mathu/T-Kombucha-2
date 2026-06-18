@@ -1,0 +1,190 @@
+/* Airtel Money Checkout — matches existing design tokens */
+
+.airtel-checkout-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.airtel-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-card-border);
+  margin-bottom: 4px;
+}
+
+.airtel-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.airtel-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.airtel-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.airtel-prefix {
+  position: absolute;
+  left: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.airtel-input {
+  width: 100%;
+  padding: 14px 14px 14px 44px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  transition: border-color var(--duration-smooth) var(--ease-liquid);
+  outline: none;
+}
+
+.airtel-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.airtel-input.is-invalid {
+  border-color: #e74c3c;
+}
+
+.airtel-error-text {
+  font-size: 0.78rem;
+  color: #e74c3c;
+  padding-left: 4px;
+}
+
+.airtel-pay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+  min-height: 52px;
+}
+
+.airtel-pay-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.airtel-pay-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.airtel-pay-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status overlays */
+.airtel-status-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.airtel-status-overlay .status-icon {
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.airtel-status-overlay .status-icon.error {
+  color: #e74c3c;
+}
+
+.airtel-status-overlay .status-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text-primary);
+}
+
+.airtel-status-overlay .status-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.airtel-status-overlay .status-action-btn {
+  margin-top: 16px;
+  padding: 10px 28px;
+  background: var(--accent);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--duration-smooth) var(--ease-liquid);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.airtel-status-overlay .status-action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.airtel-status-overlay .pulse-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.airtel-status-overlay .spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,329 @@
+/* ============================================================
+   Order Tracking Page — Gigi-inspired timeline aesthetic
+   Uses design tokens from src/index.css
+   ============================================================ */
+
+.tracking-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter);
+}
+
+.tracking-header {
+  width: 100%;
+  max-width: 600px;
+  padding: 24px 0 16px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.tracking-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--surface-frosted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--duration-smooth) var(--ease-liquid);
+}
+
+.tracking-back-link:hover {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+}
+
+.tracking-main {
+  width: 100%;
+  max-width: 560px;
+  padding: 0 0 80px;
+}
+
+/* ─── Hero ─── */
+.tracking-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.tracking-hero .section-mono {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.tracking-date {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 12px;
+  font-family: var(--font-sans);
+}
+
+/* ─── Timeline ─── */
+.tracking-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.timeline-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-card-bg);
+  border: 1.5px solid var(--color-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all var(--duration-smooth) var(--ease-liquid);
+  z-index: 2;
+  position: relative;
+}
+
+.timeline-icon.complete {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-text-inverse);
+}
+
+.timeline-line {
+  width: 1.5px;
+  flex: 1;
+  background: var(--color-card-border);
+  margin: 4px 0;
+  min-height: 24px;
+  transition: background var(--duration-smooth) var(--ease-liquid);
+}
+
+.timeline-line.complete {
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  text-align: left;
+  flex: 1;
+}
+
+.timeline-label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color var(--duration-smooth) var(--ease-liquid);
+}
+
+.timeline-step.complete .timeline-label {
+  color: var(--color-text-primary);
+}
+
+.timeline-step.current .timeline-label {
+  color: var(--accent);
+}
+
+.timeline-desc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.timeline-time {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.timeline-pulse {
+  position: absolute;
+  right: -8px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* ─── Details Card ─── */
+.tracking-details-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.details-card-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: left;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.details-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.details-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.details-item-name {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-align: left;
+}
+
+.details-item-variant {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-left: 4px;
+}
+
+.details-item-price {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.details-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-card-border);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.details-payment {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.details-payment-label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.details-payment-receipt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* ─── Loading & Error ─── */
+.tracking-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 120px 24px;
+  color: var(--color-text-muted);
+}
+
+.tracking-loading .spin {
+  animation: spin 1s linear infinite;
+  color: var(--accent);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tracking-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 120px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ─── Share & Continue ─── */
+.tracking-share {
+  margin-bottom: 12px;
+}
+
+.tracking-continue {
+  margin-bottom: 40px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .tracking-page {
+    padding: 0 16px;
+  }
+
+  .timeline-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .timeline-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .timeline-icon-wrap {
+    width: 34px;
+  }
+
+  .tracking-details-card {
+    padding: 16px;
+  }
+}
