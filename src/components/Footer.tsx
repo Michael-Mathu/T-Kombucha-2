@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BRAND } from '../data/brand';
-import OptimizedImage from '../utils/optimizedImage';
+
 import './Footer.css';
 
 export default function Footer() {
@@ -102,7 +102,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <div className="footer-bottom-brand">
             <Link to="/" className="footer-logo">
-              <OptimizedImage src="/logo.png" alt="Té · Kombucha" className="footer-brand-logo" lazy={false} />
+              <img src="/logo.png" alt="Té · Kombucha" className="footer-brand-logo" loading="eager" decoding="async" />
             </Link>
           </div>
           <span className="footer-copy">
