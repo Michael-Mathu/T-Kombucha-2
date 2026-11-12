@@ -9,7 +9,8 @@ import './MagneticNav.css';
 const NAV_LINKS = [
   { label: 'Flavours', href: '/#shop' },
   { label: 'Process', href: '/#process' },
-  { label: 'Team', href: '/#team' },
+  { label: 'Events', href: '/events' },
+  { label: 'Stockists', href: '/partnership' },
   { label: 'Story', href: '/about' },
 ];
 
@@ -43,7 +44,8 @@ export default function MagneticNav({ theme, toggleTheme }: NavProps) {
       >
         <div className="nav-inner">
           <Link to="/" className="nav-logo">
-            <img src="/logo.png" alt="Té · Kombucha" className="brand-logo" loading="eager" decoding="async" />
+            <img src="/logo.png" alt="Té · Kombucha" className="brand-logo logo-on-light" width="60" height="44" loading="eager" decoding="async" />
+            <img src="/logo-light.png" alt="" aria-hidden="true" className="brand-logo logo-on-dark" width="60" height="44" loading="eager" decoding="async" />
           </Link>
 
           <nav className="nav-links-desktop">
@@ -130,24 +132,6 @@ export default function MagneticNav({ theme, toggleTheme }: NavProps) {
       </motion.header>
 
 
-      {/* Floating cart button for mobile (visible only when cart has items) */}
-      <AnimatePresence>
-        {cartCount > 0 && (
-          <motion.button
-            className="floating-cart-btn"
-            onClick={toggleCart}
-            initial={{ scale: 0, opacity: 0, y: 50 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0, opacity: 0, y: 50 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label={`Open cart with ${cartCount} items`}
-          >
-            <ShoppingBag size={24} strokeWidth={1.5} />
-            <span className="floating-cart-badge">{cartCount}</span>
-          </motion.button>
-        )}
-      </AnimatePresence>
     </>
   );
 }

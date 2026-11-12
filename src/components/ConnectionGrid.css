@@ -1,5 +1,5 @@
 .connection-section {
-  padding: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-lg) 0 var(--space-section);
   background: transparent;
 }
 
@@ -13,13 +13,11 @@
 /* Main WhatsApp Card */
 .connection-card.main-card {
   padding: 32px;
-  background: var(--surface-frosted);
-  border: 2px solid var(--color-card-border);
-  border-radius: 24px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 20px;
   display: flex;
   align-items: center;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   transition: border-color var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid);
 }
@@ -40,9 +38,9 @@
 .icon-wrap {
   width: 64px;
   height: 64px;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--surface-inverse);
-  color: var(--ferment-glow);
+  color: var(--color-text-inverse);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,11 +54,11 @@
 
 .card-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--brew-copper);
-  font-weight: 700;
+  color: var(--tea);
+  font-weight: 500;
   display: block;
   margin-bottom: 6px;
 }
@@ -73,8 +71,8 @@
 
 .card-content h3 {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 650;
   margin-bottom: 10px;
   color: var(--color-text-primary);
   letter-spacing: -0.02em;
@@ -83,7 +81,7 @@
 .card-content p {
   color: var(--color-text-muted);
   max-width: 38ch;
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.55;
   margin-bottom: 24px;
   text-align: left;
@@ -97,12 +95,12 @@
   padding: 10px 22px;
   background: var(--color-text-primary);
   color: var(--color-bg);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -127,9 +125,8 @@
   border-radius: 20px;
   text-decoration: none;
   color: var(--color-text-primary);
-  background: var(--surface-frosted);
-  border: 2px solid var(--color-card-border);
-  backdrop-filter: blur(12px);
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
   transition: all 0.3s var(--ease-liquid);
 }
 
@@ -148,7 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--brew-copper);
+  color: var(--tea);
   transition: transform 0.3s var(--ease-liquid);
 }
 
@@ -158,15 +155,15 @@
 
 .s-info h4 {
   font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 650;
   margin-bottom: 2px;
   color: var(--color-text-primary);
 }
 
 .s-info span {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
 }
 
@@ -214,3 +211,60 @@
     padding: 12px 16px;
   }
 }
+
+/* ─── Alive: WhatsApp card as a solid leaf block ─── */
+.connection-card.main-card {
+  background: #1e7a4c;
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+  padding: 40px;
+}
+
+.connection-card.main-card:hover {
+  border-color: var(--color-text-primary);
+  box-shadow: 0 10px 0 var(--color-text-primary);
+}
+
+.connection-card.main-card .card-tag { color: #ffd88a; font-weight: 800; }
+.connection-card.main-card .card-content h3 { color: #fff6e5; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 750; letter-spacing: -0.03em; }
+.connection-card.main-card .card-content p { color: #e9f3e6; font-size: 1.0625rem; }
+
+.connection-card.main-card .icon-wrap {
+  background: #fff6e5;
+  color: #1e7a4c;
+  border: 2px solid #2a160c;
+  border-radius: 50%;
+}
+
+:root .connection-card.main-card .btn-wa {
+  --btn-bg: #fff6e5;
+  --btn-fg: #2a160c;
+  --btn-edge: #2a160c;
+  --btn-pop: #2a160c;
+  padding: 12px 24px;
+}
+
+.social-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 22px;
+  transition: transform 0.25s var(--ease-liquid), box-shadow 0.25s var(--ease-liquid), background 0.25s;
+}
+
+.social-card:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--color-text-primary);
+  box-shadow: 6px 6px 0 var(--color-text-primary);
+  background: var(--flavor-mango);
+}
+
+.social-card:hover :is(.s-info h4, .s-info span, .s-icon) { color: var(--ink); }
+
+.s-icon {
+  background: var(--flavor-mango);
+  color: var(--ink);
+  border: 2px solid var(--color-text-primary);
+  border-radius: 50%;
+}
+
+.s-info span { font-weight: 600; }

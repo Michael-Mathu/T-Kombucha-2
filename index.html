@@ -4,50 +4,47 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Té · Kombucha — Craft brewed for the city that breathes. Raw culture. No shortcuts. Welcome to your ritual." />
+    <meta name="description" content="Small-batch kombucha brewed slowly in Nairobi. Live cultures, real fruit, nothing forced." />
     <meta name="author" content="Jerome Njihia & James Gatihi" />
     <meta name="creator" content="Jerome Njihia & James Gatihi" />
-    <meta name="theme-color" content="#F9F9F5" />
+    <meta name="theme-color" content="#FFF6E5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C110B" media="(prefers-color-scheme: dark)" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Té · Kombucha" />
     <meta property="og:title" content="Té · Kombucha — Live Balanced, Sip Real" />
-    <meta property="og:description" content="Craft brewed for the city that breathes. Raw culture. No shortcuts. Welcome to your ritual." />
+    <meta property="og:description" content="Small-batch kombucha brewed slowly in Nairobi. Live cultures, real fruit, nothing forced." />
     <meta property="og:url" content="https://te-kombucha.vercel.app/" />
-    <meta property="og:image" content="https://te-kombucha.vercel.app/favicon.svg" />
+    <meta property="og:image" content="https://te-kombucha.vercel.app/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Té · Kombucha — Live Balanced, Sip Real" />
-    <meta name="twitter:description" content="Craft brewed for the city that breathes. Raw culture. No shortcuts." />
+    <meta name="twitter:description" content="Small-batch kombucha brewed slowly in Nairobi. Live cultures, real fruit, nothing forced." />
+    <meta name="twitter:image" content="https://te-kombucha.vercel.app/og/home.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/products/mango-basil.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/products/mango-basil.webp" type="image/webp" />
+    <script>
+      /* Set the theme before first paint: saved choice, otherwise the system setting. */
+      try {
+        var t = localStorage.getItem('te-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
     <style>
+:root{--bg:#FFF6E5;--ink:#2A160C;--muted:#6F5A4B;--accent:#C62F4A}
+[data-theme=dark]{--bg:#1C110B;--ink:#FFF1DC;--muted:#B39C86;--accent:#FF7088}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background-color:#fcfcf9;color:#364541;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;line-height:1.6;font-size:clamp(1rem,4vw,1.125rem);text-align:center;-webkit-font-smoothing:antialiased}
+body{background-color:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-variation-settings:'SOFT' 100,'WONK' 1;overflow-x:hidden;line-height:1.6;font-size:1.0625rem;text-align:left;-webkit-font-smoothing:antialiased}
 .app-shell{display:flex;flex-direction:column;min-height:100vh}
-h1,h2,h3,h4{color:#121212;text-align:center;font-weight:500;letter-spacing:-0.02em}
-.mega-title{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(2.8rem,8vw + 1rem,5rem);font-weight:700;letter-spacing:-0.04em;line-height:0.92;color:#121212;text-transform:uppercase}
-.mega-title .accent{color:#1a8b5c}
-.section-badge{display:inline-flex;align-items:center;gap:8px;background:#121212;color:#fff;padding:6px 14px;border-radius:100px;font-family:'SF Mono',monospace;font-size:0.65rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase}
-.section-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#1a8b5c;flex-shrink:0}
-.btn-accent{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:#1a8b5c;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.02em;border-radius:100px;text-decoration:none;position:relative;overflow:hidden;transition:transform 400ms cubic-bezier(0.23,1,0.32,1),box-shadow 400ms cubic-bezier(0.23,1,0.32,1)}
-.btn-outline{display:inline-flex;align-items:center;padding:10px 22px;background:transparent;color:#364541;font-family:'Space Grotesk',sans-serif;font-size:0.78rem;font-weight:700;border:1px solid rgba(18,18,18,0.1);border-radius:100px;text-decoration:none;letter-spacing:0.02em;transition:all 400ms cubic-bezier(0.23,1,0.32,1)}
-.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px 32px 48px;background:transparent}
-.hero-ambient{position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 15% 30%,rgba(26,139,92,0.25),transparent),radial-gradient(ellipse 500px 500px at 85% 70%,rgba(26,139,92,0.25),transparent);opacity:0.5;pointer-events:none}
-.hero-content{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%;padding-top:24px}
-.hero-copy{display:flex;flex-direction:column;gap:20px;text-align:left}
-.hero-headline{text-align:left;line-height:0.92!important}
-.hero-subhead{font-family:'Inter',sans-serif;font-size:clamp(0.95rem,2vw,1.15rem);color:#52635f;line-height:1.6;max-width:440px;text-align:left}
-.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;padding-top:4px}
-.hero-product{position:relative;display:flex;align-items:center;justify-content:center}
-.hero-product-glow{position:absolute;width:70%;height:70%;border-radius:50%;background:var(--accent);opacity:0.15;filter:blur(80px);transform:scale(0.8);pointer-events:none}
-.hero-product-img{position:relative;z-index:2;width:100%;max-width:380px;height:auto;object-fit:contain;filter:drop-shadow(0 40px 80px rgba(0,0,0,0.25)) drop-shadow(0 12px 30px rgba(0,0,0,0.15)) contrast(1.08) saturate(1.05);transition:transform 0.8s cubic-bezier(0.23,1,0.32,1),filter 0.8s cubic-bezier(0.23,1,0.32,1)}
-@media(max-width:768px){.hero{padding:calc(80px + 40px) 32px 48px}.hero-grid{grid-template-columns:1fr;gap:32px;text-align:center}.hero-copy{align-items:center;text-align:center;order:2}.hero-headline{text-align:center!important}.hero-subhead{text-align:center}.hero-product{display:none!important}.hero-cta-row{flex-direction:column;width:100%}}
-@media(min-width:769px)and(max-width:1024px){.hero-product-img{max-width:300px}}
-*:focus-visible{outline:2px solid #1a8b5c;outline-offset:4px}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:650;letter-spacing:-0.02em}
+.mega-title{font-family:'Fraunces',Georgia,serif;font-size:clamp(2.6rem,6.5vw + .6rem,4.75rem);font-weight:750;letter-spacing:-0.035em;line-height:.98}
+.mega-title .accent{color:var(--accent);font-style:italic}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
     </style>
     <title>Té · Kombucha — Live Balanced, Sip Real</title>
   </head>

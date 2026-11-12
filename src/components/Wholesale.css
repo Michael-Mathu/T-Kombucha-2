@@ -28,7 +28,7 @@
 
 .logout-btn:hover {
   opacity: 1;
-  color: #FF6B6B;
+  color: var(--flavor-hibiscus);
   transform: translateY(-1px);
 }
 
@@ -60,7 +60,7 @@
   padding: 12px 24px;
   background: var(--surface-inverse);
   color: var(--text-inverse);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -102,7 +102,7 @@
 
 .wholesale-card {
   padding: var(--space-lg);
-  border-radius: 24px;
+  border-radius: 20px;
 }
 
 .w-card-header {
@@ -134,8 +134,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 14px;
+  background: var(--color-card-bg);
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
 }
 
@@ -209,7 +209,7 @@
 }
 
 .h-status {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   padding: 2px 8px;
@@ -239,7 +239,7 @@
 
 .btn-reorder {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
@@ -264,7 +264,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 14px 18px;
-  border-radius: 14px;
+  border-radius: 12px;
   text-decoration: none;
   color: inherit;
   transition: all 0.3s ease;
@@ -282,7 +282,7 @@
 }
 
 .asset-info span { font-weight: 600; font-size: 0.9rem; }
-.asset-info small { font-size: 0.7rem; opacity: 0.4; }
+.asset-info small { font-size: 0.75rem; opacity: 0.4; }
 
 @media (max-width: 1100px) {
   .dashboard-grid-layout {

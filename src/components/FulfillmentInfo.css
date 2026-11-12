@@ -1,78 +1,133 @@
 .fulfillment-section {
-  padding: 60px 0;
+  padding: var(--space-md) 0;
   border-top: 1px solid var(--color-card-border);
+  border-bottom: 1px solid var(--color-card-border);
   background: var(--color-bg);
   position: relative;
-  overflow: hidden;
 }
 
 .fulfillment-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
   width: 100%;
 }
 
 .fulfillment-col {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 24px;
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-card-border);
-  border-radius: 20px;
-  transition: transform var(--duration-smooth) var(--ease-liquid),
-              box-shadow var(--duration-smooth) var(--ease-liquid);
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+  padding: 8px 32px;
 }
 
-.fulfillment-col:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px var(--shadow-subtle);
+.fulfillment-col + .fulfillment-col {
+  border-left: 1px solid var(--color-card-border);
 }
 
-.fulfillment-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(18, 18, 18, 0.03);
-  color: var(--accent);
-  margin-bottom: 16px;
+.fulfillment-col:first-child {
+  padding-left: 0;
+}
+
+.fulfillment-col:last-child {
+  padding-right: 0;
+}
+
+.fulfillment-icon {
+  flex-shrink: 0;
+  color: var(--tea);
+  margin-top: 2px;
 }
 
 .fulfillment-title {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 650;
   color: var(--color-text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  text-align: left;
 }
 
 .fulfillment-text {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
+.fulfillment-text strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
 .fulfillment-link {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 500;
-  transition: opacity 0.2s;
 }
 
 .fulfillment-link:hover {
   opacity: 0.8;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .fulfillment-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 0;
+  }
+
+  .fulfillment-col,
+  .fulfillment-col:first-child,
+  .fulfillment-col:last-child {
+    padding: 20px 0;
+  }
+
+  .fulfillment-col + .fulfillment-col {
+    border-left: 0;
+    border-top: 1px solid var(--color-card-border);
+  }
+}
+
+/* ─── Alive: a mango band ─── */
+.fulfillment-section {
+  background: var(--flavor-mango);
+  border-block: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.fulfillment-col + .fulfillment-col {
+  border-color: var(--ink);
+}
+
+.fulfillment-icon,
+.fulfillment-title,
+.fulfillment-text,
+.fulfillment-text strong,
+.fulfillment-link {
+  color: var(--ink);
+}
+
+.fulfillment-title {
+  font-size: 1.5rem;
+}
+
+.fulfillment-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.fulfillment-text strong {
+  font-weight: 800;
+}
+
+.fulfillment-link {
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .fulfillment-col + .fulfillment-col {
+    border-top: 2px solid var(--ink);
   }
 }

@@ -1,5 +1,5 @@
 /* ============================================================
-   Flavor Grid — Gigi-style D2C storefront
+   Flavour grid — D2C storefront
    ============================================================ */
 
 .carousel-section {
@@ -12,15 +12,22 @@
 /* ─── Section Header ─── */
 .shop-header {
   text-align: center;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .shop-mega-title {
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.shop-sub {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -28,24 +35,14 @@
 .section-header {
   text-align: center;
   margin-bottom: var(--space-lg);
-  max-width: 600px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
 }
 
-.section-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brew-copper);
-  margin-bottom: var(--space-xs);
-}
-
 .section-title {
   font-size: var(--text-h2);
-  line-height: 1.15;
+  line-height: 1.1;
   margin-bottom: var(--space-sm);
   text-align: center;
 }
@@ -58,33 +55,32 @@
 /* ─── Grid ─── */
 .flavor-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
 }
 
-/* ─── Flavor Card ─── */
+/* ─── Flavour Card ─── */
 .flavor-card {
+  --card-accent: var(--accent);
   width: 100%;
   background: var(--color-card-bg);
-  border: 2px solid var(--color-card-border);
-  border-radius: 24px;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--r-card);
   overflow: hidden;
   transition: transform var(--duration-smooth) var(--ease-liquid),
-              box-shadow var(--duration-smooth) var(--ease-liquid),
-              border-color var(--duration-smooth) var(--ease-liquid);
+              box-shadow var(--duration-smooth) var(--ease-liquid);
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
 .flavor-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 64px var(--shadow-subtle);
-  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px var(--shadow-subtle);
 }
 
-/* ─── Card Visual (image area) ─── */
+/* ─── Card Visual ─── */
 .card-visual-link {
   text-decoration: none;
   display: block;
@@ -92,38 +88,13 @@
 
 .card-visual {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    145deg,
-    rgba(249, 249, 245, 0.95),
-    rgba(249, 249, 245, 0.6)
-  );
+  background: color-mix(in srgb, var(--card-accent) 14%, var(--color-card-bg));
   overflow: hidden;
-}
-
-.card-orb {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 35%,
-    var(--card-accent),
-    transparent 70%
-  );
-  opacity: 0.3;
-  filter: blur(40px);
-  transition: opacity var(--duration-smooth) var(--ease-liquid),
-              transform var(--duration-smooth) var(--ease-liquid);
-}
-
-.flavor-card:hover .card-orb {
-  opacity: 0.5;
-  transform: scale(1.3);
 }
 
 .card-product-img {
@@ -132,56 +103,88 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 1;
-  filter: contrast(1.06) saturate(1.02);
-  transition: transform var(--duration-smooth) var(--ease-liquid),
-              filter var(--duration-smooth) var(--ease-liquid);
+  object-position: center 42%;
+  transition: transform var(--duration-slow) var(--ease-liquid);
 }
 
 .flavor-card:hover .card-product-img {
-  transform: scale(1.08);
-  filter: contrast(1.1) saturate(1.05);
+  transform: scale(1.03);
+}
+
+/* Cutout bottle on the flavour colour */
+.card-visual.has-cutout {
+  background: color-mix(in srgb, var(--card-accent) 30%, var(--color-card-bg));
+}
+
+.card-visual.has-cutout .card-product-img {
+  object-fit: contain;
+  object-position: center;
+  padding: 8% 0;
+  filter: drop-shadow(0 22px 24px rgba(27, 27, 24, 0.28));
+}
+
+/* Flavour chip (mood) */
+.card-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: #3e3b35;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.card-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--card-accent);
 }
 
 .low-stock-whisper {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--brew-copper);
-  background: var(--surface-frosted);
-  backdrop-filter: blur(8px);
-  padding: 4px 12px;
-  border-radius: 100px;
+  top: 14px;
+  right: 14px;
   z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #7a4a1f;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
 }
 
-/* View details overlay on hover */
+/* View-details pill on hover */
 .card-view-cta {
   position: absolute;
-  bottom: 16px;
+  bottom: 14px;
   left: 50%;
-  transform: translateX(-50%) translateY(10px);
+  transform: translateX(-50%) translateY(8px);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 8px 16px;
   background: var(--color-text-primary);
   color: var(--color-text-inverse);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   opacity: 0;
   z-index: 3;
   transition: opacity 0.3s, transform 0.3s var(--ease-liquid);
 }
 
-.flavor-card:hover .card-view-cta {
+.flavor-card:hover .card-view-cta,
+.card-visual-link:focus-visible .card-view-cta {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -191,7 +194,7 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   text-align: left;
   flex: 1;
 }
@@ -202,78 +205,66 @@
 
 .card-name {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 650;
   color: var(--color-text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-align: left;
   transition: color var(--duration-smooth);
 }
 
 .card-name-link:hover .card-name {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .card-taste {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
   line-height: 1.55;
   font-family: var(--font-sans);
 }
 
-/* ─── Tags ─── */
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0;
-}
-
-.card-benefit-tag {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.card-tag-pill {
-  padding: 3px 10px;
-  background: rgba(18, 18, 18, 0.04);
-  border-radius: 100px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--color-text-muted);
-}
-
-/* ─── Variant Selector ─── */
+/* ─── Size selector: two segments ─── */
 .variant-selector {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin: 6px 0;
+  margin-top: 4px;
+  padding: 4px;
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
   width: 100%;
 }
 
 .variant-btn {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
   padding: 8px 12px;
+  min-height: 52px;
+  border-radius: 10px;
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition: background var(--duration-smooth) var(--ease-liquid),
+              box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.variant-btn .variant-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.variant-btn .variant-note {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  border-radius: 10px;
-  transition: all 0.3s ease;
-  color: var(--color-text-primary);
-  background: rgba(18, 18, 18, 0.04);
-  border: 1px solid transparent;
-  text-align: left;
-  width: 100%;
+  color: var(--color-text-muted);
 }
 
 .variant-btn.active {
   background: var(--color-card-bg);
-  color: var(--color-text-primary);
-  border-color: var(--accent);
-  box-shadow: 0 4px 12px var(--shadow-subtle);
+  box-shadow: 0 2px 10px var(--shadow-subtle), 0 0 0 1px var(--accent);
 }
 
 /* ─── Card Footer ─── */
@@ -281,7 +272,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
+  gap: 16px;
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--color-card-border);
@@ -291,27 +282,33 @@
 
 .card-price {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 650;
   color: var(--color-text-primary);
-  letter-spacing: -0.02em;
-  white-space: normal;
+  letter-spacing: -0.01em;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-price-unit {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0;
 }
 
 .add-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  min-height: 38px;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 44px;
   background: var(--color-text-primary);
   color: var(--color-bg);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  border-radius: var(--r-pill);
   transition: transform var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid);
 }
@@ -327,154 +324,140 @@
 
 @media (max-width: 1024px) {
   .flavor-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .flavor-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .flavor-card {
-    max-width: 100%;
+    gap: 24px;
   }
 
   .card-body {
     padding: 20px;
-    text-align: center;
-    align-items: center;
-  }
-
-  .card-name {
-    text-align: center;
-    font-size: 1.5rem;
-  }
-
-  .card-tags {
-    justify-content: center;
   }
 
   .card-footer {
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: nowrap;
   }
 
+  .add-btn-ripple,
   .add-btn {
-    width: 100%;
-    justify-content: center;
+    flex-shrink: 0;
   }
 }
 
-/* ============================================================
-   Ritual Compass Selector
-   ============================================================ */
-.ritual-compass-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: var(--space-lg);
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  gap: 12px;
-  padding: 0 var(--gutter);
+/* ─── Alive: colour-blocked sticker cards ─── */
+.shop-mega-title {
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
 }
 
-.compass-question {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+.flavor-grid {
+  gap: 28px;
+}
+
+.flavor-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+  transition: box-shadow var(--duration-smooth) var(--ease-liquid);
+}
+
+.flavor-card:hover {
+  transform: none; /* the lift and tilt come from the spring in FlavorCarousel.tsx */
+  box-shadow: 0 14px 0 var(--color-text-primary);
+}
+
+.card-visual,
+.card-visual.has-cutout {
+  aspect-ratio: auto;
+  padding: 26px 26px 0;
+  background: var(--card-accent);
+  border-bottom: 2px solid var(--color-text-primary);
+}
+
+.card-product-img {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+  border: 2px solid #2a160c;
+  border-bottom: 0;
+  background: #fff6e5;
+}
+
+.flavor-card:hover .card-product-img {
+  transform: scale(1.04) translateY(-4px);
+  transform-origin: bottom center;
+}
+
+.card-chip {
+  top: 16px;
+  left: 16px;
+  background: #fff6e5;
+  color: #2a160c;
+  border: 2px solid #2a160c;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-  text-align: center;
-  margin: 0;
+  rotate: -4deg;
 }
 
-.compass-sub {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin: 0;
-}
-
-.intention-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.intention-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  min-height: 38px;
-  min-width: auto;
-  border-radius: 100px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+.low-stock-whisper {
+  border: 2px solid #2a160c;
+  background: #fff6e5;
+  color: #2a160c;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-card-border);
-  color: var(--color-text-secondary);
-  transition: all var(--duration-smooth) var(--ease-liquid);
+  rotate: 3deg;
 }
 
-.intention-btn:hover {
-  border-color: var(--btn-accent-color);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
-}
-
-.intention-btn.active {
-  background: var(--btn-accent-color);
-  border-color: var(--btn-accent-color);
-  color: var(--color-text-inverse) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.intent-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  transition: all var(--duration-smooth) var(--ease-liquid);
-}
-
-.intention-btn.active .intent-dot {
-  background-color: var(--color-text-inverse) !important;
-  transform: scale(1.2);
-}
-
-.reset-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 16px;
-  min-height: 38px;
-  min-width: auto;
-  border-radius: 100px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+.card-view-cta {
+  border: 2px solid #2a160c;
+  background: #2a160c;
+  color: #fff6e5;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #FF6B6B;
-  transition: opacity 0.3s;
 }
 
-.reset-btn:hover {
-  opacity: 0.8;
+.card-name {
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
 }
 
-[data-theme='light'] .low-stock-whisper {
-  color: #835633; /* Darker copper for WCAG AA (4.5:1) contrast against white */
+.card-price {
+  font-size: 1.75rem;
+}
+
+.card-price-unit,
+.variant-btn .variant-note {
+  font-weight: 600;
+}
+
+.variant-selector {
+  border: 2px solid var(--color-text-primary);
+  background: transparent;
+  border-radius: 16px;
+}
+
+.variant-btn.active {
+  background: var(--card-accent);
+  box-shadow: none;
+}
+
+.variant-btn.active .variant-label,
+.variant-btn.active .variant-note {
+  color: #2a160c;
+}
+
+.card-footer {
+  border-top: 2px dashed var(--color-card-border);
+}
+
+:root .flavor-card .add-btn {
+  --btn-pop: var(--card-accent);
+}
+
+.shop-sub {
+  max-width: 60ch;
+  text-wrap: balance;
+  font-weight: 500;
 }

@@ -20,7 +20,7 @@
   width: 100%;
   max-width: 400px;
   padding: var(--space-xl);
-  border-radius: 32px;
+  border-radius: 20px;
   background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
@@ -79,8 +79,8 @@
 .login-form input {
   width: 100%;
   padding: 16px 20px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--r-pill);
+  background: var(--color-card-bg);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 1rem;
@@ -97,13 +97,13 @@
 }
 
 .login-form input.error {
-  border-color: #FF6B6B;
+  border-color: var(--flavor-hibiscus);
 }
 
 .error-text {
   display: block;
   font-size: 0.8rem;
-  color: #FF6B6B;
+  color: var(--flavor-hibiscus);
   margin-top: 8px;
 }
 
@@ -112,7 +112,7 @@
   padding: 14px 28px;
   background: var(--accent);
   color: var(--color-text-primary);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.02em;

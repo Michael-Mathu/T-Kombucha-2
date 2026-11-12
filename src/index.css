@@ -1,57 +1,86 @@
 /* ============================================================
    Té Kombucha — Global Design System
-   Gigi-inspired architectural aesthetic
+   Botanical craft, city-modern. Warm paper, serif voice,
+   one leaf-green accent, one colour per flavour.
    ============================================================ */
 
 :root {
   /* ─── Typography ─── */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'DM Sans', system-ui, sans-serif; /* labels use the body face, bold and tracked */
 
-  /* ─── Colors — Light Theme (Default) ─── */
-  --color-text-primary: #121212;
-  --color-text-secondary: #364541;
-  --color-text-muted: #52635f;
+  /* ─── Colours — Light (default) ─── */
+  --color-text-primary: #2a160c;
+  --color-text-secondary: #4a3528;
+  --color-text-muted: #6f5a4b;
   --color-text-inverse: #ffffff;
-  --color-bg: #fcfcf9;
-  --color-card-bg: #ffffff;
-  --color-card-border: rgba(18, 18, 18, 0.10);
+  --color-bg: #fff6e5;
+  --color-bg-alt: #fbe9c8;
+  --color-card-bg: #fffdf7;
+  --color-card-border: rgba(42, 22, 12, 0.18);
 
-  /* Accent — kombucha green */
-  --accent: #1a8b5c;
-  --accent-glow: rgba(26, 139, 92, 0.25);
+  /* Accent — leaf green (white text passes AA: 5.3:1) */
+  --accent: #1e7a4c;
+  --accent-text: #1e7a4c;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(30, 122, 76, 0.1);
+  --accent-glow: rgba(30, 122, 76, 0.22);
 
-  /* Legacy / Functional Tokens */
+  /* Secondary — tea amber */
+  --tea: #a85a1e;
+  --brew-copper: var(--tea);
+
+  /* One colour per flavour */
+  --flavor-hibiscus: #c62f4a;
+  --flavor-mango: #f5a623;
+  --flavor-lemon: #a9c23f;
+  --flavor-plum: #6b3a5b;
+
+  /* Process band (deep tea brown, same in both themes) */
+  --band-bg: #2a160c;
+  --band-text: #fff6e5;
+  --band-muted: #cdbfae;
+  --band-accent: #f5a623;
+
+  /* Legacy / functional tokens (kept so every component keeps working) */
   --base: var(--color-bg);
-  --brew-copper: #b38a6a;
   --ferment-glow: var(--accent);
   --effervescent-dark: var(--color-text-primary);
   --surface: var(--color-card-bg);
-  --surface-frosted: rgba(255, 255, 255, 0.35);
+  --surface-frosted: rgba(255, 246, 229, 0.92);
+  --surface-solid: #fff6e5;
   --border-subtle: var(--color-card-border);
-  --shadow-subtle: rgba(20, 31, 28, 0.08);
+  --shadow-subtle: rgba(42, 22, 12, 0.12);
   --text-inverse: var(--color-text-inverse);
-  --surface-inverse: #121212;
+  --surface-inverse: #2a160c;
+
+  /* ─── Radius: controls, cards, pills ─── */
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-pill: 100px;
 
   /* ─── Spacing Scale ─── */
   --space-2xs: 4px;
   --space-xs: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
   --space-sm: 24px;
+  --space-32: 32px;
   --space-md: 48px;
   --space-lg: 80px;
   --space-xl: 120px;
   --space-2xl: 160px;
 
   /* ─── Fluid Typography ─── */
-  --text-mega: clamp(2.8rem, 8vw + 1rem, 5rem);
-  --text-h1: clamp(2.5rem, 8vw, 4.5rem);
-  --text-h2: clamp(1.8rem, 6vw, 3rem);
-  --text-body: clamp(1rem, 4vw, 1.125rem);
-  --text-small: clamp(0.75rem, 3vw, 0.875rem);
+  --text-mega: clamp(2.6rem, 6.5vw + 0.6rem, 4.75rem);
+  --text-h1: clamp(2.4rem, 7vw, 4.25rem);
+  --text-h2: clamp(1.9rem, 5vw, 3rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
 
   /* ─── Fluid Spacing & Layout ─── */
-  --space-section: clamp(4rem, 12vw, 10rem);
+  --space-section: clamp(4rem, 10vw, 8rem);
   --space-card-padding: clamp(16px, 5vw, 40px);
   --gutter: clamp(16px, 5vw, 32px);
 
@@ -65,32 +94,48 @@
   --bubble-alpha: 0.15;
   --bubble-alpha-hover: 0.35;
   --bubble-transition: 0.6s var(--ease-liquid);
+
+  /* Fixed colours for blocks that look the same in both themes */
+  --ink: #2a160c;
+  --cream: #fff6e5;
+
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --color-text-primary: #f2f5f3;
-  --color-text-secondary: #c2cfc9;
-  --color-text-muted: #8da399;
-  --color-text-inverse: #121212;
-  --color-bg: #0d1412;
-  --color-card-bg: rgba(255, 255, 255, 0.04);
-  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-text-primary: #fff1dc;
+  --color-text-secondary: #e3d2bc;
+  --color-text-muted: #b39c86;
+  --color-text-inverse: #1c110b;
+  --color-bg: #1c110b;
+  --color-bg-alt: #150c07;
+  --color-card-bg: #2a1b12;
+  --color-card-border: rgba(255, 241, 220, 0.18);
 
-  --accent: #e2f452;
-  --accent-glow: rgba(226, 244, 82, 0.20);
+  --accent: #6fd69f;
+  --accent-text: #6fd69f;
+  --on-accent: #1c110b;
+  --accent-soft: rgba(111, 214, 159, 0.12);
+  --accent-glow: rgba(111, 214, 159, 0.2);
 
-  --base: var(--color-bg);
-  --brew-copper: #d4b59a;
-  --ferment-glow: var(--accent);
-  --effervescent-dark: var(--color-text-primary);
-  --surface: var(--color-card-bg);
-  --surface-frosted: rgba(13, 20, 18, 0.3);
-  --border-subtle: var(--color-card-border);
+  --tea: #f0b56e;
+  --flavor-hibiscus: #ff7088;
+  --flavor-mango: #ffbe4d;
+  --flavor-lemon: #c6dd5c;
+  --flavor-plum: #b07aa0;
+
+  --surface-frosted: rgba(28, 17, 11, 0.92);
+  --surface-solid: #1c110b;
   --shadow-subtle: rgba(0, 0, 0, 0.5);
-  --text-inverse: var(--color-text-inverse);
-  --surface-inverse: #ffffff;
-  --logo-invert: 1;
+  --surface-inverse: #fff1dc;
+
+  color-scheme: dark;
 }
+
+/* Theme-aware logo: dark artwork on light, light artwork on dark */
+.logo-on-dark { display: none; }
+[data-theme='dark'] .logo-on-light { display: none; }
+[data-theme='dark'] .logo-on-dark { display: block; }
 
 /* ============================================================
    Reset & Base
@@ -108,6 +153,15 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text-secondary);
@@ -115,11 +169,15 @@ body {
   overflow-x: hidden;
   line-height: 1.6;
   font-size: var(--text-body);
-  text-align: center;
+  text-align: left;
+  /* Fraunces: soft, slightly wonky letterforms give the brand its warmth */
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--duration-smooth) var(--ease-liquid),
               color var(--duration-smooth) var(--ease-liquid);
 }
+
+img { max-width: 100%; }
 
 .app-shell {
   display: flex;
@@ -133,43 +191,47 @@ body {
 
 h1, h2, h3, h4 {
   color: var(--color-text-primary);
-  text-align: center;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 650;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .text-muted {
   color: var(--color-text-muted);
 }
 
-/* Gigi-style mega headings */
+/* Display headline — Fraunces, mixed case, one italic accent word */
 .mega-title {
   font-family: var(--font-display);
   font-size: var(--text-mega);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
   color: var(--color-text-primary);
-  text-transform: uppercase;
 }
 
 .mega-title .accent {
-  color: var(--accent);
+  color: var(--flavor-hibiscus);
+  font-style: italic;
+  font-weight: 650;
 }
 
-/* Section badge — mono, uppercase, small */
+/* Section badge — soft leaf pill, mono 12px */
 .section-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-text-primary);
-  color: var(--color-text-inverse);
-  padding: 6px 14px;
-  border-radius: 100px;
+  width: fit-content;
+  background: var(--flavor-mango);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -178,13 +240,13 @@ h1, h2, h3, h4 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--ink);
   flex-shrink: 0;
 }
 
 .section-badge.dark {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   border: none;
   padding: 0;
 }
@@ -196,40 +258,41 @@ h1, h2, h3, h4 {
 /* Section sub-label — mono tracker */
 .section-mono {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--tea);
 }
 
 /* Feature pills row */
 .feature-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px 20px;
 }
 
 .feature-pill {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
 }
 
 .feature-pill::before {
   content: '';
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--accent);
   flex-shrink: 0;
 }
 
 /* ============================================================
-   Noise Overlay — Gigi texture
+   Noise Overlay — paper grain
    ============================================================ */
 
 .noise-overlay {
@@ -254,6 +317,7 @@ button, .interactive {
   cursor: pointer;
   border: none;
   background: none;
+  font-family: var(--font-sans);
   min-width: 44px;
   min-height: 44px;
   display: inline-flex;
@@ -264,21 +328,28 @@ button, .interactive {
 }
 
 button:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
+}
+
+/* All interactive labels use the UI face, not the display serif */
+.btn-accent, .btn-outline, .btn-primary, .btn-ghost, .btn-secondary,
+.nav-cta-btn, .add-btn, .checkout-btn, .signup-btn, .btn-wa,
+.back-link, .intention-btn, .variant-btn, .size-btn, .method-btn {
+  font-family: var(--font-sans);
 }
 
 .btn-accent {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 22px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 24px;
   background: var(--accent);
-  color: var(--color-text-inverse);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 100px;
+  color: var(--on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  border-radius: var(--r-pill);
   text-decoration: none;
   position: relative;
   overflow: hidden;
@@ -288,36 +359,37 @@ button:active {
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px var(--accent-glow);
+  box-shadow: 0 8px 28px var(--accent-glow);
 }
 
 .btn-accent:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
-  padding: 10px 22px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 24px;
   background: transparent;
-  color: var(--color-text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
   border: 1px solid var(--color-card-border);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.005em;
   transition: all var(--duration-smooth) var(--ease-liquid);
 }
 
 .btn-outline:hover {
   border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(26, 139, 92, 0.05);
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
-/* ─── Global Back Button — Pill/Badge Aesthetic ─── */
+/* ─── Global Back Button ─── */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -327,15 +399,14 @@ button:active {
   border: 1px solid var(--border-subtle);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   text-decoration: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px var(--shadow-subtle);
   transition: all var(--duration-smooth) var(--ease-liquid);
   margin-bottom: var(--space-md);
   position: relative;
@@ -350,7 +421,6 @@ button:active {
   background: var(--color-text-primary);
   color: var(--color-text-inverse);
   border-color: var(--color-text-primary);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   transform: translateY(-2px);
 }
 
@@ -358,56 +428,44 @@ button:active {
   transform: translateX(-4px);
 }
 
-.back-link:active {
-  transform: scale(0.97);
-}
-
-/* Legacy btn-primary / btn-ghost — keep for sub-pages */
+/* Legacy buttons — kept for sub-pages */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  padding: 14px 36px;
+  padding: 14px 32px;
   background: var(--effervescent-dark);
-  color: var(--base);
-  font-family: var(--font-sans);
+  color: var(--color-bg);
   font-size: 0.95rem;
-  font-weight: 500;
-  border-radius: 100px;
+  font-weight: 600;
+  border-radius: var(--r-pill);
   text-decoration: none;
-  letter-spacing: -0.01em;
   transition: transform var(--duration-smooth) var(--ease-liquid),
               box-shadow var(--duration-smooth) var(--ease-liquid);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(30, 47, 43, 0.18);
-}
-
-.btn-primary:active {
-  transform: scale(0.97);
+  box-shadow: 0 8px 30px var(--shadow-subtle);
 }
 
 .btn-ghost {
   display: inline-flex;
   align-items: center;
-  padding: 14px 36px;
+  padding: 14px 32px;
   background: transparent;
   color: var(--color-text-primary);
-  font-family: var(--font-sans);
   font-size: 0.95rem;
-  font-weight: 500;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 100px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
   text-decoration: none;
-  letter-spacing: -0.01em;
   transition: border-color var(--duration-smooth) var(--ease-liquid),
               background var(--duration-smooth) var(--ease-liquid);
 }
 
 .btn-ghost:hover {
-  border-color: var(--ferment-glow);
-  background: var(--border-subtle);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .btn-secondary {
@@ -416,10 +474,9 @@ button:active {
   padding: 12px 28px;
   background: var(--color-text-primary);
   color: var(--color-bg);
-  font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 600;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   text-decoration: none;
   transition: transform var(--duration-smooth) var(--ease-liquid);
 }
@@ -440,7 +497,7 @@ button:active {
 .liquid-ripple {
   position: absolute;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(163, 228, 188, 0.4) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
   border-radius: 50%;
   transform: scale(0);
   animation: ripple 600ms var(--ease-liquid);
@@ -454,11 +511,12 @@ button:active {
 }
 
 /* ============================================================
-   Glassmorphism / Frosted Glass
+   Glass surface (used sparingly, only where text is not under it)
    ============================================================ */
 
 .frosted {
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
 }
@@ -468,7 +526,7 @@ button:active {
    ============================================================ */
 
 .container {
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: flex;
@@ -488,12 +546,24 @@ button:active {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ============================================================
    Custom Scrollbar
    ============================================================ */
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -501,7 +571,7 @@ button:active {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--brew-copper);
+  background: var(--tea);
   border-radius: 10px;
 }
 
@@ -516,8 +586,8 @@ button:active {
 }
 
 .text-body {
-  max-width: var(--line-length);
-  font-size: 1.125rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
   color: var(--color-text-secondary);
 }
 
@@ -525,24 +595,25 @@ button:active {
 .section-header {
   text-align: center;
   margin-bottom: var(--space-lg);
-  max-width: 600px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .section-tag {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--brew-copper);
+  color: var(--tea);
   margin-bottom: var(--space-xs);
 }
 
 .section-title {
   font-size: var(--text-h2);
-  line-height: 1.15;
+  line-height: 1.1;
   margin-bottom: var(--space-sm);
   text-align: center;
 }
@@ -552,9 +623,9 @@ button:active {
   color: var(--color-text-secondary);
 }
 
-/* Exception Handling for Long-form text */
+/* Long-form text stays left-aligned */
 .readable-block {
-  max-width: 700px;
+  max-width: 62ch;
   text-align: left;
 }
 
@@ -571,14 +642,14 @@ button:active {
 }
 
 /* ============================================================
-   Scroll indicator widget (Gigi-style)
+   Scroll indicator widget
    ============================================================ */
 
 .scroll-indicator {
   width: 22px;
   height: 36px;
   border: 2px solid var(--color-text-muted);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   display: flex;
   justify-content: center;
   padding-top: 6px;
@@ -588,7 +659,7 @@ button:active {
   width: 4px;
   height: 8px;
   background: var(--color-text-muted);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   animation: scroll-bounce 2s var(--ease-liquid) infinite;
 }
 
@@ -598,7 +669,7 @@ button:active {
 }
 
 /* ============================================================
-   Accessibility — Focus ring styles for WCAG AA compliance
+   Accessibility
    ============================================================ */
 *:focus-visible {
   outline: 2px solid var(--accent);

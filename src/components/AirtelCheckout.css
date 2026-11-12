@@ -28,7 +28,7 @@
 
 .airtel-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -149,7 +149,7 @@
   background: var(--accent);
   color: var(--color-text-inverse);
   border: none;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 600;

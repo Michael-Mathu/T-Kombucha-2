@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, ChevronLeft, CalendarPlus, Mail } from 'lucide-react';
+import { MapPin, ChevronLeft, CalendarPlus, MessageCircle } from 'lucide-react';
 import { BATCHES, type Batch } from '../data/batches';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../utils/usePageTitle';
@@ -70,9 +71,14 @@ function TicketCard({ batch, index }: { batch: Batch; index: number }) {
         </div>
 
         <div className="ticket-actions">
-          <a href={`mailto:${BRAND.email}?subject=RSVP:%20${batch.title}%20Tasting`} className="btn-accent">
-            <Mail size={16} />
-            RSVP Now
+          <a
+            href={`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi Té, I'd like to RSVP for the ${batch.title} Tasting.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-accent"
+          >
+            <MessageCircle size={16} />
+            RSVP on WhatsApp
           </a>
           {batch.meetup.isoDate && (
             <a 
@@ -94,8 +100,14 @@ function TicketCard({ batch, index }: { batch: Batch; index: number }) {
 export default function EventCalendarPage() {
   usePageTitle('Event Calendar');
 
+  // Only upcoming events: past dates are hidden automatically
+  const [now] = useState(() => Date.now());
+  const upcoming = BATCHES.filter(
+    (b) => b.meetup.isoDate && new Date(b.meetup.isoDate).getTime() >= now
+  );
+
   // Group batches by Month-Year
-  const groupedEvents = BATCHES.reduce((acc, batch) => {
+  const groupedEvents = upcoming.reduce((acc, batch) => {
     if (!batch.meetup.isoDate) return acc;
     const date = new Date(batch.meetup.isoDate);
     const monthYear = date.toLocaleString('default', { month: 'long', year: 'numeric' });
@@ -112,12 +124,12 @@ export default function EventCalendarPage() {
   });
 
   return (
-    <div className="event-page noise-overlay">
+    <div className="event-page page-band band-lemon">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
             <ChevronLeft size={20} />
-            Back to Brews
+            Back to home
           </Link>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -125,10 +137,26 @@ export default function EventCalendarPage() {
             className="header-content"
           >
             <span className="section-badge">Community</span>
-            <h1 className="mega-title">Event <span className="accent">Calendar</span></h1>
-            <p className="page-subtitle readable-block">Secure your spot at our upcoming pop-ups, exclusive tastings, and city stands.</p>
+            <h1 className="mega-title">Find us <span className="accent squiggle">in the city</span></h1>
+            <p className="page-subtitle readable-block">Pop-ups, tastings and city stands. RSVP on WhatsApp and we'll save you a bottle.</p>
           </motion.div>
         </header>
+
+        {sortedMonths.length === 0 && (
+          <div className="event-empty">
+            <h2>No stands on the calendar right now</h2>
+            <p>We announce pop-ups and tastings a few days ahead. Message us and we'll tell you where we'll be next.</p>
+            <a
+              href={`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent("Hi Té, where will you be next?")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-accent"
+            >
+              <MessageCircle size={16} />
+              Ask on WhatsApp
+            </a>
+          </div>
+        )}
 
         <div className="event-timeline">
           {sortedMonths.map((monthYear) => (

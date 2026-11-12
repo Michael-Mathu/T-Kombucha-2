@@ -45,9 +45,9 @@ export default function ConnectionGrid() {
                 <MessageCircle size={32} />
               </div>
               <div className="card-content">
-                <span className="card-tag">Direct Connection</span>
-                <h3>WhatsApp Concierge</h3>
-                <p>Real-time support for wholesale, orders, and brewing inquiries.</p>
+                <span className="card-tag">Talk to us</span>
+                <h3>Message us on WhatsApp</h3>
+                <p>Orders, events, wholesale or a question about a batch.</p>
                 <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-wa">
                   Open WhatsApp
                   <ArrowRight size={18} />

@@ -9,20 +9,20 @@ import './AboutPage.css';
 export default function AboutPage() {
   usePageTitle('Our Story');
   return (
-    <div className="about-page noise-overlay">
+    <div className="about-page page-band band-hibiscus">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
             <ChevronLeft size={20} />
-            Back to Brews
+            Back to home
           </Link>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="header-content"
           >
-            <span className="section-badge">Our Story</span>
-            <h1 className="mega-title">The Brew <span className="accent">Alchemists</span></h1>
+            <span className="section-badge">Our story</span>
+            <h1 className="mega-title">The brew <span className="accent squiggle">alchemists</span></h1>
             <p className="page-subtitle">Behind every bottle is a ritual of patience, curiosity, and a dedication to the living brew.</p>
           </motion.div>
         </header>

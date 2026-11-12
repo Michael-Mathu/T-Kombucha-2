@@ -1,374 +1,156 @@
-# Té Kombucha – Complete Architecture Guide
+# Té Kombucha: Architecture Guide
 
-> **Two perspectives in one document:**
-> - **Part 1**: Plain-English overview for non-technical stakeholders
-> - **Part 2**: Technical deep-dive for engineers and developers
+Two parts: a plain-English overview for non-technical readers, and a technical reference for developers.
 
 ---
 
-## PART 1: Plain-English Overview
+## Part 1: Plain-English overview
 
-### What Is This Project?
+### What this project is
 
-Té Kombucha is a website where people can:
-- Learn about the brand and its brewing process
-- Browse and buy different kombucha flavors
-- Sign up for events
-- Learn about wholesale partnerships
+A website where people can:
+- Learn about Té Kombucha and how it is brewed
+- Browse flavours and order (M-Pesa, Airtel Money, or WhatsApp)
+- Find events and tastings in Nairobi
+- Apply to stock Té in a café, studio or shop
+- Join an email list for new batches
 
-It needs to feel premium, smooth, and fast—just like the product itself.
+### The look
 
----
+Warm, bold and a little playful. Cream and espresso brown, with one strong colour per flavour (hibiscus red, mango amber, lemon green) used as full colour blocks. Headlines are a heavy soft serif. Buttons are chunky and physically press down. Tickers, a spinning badge, wavy edges and spring animations keep the page moving. The same look is used on the website, the link previews and the Instagram templates.
 
-### The Building Blocks (The "LEGO Bricks")
+### The building blocks
 
-**A. React (The Interactive Walls)**
-React lets us build pieces of the page (like cards, buttons, and forms) that update instantly when you click or scroll—without reloading the whole page.
+| Piece | What it does |
+| --- | --- |
+| React | Builds the interactive pages |
+| Vite | Bundles the site for the web |
+| TypeScript | Catches mistakes before they ship |
+| Framer Motion | Springs, scroll effects and page transitions |
+| Zustand | Remembers the cart and the active flavour |
+| Lucide | Icons |
+| Vercel | Hosts the site and the small server functions (`/api`) |
+| Vercel KV | Stores orders and newsletter signups |
 
-**B. Vite (The Construction Crane)**
-Vite is the tool we use to assemble everything into a production-ready website quickly. It bundles code, optimizes images, and prepares the site for the internet.
+### How a visit works
 
-**C. TypeScript (The Blueprint Checker)**
-Before any code runs, TypeScript checks for mistakes—like an architect reviewing blueprints to make sure the doors aren't too small or the wiring is safe.
-
-**D. Framer Motion (The Special Effects)**
-This library adds smooth animations: fade-in text, hover effects on buttons, slide-out cart drawers. It makes the website feel alive.
-
-**E. Zustand (The Inventory Manager)**
-Zustand stores the shopping cart and selected flavor in memory. It's like having a notebook that remembers what customers added to their cart—fast and reliable.
-
-**F. Lucide Icons (The Symbol Signs)**
-Lightweight, consistent icons for shopping bags, theme toggles, arrows, etc.
-
-**G. Canvas (The Bubble Machine)**
-The effervescence animation uses HTML5 Canvas to draw moving bubbles that respond to page interactions, simulating kombucha carbonation in real-time.
+1. The home page loads: hero, ticker, flavours, delivery strip, process, team, contact, footer.
+2. A visitor adds bottles to the bag. The bag drawer only reviews the order.
+3. Checkout runs Bag, Details, Pay, Done. Details come first so the payment prompt goes to the number they just typed.
+4. The order is saved and the visitor gets a tracking page.
 
 ---
 
-### How the Website is Organized
+## Part 2: Technical reference
 
-**Pages & Routes (The Rooms)**
-- **Home Page**: Hero section, flavor grid, brewing story, team, contact grid.
-- **Flavor Detail Page**: Individual pages for Hibiscus-Strawberry, Mango-Basil, Lemon-Ginger.
-- **Other Pages**: Events, About, Partnership, Wholesale, Privacy, Terms.
-
-All sub-pages are lazy-loaded, meaning they only load when a visitor actually clicks to view them.
-
-**Global Layout**
-Every page shares:
-- **MagneticNav**: The top navigation bar with theme toggle (dark/light mode).
-- **Footer**: Site links, newsletter signup, legal links.
-- **CartDrawer**: A slide-out panel for the shopping cart.
-
----
-
-### The Speed Optimizations (Making It Fly)
-
-**1. Modern Image Formats (WebP & AVIF)**
-Instead of serving heavy JPG and PNG files, we convert them to WebP and AVIF—next-gen formats that look identical but are 30-50% smaller.
-
-**2. Lazy Loading**
-Images below the fold don't load until you scroll down. The first hero image loads immediately; the rest wait.
-
-**3. Critical CSS Inlining**
-The most important styles are placed directly in `index.html` so the browser doesn't wait for a separate CSS file.
-
-**4. JavaScript Chunking**
-We split JavaScript into logical groups (`vendor`, `motion`, `utils`) for better caching.
-
-**5. Preload & Preconnect**
-We tell the browser early to connect to Google Fonts and preload the primary hero product image.
-
----
-
-### The Image Pipeline
-
-A script (`scripts/optimize-images.js`) automatically processes every image in `public/products`:
-1. Resize to max 800px width
-2. Convert to WebP at 85% quality
-3. Convert to AVIF at 75% quality
-4. Skip if both already exist
-
-### Design Tokens
-
-All colors, spacing, and typography are defined as CSS variables in `src/index.css`. This supports instant dark/light mode switching.
-
----
-
-### Data & State
-
-**Products (`src/data/products.ts`)** – The single source of truth for SKUs, descriptions, prices, and batch info.
-
-**Stores**
-- `useCartStore`: Manages cart items and checkout flow.
-- `useFlavorStore`: Tracks the currently highlighted flavor to drive canvas animations.
-
----
-
-### Deployment
-
-The site deploys on **Vercel**. During build:
-- TypeScript compiles and type-checks.
-- Vite bundles, minifies, and tree-shakes code.
-- Images are optimized.
-- Result: a static site ready for global CDN delivery.
-
----
-
-## PART 2: Technical Deep-Dive for Engineers
-
-### 1. Project Structure
+### 1. Structure
 
 ```
-te-kombucha/
+├── api/                      Vercel serverless functions
+│   ├── orders/               create, [id]
+│   ├── mpesa/  airtel-money/ stkpush, status, webhook
+│   ├── subscribe.ts          newsletter signups -> KV
+│   └── utils/                kv.ts, orders.ts
+├── brand/
+│   ├── template.html         one template for link previews, feed posts, stories
+│   └── export/               rendered social images
 ├── public/
-│   ├── products/           # Source product images + generated WebP/AVIF
-│   ├── favicon.svg
-│   ├── logo.png
-│   └── robots.txt
-├── src/
-│   ├── components/
-│   │   ├── MagneticNav.tsx         # Persistent header, theme toggle, mobile menu
-│   │   ├── HeroLiquidCanvas.tsx    # Hero section with rotating product images
-│   │   ├── FlavorCarousel.tsx      # Product grid with variant selection
-│   │   ├── CartDrawerSmooth.tsx    # Slide-out cart drawer
-│   │   ├── EffervescenceCanvas.tsx # Full-viewport bubble particle system
-│   │   ├── LivingBrew.tsx          # Storytelling/manifesto section
-│   │   ├── TeamSection.tsx         # Team member grid
-│   │   ├── ConnectionGrid.tsx      # Contact/social grid
-│   │   ├── Footer.tsx              # Site footer with links
-│   │   └── ...                     # Other feature components
-│   ├── data/
-│   │   ├── products.ts             # Product SKU definitions
-│   │   └── brand.ts                # Brand constants
-│   ├── store/
-│   │   ├── useCartStore.ts         # B2C cart state (Zustand)
-│   │   └── useFlavorStore.ts       # Active flavor for animations
-│   ├── utils/
-│   │   ├── optimizedImage.tsx      # Progressive image component (WebP/AVIF)
-│   │   └── criticalCSS.ts          # Critical CSS source for inlining
-│   ├── App.tsx                     # Route definitions, lazy-loaded pages
-│   ├── main.tsx                    # React entry point
-│   └── index.css                   # Design tokens, global styles
+│   ├── logo.png  logo-light.png   transparent logos (dark and light artwork)
+│   ├── products/             flavour photos (jpg, png, webp, avif)
+│   └── og/                   link-preview images (1200x630)
 ├── scripts/
-│   └── optimize-images.js          # Sharp-based image optimization pipeline
-├── index.html                      # Shell with inlined critical CSS
-├── vite.config.ts                  # Build configuration, chunking strategy
-├── package.json
-└── vercel.json                     # Deployment configuration
+│   ├── optimize-images.js    sharp image pipeline
+│   └── render-brand.mjs      renders brand templates with Edge or Chrome
+├── src/
+│   ├── index.css             design tokens, base type, legacy buttons
+│   ├── alive.css             tactile layer: buttons, stickers, tickers, page bands
+│   ├── components/           pages and sections (see below)
+│   ├── data/                 products.ts, brand.ts, batches.ts, wholesaleOrders.ts
+│   ├── store/                Zustand stores
+│   ├── utils/                helpers
+│   ├── App.tsx               routes, shell, theme
+│   └── main.tsx
+└── index.html                shell, fonts, theme-before-paint script, OG tags
 ```
 
-### 2. Routing & Code Splitting
+### 2. Routes
 
-All non-home routes are React.lazy() loaded:
+| Route | Component |
+| --- | --- |
+| `/` | Hero, Marquee, FlavorCarousel, FulfillmentInfo, LivingBrew, TeamSection (compact), ConnectionGrid |
+| `/flavor/:id` | FlavorDetailPage |
+| `/events` | EventCalendarPage (hides past dates, WhatsApp RSVP) |
+| `/about` | AboutPage (manifesto and full team) |
+| `/partnership` | PartnershipPage (stockist application) |
+| `/wholesale` | Wholesale portal (partner sign-in) |
+| `/privacy`, `/terms` | Legal pages |
+| `/checkout`, `/order/:orderId` | Standalone, no nav or footer |
 
-```tsx
-// src/App.tsx
-const EventCalendarPage = React.lazy(() => import('./components/EventCalendarPage'));
-const AboutPage = React.lazy(() => import('./components/AboutPage'));
-// ... etc
-```
+`AppShell` (nav, footer, cart drawer) is defined at module level in `App.tsx` so a theme change does not remount the tree. Sub-pages are lazy-loaded.
 
-This ensures the initial bundle only contains the home page experience. Sub-pages are fetched on demand.
+### 3. Design system
 
-### 3. State Management
+All tokens live in `src/index.css`. The tactile layer (`src/alive.css`) loads after it.
 
-Zustand stores are minimal and focused:
+- **Colour:** cream `#FFF6E5` and espresso `#2A160C` (light), inverted warm in dark. Leaf `#1E7A4C`, tea `#A85A1E`. Flavours: hibiscus `#C62F4A`, mango `#F5A623`, lemon `#A9C23F`. Dark values are defined under `[data-theme='dark']`.
+- **Type:** Fraunces (heavy, `SOFT` and `WONK` axes on) for headlines; DM Sans for body, UI and labels. Nothing under 12px.
+- **Radius:** 12px controls, 20px cards, pill buttons. Sticker cards use 28px with a 2px outline and hard shadow.
+- **Fixed colours:** `--ink` and `--cream` do not change between themes and are used on colour blocks (hero, bands, 404).
+- **Buttons:** every primary control gets a solid edge, a hard coloured shadow, lift on hover and press on click. The rule is one `:root :is(...)` block in `alive.css`.
+- **Motion:** `Marquee`, `WaveEdge` and `SpinSticker` live in `src/components/Alive.tsx`. Springs come from Framer Motion. Everything respects `prefers-reduced-motion`.
+- **Theme:** `index.html` sets `data-theme` before first paint (saved choice, else system). `App.tsx` keeps it in sync and persists the toggle.
+- **Page bands:** `.page-band` plus `.band-lemon`, `.band-mango` or `.band-hibiscus` turns a page header into a full-width colour band.
 
-```ts
-// useCartStore.ts pattern
-export const useCartStore = create<CartState>((set, get) => ({
-  items: [],
-  addItem: (product, variant) => set({ items: [...get().items, { product, variant }] }),
-  removeItem: (id) => set({ items: get().items.filter(i => i.id !== id) }),
-}));
-```
+### 4. Flavour data
 
-No Redux boilerplate, no context providers cluttering the tree.
+`src/data/products.ts` is the single source of truth: name, one-line `short` copy for cards, colour, photo, optional `cutout`, variants and prices. The flavour colour flows into cards, the detail page, the cart swatch, the bubble canvas and the hero.
 
-### 4. Image Optimization Architecture
+When a `cutout` (transparent WebP) is set, the hero, cards and flavour page show the bottle floating on the flavour colour instead of the photograph.
 
-#### 4.1 Build-Time Generation
+### 5. State
 
-`scripts/optimize-images.js` runs before deployment:
+- `useCartStore`: bag contents (persisted), drawer open state.
+- `useFlavorStore`: active flavour, drives bubble colour.
+- `useApplicationStore`: stockist form.
+- `useWholesaleAuthStore`, `useWholesaleCartStore`: partner portal.
 
-```js
-// Uses Sharp to create derivative formats
-await sharp(srcFullPath)
-  .resize({ width: 800, withoutEnlargement: true })
-  .webp({ quality: 85 })
-  .toFile(webpPath);
-```
+### 6. Checkout and orders
 
-#### 4.2 Runtime Delivery
+Bag, Details, Pay, Done. `CheckoutPage` validates details first, then offers M-Pesa, Airtel Money or WhatsApp. M-Pesa and Airtel receive the details phone number as `defaultPhone`. WhatsApp opens a prefilled chat and records a pending order.
 
-`OptimizedImage` component:
+`POST /api/orders/create` saves the order (status `pending`); `GET /api/orders/[id]` serves tracking. Tracking steps: Order placed, Confirmed, Packed cold, Out for delivery, Delivered. The old `bottled` status is an alias for Packed cold.
 
-```tsx
-// src/utils/optimizedImage.tsx
-<img
-  src={src}                      // Fallback (JPG)
-  srcSet={`${baseName}.avif, ${baseName}.webp, ${src}`}
-  loading={lazy ? 'lazy' : 'eager'}
-  decoding="async"
-/>
-```
+### 7. Newsletter
 
-Browsers negotiate via `srcSet`:
-- Chrome/Edge/Firefox: Prefer AVIF
-- Safari: Prefer WebP
-- Older browsers: Fallback to JPG
+`POST /api/subscribe` validates the address and stores it in KV under `subscriber:<email>` and appends it to the `subscribers` list. KV falls back to memory locally.
 
-#### 4.3 Integration Points
+### 8. Bubble canvas
 
-- **HeroLiquidCanvas.tsx**: First image eager, rest lazy
-- **FlavorCarousel.tsx**: All cards lazy
-- **MagneticNav.tsx / Footer.tsx**: Logo eager (above fold)
+`EffervescenceCanvas` runs on flavour pages only. It follows the active flavour colour, defaults to leaf green (theme-aware), pauses when the tab is hidden and does not animate under reduced motion. The hero has its own lightweight CSS bubbles.
 
-### 5. Critical CSS Strategy
+### 9. Social and link-preview images
 
-The most critical styles are inlined in `index.html` to eliminate render-blocking CSS:
+`brand/template.html` takes `?flavor=home|hibiscus|mango|lemon&format=og|feed|story`. `node scripts/render-brand.mjs` renders every combination using Edge or Chrome (`BROWSER_PATH` to override). Link previews go to `public/og/`, the rest to `brand/export/`. Edit the `FLAVORS` table at the bottom of the template to change copy or colours.
 
-```html
-<style>
-  /* Reset, hero layout, typography, buttons, responsive above-the-fold */
-</style>
-```
-
-Secondary styles load asynchronously. The source of truth is `src/utils/criticalCSS.ts` for maintainability.
-
-### 6. JavaScript Bundling Strategy
-
-`vite.config.ts` manually splits vendor code:
-
-```ts
-manualChunks: {
-  vendor: ['react', 'react-dom', 'react-router-dom'],
-  motion: ['framer-motion'],
-  utils: ['zustand', 'posthog-js', 'lucide-react']
-}
-```
-
-This achieves:
-- React/router cached separately from animation libs
-- Zustand/analytics isolated for long-term caching
-- Smaller initial `main-[hash].js` chunk
-
-### 7. Canvas Animation System
-
-`EffervescenceCanvas` maintains a particle system:
-
-```ts
-class Bubble {
-  x: number;
-  y: number;
-  radius: number;
-  speed: number;
-  opacity: number;
-}
-```
-
-- Updates on `requestAnimationFrame`
-- Reads from `useFlavorStore` to adjust bubble hue/glow
-- Uses `compositeOperation = 'screen'` for realistic light blending
-
-### 8. Theme System
-
-Themes are implemented via CSS custom properties on `[data-theme]`:
-
-```css
-:root { --color-bg: #fcfcf9; --color-text: #121212; }
-[data-theme='dark'] { --color-bg: #0d1412; --color-text: #f2f5f3; }
-```
-
-React toggles the attribute on `<html>` and persists to `localStorage`.
-
-### 9. Form Handling & Validation
-
-- Email signup: Controlled input with basic validation
-- MPesa: Phone number regex + amount bounds
-- Wholesale auth: Partner ID lookup
-
-### 10. Build & Deployment Pipeline
+### 10. Build and deployment
 
 ```bash
-npm run build
+npm run build      # tsc -b && vite build -> dist/
 ```
 
-Executes:
-1. `tsc -b` – Type-check all TS files
-2. `vite build` – Bundle, minify, optimize
-3. Output: `dist/` with static assets ready for CDN
+Vercel serves `dist/` with an SPA rewrite and the `api/` functions (see `vercel.json`, which also sets security headers and a Content-Security-Policy: fonts from Google, same-origin scripts and API calls). Pushing to `main` on GitHub deploys automatically when the Vercel project is connected to the repo.
 
-On Vercel:
-- Build command: `npm run build`
-- Output directory: `dist`
-- SPA fallback rewrites for React Router
+### 11. Maintenance
 
-### 11. Error Boundaries
+- **New flavour:** add photos to `public/products/`, run `node scripts/optimize-images.js`, add an entry to `products.ts`, a stage colour in `HeroLiquidCanvas.tsx` (`STAGE`), and a bubble colour in `EffervescenceCanvas.tsx`.
+- **Change a colour:** edit tokens in `src/index.css`; hard-coded fixed colours (ink, cream, band colours) live in `alive.css` and the hero stylesheet.
+- **New page:** add a lazy route in `App.tsx`. For a coloured header, give the wrapper `page-band band-<colour>`.
+- **Events:** add entries to `src/data/batches.ts`. Past dates are hidden automatically.
+- **Brand email:** `src/data/brand.ts` still uses a Gmail address; switch to a domain mailbox when available.
 
-`ErrorBoundary.tsx` wraps the app:
+### 12. Known gaps
 
-```tsx
-class ErrorBoundary extends React.Component<{fallback?: ReactNode}> {
-  state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
-  componentDidCatch(error, info) { console.error('UI crash:', error, info); }
-  render() {
-    return this.state.hasError
-      ? <Fallback />
-      : this.props.children;
-  }
-}
-```
-
-Prevents white-screen crashes in production.
-
-### 12. SEO & Meta
-
-Open Graph and Twitter Card meta are hardcoded in `index.html`. Dynamic title updates are handled via `usePageTitle` hook on route changes.
-
-### 13. Dependencies & Why
-
-| Dependency | Purpose |
-|------------|---------|
-| `react` / `react-dom` | UI framework |
-| `react-router-dom` | Client-side routing |
-| `framer-motion` | Production-grade animations |
-| `zustand` | Minimal state management |
-| `lucide-react` | Tree-shakeable icon set |
-| `posthog-js` | Product analytics |
-| `sharp` | Server-side image optimization |
-| `vite-plugin-imagemin` | Build-time image compression |
-
-### 14. Key Technical Decisions & Rationale
-
-| Decision | Reasoning |
-|----------|------------|
-| **Vanilla CSS over Tailwind** | Token-driven design system requires variable access; Tailwind adds runtime overhead for minimal benefit here. |
-| **Zustand over Redux** | Cart and flavor state are small; Zustand's boilerplate-free API is ideal. |
-| **Vite over CRA/Next** | Maximum control over build pipeline, faster HMR, simpler deployment to Vercel. |
-| **Canvas over CSS animations for bubbles** | 60fps particle systems need canvas; CSS would choke on 100+ moving elements. |
-| **Inlined critical CSS** | Eliminates one round-trip before first paint; measurable LCP improvement. |
-| **Progressive image formats** | WebP/AVIF are universally supported now; JPG/PNG serve only as fallbacks. |
-
-### 15. Performance Budgets (Targets)
-
-| Metric | Target | How Achieved |
-|--------|--------|---------------|
-| LCP | < 2.5s | Preload hero image, critical CSS inline, modern image formats |
-| FID | < 100ms | Chunked JS, deferred non-critical scripts |
-| CLS | < 0.1 | Explicit image dimensions, aspect-ratio boxes |
-| TTI | < 3.5s | Lazy-loaded routes, minified chunks |
-| Bundle Size (initial) | < 200KB | Manual chunking, tree-shaking, dropped console |
-
-### 16. Maintenance Notes
-
-- **Adding a new flavor**: Update `src/data/products.ts` and drop image in `public/products/` before running `node scripts/optimize-images.js`.
-- **Changing design tokens**: Edit CSS variables in `src/index.css`; both themes must be kept in sync.
-- **Adding a new route**: Define in `src/App.tsx` with `React.lazy()` and add to lazy-loaded constants.
-- **Updating critical CSS**: Edit `src/utils/criticalCSS.ts`, copy to `index.html` inline block.
-
----
-
-*This document bridges craft brewing and modern web craftsmanship.*
+- Transparent bottle cutouts and real portrait or craft photography are still to come.
+- Founder quotes on flavour pages should be approved by the people named.
+- Payment brand logos are neutral icons, not the official marks.
+- A few lint findings from the original prototype remain (loose `any` types in `api/`, two effect rules).

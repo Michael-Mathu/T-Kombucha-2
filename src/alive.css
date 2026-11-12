@@ -1,0 +1,591 @@
+/* ============================================================
+   Té Kombucha — the tactile layer
+   Chunky buttons that press, hard "sticker" shadows, tickers,
+   wavy edges and a spinning badge. Loaded after index.css.
+   ============================================================ */
+
+/* ─── Button system ───────────────────────────────────────────
+   One physical behaviour for every primary control: a solid
+   outline, a hard coloured shadow, lift on hover, press on click.
+   `:root :is()` keeps this ahead of per-component button rules. */
+
+:root :is(.btn-accent, .add-btn, .checkout-btn, .signup-btn, .nav-cta-btn, .checkout-next-btn, .btn-wa, .mobile-buy-btn) {
+  --btn-bg: var(--color-text-primary);
+  --btn-fg: var(--color-bg);
+  --btn-edge: var(--color-text-primary);
+  --btn-pop: var(--flavor-mango);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 2px solid var(--btn-edge);
+  border-radius: var(--r-pill);
+  box-shadow: 0 4px 0 var(--btn-pop);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  transform: translateY(0);
+  transition: transform 160ms var(--ease-liquid), box-shadow 160ms var(--ease-liquid), background 200ms;
+}
+
+:root :is(.btn-accent, .add-btn, .checkout-btn, .signup-btn, .nav-cta-btn, .checkout-next-btn, .btn-wa, .mobile-buy-btn):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--btn-pop);
+}
+
+:root :is(.btn-accent, .add-btn, .checkout-btn, .signup-btn, .nav-cta-btn, .checkout-next-btn, .btn-wa, .mobile-buy-btn):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--btn-pop);
+}
+
+/* Secondary: paper face, ink edge, ink shadow */
+:root :is(.btn-outline, .whatsapp-btn, .checkout-back-btn) {
+  background: var(--color-card-bg);
+  color: var(--color-text-primary);
+  border: 2px solid var(--color-text-primary);
+  border-radius: var(--r-pill);
+  box-shadow: 0 4px 0 var(--color-text-primary);
+  font-weight: 700;
+  transition: transform 160ms var(--ease-liquid), box-shadow 160ms var(--ease-liquid), background 200ms;
+}
+
+:root :is(.btn-outline, .whatsapp-btn, .checkout-back-btn):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-text-primary);
+  background: var(--flavor-mango);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+:root :is(.btn-outline, .whatsapp-btn, .checkout-back-btn):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-text-primary);
+}
+
+/* ─── Sticker surfaces ─── */
+.sticker-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+}
+
+/* ─── Squiggle under an accent word ─── */
+.squiggle {
+  position: relative;
+  white-space: nowrap;
+}
+
+.squiggle::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.14em;
+  height: 0.22em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 22 2, 38 18, 58 10 S 96 2, 116 10 S 156 18, 198 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 22 2, 38 18, 58 10 S 96 2, 116 10 S 156 18, 198 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0.9;
+}
+
+/* ─── Marquee ticker ─── */
+.marquee {
+  --marquee-bg: var(--ink);
+  --marquee-fg: var(--cream);
+  --marquee-speed: 28s;
+  background: var(--marquee-bg);
+  color: var(--marquee-fg);
+  overflow: hidden;
+  border-block: 2px solid var(--ink);
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide var(--marquee-speed) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  font-weight: 650;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.marquee-item::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50% 0 50% 50%;
+  rotate: 45deg;
+  background: var(--marquee-dot, var(--flavor-mango));
+  flex-shrink: 0;
+}
+
+.marquee.is-mango { --marquee-bg: var(--flavor-mango); --marquee-fg: var(--ink); --marquee-dot: var(--ink); }
+.marquee.is-reverse .marquee-track { animation-direction: reverse; }
+
+@keyframes marquee-slide {
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Wave edge between two colour blocks ─── */
+.wave-edge {
+  display: block;
+  width: 100%;
+  height: clamp(28px, 4vw, 56px);
+  line-height: 0;
+  overflow: hidden;
+}
+
+.wave-edge svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  animation: wave-drift 14s linear infinite;
+}
+
+@keyframes wave-drift {
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Spinning badge ─── */
+.spin-sticker {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--sticker-bg, var(--cream));
+  color: var(--sticker-fg, var(--ink));
+  border: 2px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.spin-sticker svg.spin-text {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  animation: sticker-spin 16s linear infinite;
+}
+
+.spin-sticker text {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+.spin-sticker .spin-core {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+@keyframes sticker-spin {
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .wave-edge svg, .spin-sticker svg.spin-text { animation: none; }
+}
+
+/* ============================================================
+   Inner pages
+   (selectors carry a :root prefix so they win over the lazily loaded page stylesheets)
+   ============================================================ */
+
+/* ─── Shared page header (was only defined in the Events stylesheet) ─── */
+:root .page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+:root .header-content {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+:root .page-subtitle {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 1;
+  max-width: 46ch;
+  text-align: center;
+}
+
+/* ─── Colour-band headers: the header fills the full width in one flavour colour ─── */
+:root .page-band {
+  padding-top: 0 !important;
+}
+
+:root .page-band .page-header {
+  --band: var(--flavor-mango);
+  --band-fg: #2a160c;
+  position: relative;
+  width: 100%;
+  padding: 132px 0 72px;
+  background: var(--band);
+  color: var(--band-fg);
+  /* full-bleed: paint the colour far past the container, then clip to the row */
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+:root .page-band .page-header::after {
+  content: '';
+  position: absolute;
+  left: -100vmax;
+  right: -100vmax;
+  bottom: 0;
+  height: 2px;
+  background: #2a160c;
+}
+
+:root .band-lemon .page-header { --band: #a9c23f; }
+:root .band-mango .page-header { --band: #f5a623; }
+:root .band-hibiscus .page-header { --band: #c62f4a; --band-fg: #fff6e5; }
+
+:root .page-band .page-header :is(.mega-title, .page-subtitle, .text-body) {
+  color: var(--band-fg);
+}
+
+:root .page-band .page-header .mega-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-align: center;
+}
+
+:root .page-band .page-header .mega-title .accent {
+  color: var(--band-fg);
+}
+
+:root .page-band .page-header .text-body {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  text-align: center;
+  margin: 0 auto;
+}
+
+:root .page-band .page-header .section-badge {
+  background: #fff6e5;
+}
+
+:root .page-band .page-header .back-link {
+  align-self: flex-start;
+  background: #fff6e5;
+  color: #2a160c;
+  border: 2px solid #2a160c;
+  box-shadow: 0 3px 0 #2a160c;
+  font-weight: 800;
+  backdrop-filter: none;
+  margin-bottom: var(--space-sm);
+}
+
+:root .page-band .page-header .back-link:hover {
+  background: #2a160c;
+  color: #fff6e5;
+}
+
+/* Buttons sitting on a colour band use fixed ink and cream */
+:root .page-band .page-header .btn-accent {
+  --btn-bg: #2a160c;
+  --btn-fg: #fff6e5;
+  --btn-edge: #2a160c;
+  --btn-pop: #fff6e5;
+}
+
+:root .page-band .page-header .btn-outline {
+  background: #fff6e5;
+  color: #2a160c;
+  border-color: #2a160c;
+  box-shadow: 0 4px 0 #2a160c;
+}
+
+:root .page-band .hero-centered {
+  margin: 0 auto;
+}
+
+/* ─── 404 ─── */
+:root .notfound-page {
+  min-height: 82vh;
+  padding: 150px var(--gutter) 96px;
+  background: #c62f4a;
+  color: #fff6e5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+:root .notfound-page .mega-title {
+  color: #fff6e5;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+:root .notfound-page .mega-title .accent { color: #ffc55a; }
+:root .notfound-page .section-badge { background: #fff6e5; }
+:root .notfound-text { font-size: 1.25rem; font-weight: 500; max-width: 32ch; }
+
+:root .notfound-page .btn-accent {
+  --btn-bg: #fff6e5;
+  --btn-fg: #2a160c;
+  --btn-edge: #2a160c;
+  --btn-pop: #2a160c;
+}
+
+/* ─── Events ─── */
+:root .month-header {
+  font-size: 2rem;
+  border-bottom: 2px solid var(--color-text-primary);
+}
+
+:root .ticket-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+}
+
+:root .ticket-card:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 0 12px 0 var(--color-text-primary);
+}
+
+:root .ticket-date {
+  background: var(--flavor-mango);
+  color: #2a160c;
+}
+
+:root .ticket-date .t-month { color: #2a160c; font-weight: 800; }
+:root .ticket-date .t-day { font-family: var(--font-display); font-weight: 800; font-size: 3rem; }
+:root .ticket-card::after { background-image: linear-gradient(to bottom, var(--color-text-primary) 50%, transparent 50%); }
+
+:root .event-empty {
+  border: 2px dashed var(--color-text-primary);
+  border-radius: 28px;
+  background: var(--color-card-bg);
+  padding: var(--space-md) var(--space-sm);
+  gap: 16px;
+}
+
+:root .event-empty h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; }
+:root .event-empty p { font-size: 1.0625rem; }
+
+/* ─── Partnership ─── */
+:root .partner-value-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+:root .partner-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+  transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid), background 0.3s;
+}
+
+:root .partner-card:nth-child(1) { background: color-mix(in srgb, var(--flavor-hibiscus) 14%, var(--color-card-bg)); }
+:root .partner-card:nth-child(2) { background: color-mix(in srgb, var(--flavor-mango) 22%, var(--color-card-bg)); }
+:root .partner-card:nth-child(3) { background: color-mix(in srgb, var(--flavor-lemon) 24%, var(--color-card-bg)); }
+
+:root .partner-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 12px 0 var(--color-text-primary);
+}
+
+:root .partner-card h3 { font-size: 1.625rem; }
+:root .partner-steps { border-top: 2px solid var(--color-text-primary); }
+:root .partner-steps li::before { font-size: 3rem; font-weight: 800; color: var(--flavor-hibiscus); letter-spacing: -0.04em; }
+:root .partner-steps li span { font-size: 1.5rem; font-weight: 650; }
+
+:root .form-container {
+  background: var(--color-card-bg);
+  border: 2px solid var(--color-text-primary);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--color-text-primary);
+  backdrop-filter: none;
+}
+
+:root .form-header h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 750; letter-spacing: -0.03em; }
+
+/* ─── Form fields everywhere: solid edges, mango focus ─── */
+:root :is(.input-group, .checkout-field) :is(input, select, textarea),
+:root .mpesa-input-wrapper {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 14px;
+  background: var(--color-card-bg);
+}
+
+:root :is(.input-group, .checkout-field) :is(input, select, textarea):focus {
+  border-color: var(--color-text-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--flavor-mango) 55%, transparent);
+  outline: none;
+}
+
+:root :is(.input-group, .checkout-field) label {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* ─── About ─── */
+:root .manifesto-story .section-title { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 750; letter-spacing: -0.035em; text-align: left; }
+:root .manifesto-signature span { color: var(--flavor-hibiscus); font-weight: 600; }
+
+:root .m-point {
+  padding: 22px;
+  border: 2px solid var(--color-text-primary);
+  border-radius: 24px;
+  background: var(--color-card-bg);
+  box-shadow: 0 5px 0 var(--color-text-primary);
+  transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid);
+}
+
+:root .m-point:hover { transform: translateY(-4px) rotate(0.6deg); box-shadow: 0 10px 0 var(--color-text-primary); }
+:root .manifesto-points { gap: 20px; }
+:root .m-icon { color: var(--flavor-hibiscus); }
+:root .m-point h3 { font-size: 1.5rem; }
+
+/* ─── Checkout ─── */
+:root .checkout-section-title { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 750; letter-spacing: -0.03em; }
+
+:root .step-num {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--color-text-primary);
+  background: var(--color-card-bg);
+  color: var(--color-text-primary);
+  font-weight: 800;
+}
+
+:root .checkout-step-indicator.active .step-num {
+  background: var(--flavor-mango);
+  border-color: var(--color-text-primary);
+  color: #2a160c;
+  box-shadow: 0 3px 0 var(--color-text-primary);
+}
+
+:root .checkout-step-indicator.done .step-num {
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  color: var(--color-bg);
+}
+
+:root .step-label { font-weight: 800; }
+:root .step-connector { height: 2px; background: var(--color-text-primary); opacity: 0.25; }
+
+:root .checkout-item {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 18px;
+}
+
+:root .checkout-item-swatch { width: 14px; height: 44px; border: 2px solid var(--color-text-primary); border-radius: 8px; }
+:root .checkout-item-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 650; }
+:root .checkout-total { font-family: var(--font-display); font-size: 1.75rem; font-weight: 750; }
+
+:root .checkout-payment-btn {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 18px;
+  background: var(--color-card-bg);
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-liquid), box-shadow 0.2s var(--ease-liquid), background 0.2s;
+}
+
+:root .checkout-payment-btn:hover { transform: translateY(-2px); }
+
+:root .checkout-payment-btn.active {
+  background: var(--flavor-mango);
+  border-color: var(--color-text-primary);
+  color: #2a160c;
+  box-shadow: 0 4px 0 var(--color-text-primary);
+}
+
+:root .checkout-payment-btn.active .payment-name { color: #2a160c; }
+
+:root .checkout-confirmation h2 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; letter-spacing: -0.04em; }
+:root .confirmation-icon { color: var(--flavor-hibiscus); }
+
+/* ─── Order tracking ─── */
+:root .tracking-details-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+}
+
+:root .timeline-icon { border: 2px solid var(--color-text-primary); }
+:root .timeline-icon.complete { background: var(--flavor-mango); border-color: var(--color-text-primary); color: #2a160c; }
+:root .timeline-line.complete { background: var(--color-text-primary); }
+:root .timeline-label { font-family: var(--font-display); font-size: 1.125rem; font-weight: 650; }
+
+/* ─── Legal and wholesale ─── */
+:root .legal-content,
+:root .wholesale-card,
+:root .history-card {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
+  backdrop-filter: none;
+  background: var(--color-card-bg);
+}
+
+:root .legal-content:hover {
+  border-color: var(--color-text-primary);
+  box-shadow: 0 6px 0 var(--color-text-primary);
+}
+
+:root .page-band .header-content { gap: 30px; }
+:root .notfound-page { gap: 34px; }
+:root .checkout-empty { min-height: 72vh; justify-content: center; gap: 16px; }
+:root .checkout-empty h2 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; }
+:root .checkout-empty p { font-size: 1.125rem; }
+
+/* Secondary checkout headings and the flavour page back link */
+:root .checkout-section-title[style] { font-size: 1.5rem; letter-spacing: -0.02em; }
+:root .flavor-header { align-items: flex-start; margin-bottom: var(--space-sm); }
+
+/* Selected size: ink on every flavour, so it always passes contrast */
+:root .size-btn.active,
+:root .variant-btn.active {
+  background: var(--color-text-primary);
+  box-shadow: none;
+}
+
+:root .size-btn.active,
+:root .size-btn.active small,
+:root .variant-btn.active .variant-label,
+:root .variant-btn.active .variant-note {
+  color: var(--color-bg);
+}

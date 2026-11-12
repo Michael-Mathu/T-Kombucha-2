@@ -39,7 +39,7 @@
 
 .header-info p {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   opacity: 0.5;
 }
 
@@ -56,7 +56,7 @@
 
 .builder-close:hover {
   transform: rotate(90deg);
-  background: #FF6B6B;
+  background: var(--flavor-hibiscus);
   color: white;
 }
 
@@ -108,7 +108,7 @@
 .item-swatch {
   width: 12px;
   height: 44px;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   flex-shrink: 0;
 }
 
@@ -148,7 +148,7 @@
   gap: 12px;
   background: var(--surface);
   padding: 6px;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--border-subtle);
 }
 
@@ -173,7 +173,7 @@
 }
 
 .item-delete {
-  color: #FF6B6B;
+  color: var(--flavor-hibiscus);
   opacity: 0.4;
   transition: opacity 0.3s;
 }
@@ -212,7 +212,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.02em;
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   background: #25D366 !important;
   color: white !important;
   display: inline-flex;

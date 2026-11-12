@@ -4,12 +4,13 @@ import './AirtelCheckout.css';
 
 interface AirtelCheckoutProps {
   amount: number;
+  defaultPhone?: string;
   onSuccess?: (receiptNumber: string) => void;
   onCancel?: () => void;
 }
 
-export default function AirtelCheckout({ amount, onSuccess, onCancel }: AirtelCheckoutProps) {
-  const [phoneRaw, setPhoneRaw] = useState('');
+export default function AirtelCheckout({ amount, defaultPhone, onSuccess, onCancel }: AirtelCheckoutProps) {
+  const [phoneRaw, setPhoneRaw] = useState(defaultPhone ?? '');
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<'IDLE' | 'INITIATING' | 'POLLING' | 'SUCCESS' | 'FAILED'>('IDLE');
   const [checkoutId, setCheckoutId] = useState<string | null>(null);

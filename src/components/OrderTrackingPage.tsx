@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
-  Package, CheckCircle2, Clock, FlaskConical, 
+  Package, CheckCircle2, Clock,
   Droplets, Truck, Home, Share2, ArrowLeft 
 } from 'lucide-react';
 import './OrderTrackingPage.css';
@@ -19,13 +19,13 @@ interface StatusStep {
 const STATUS_STEPS: StatusStep[] = [
   { key: 'pending', label: 'Order Placed', description: 'Your order has been received', icon: Package },
   { key: 'confirmed', label: 'Confirmed', description: 'Your payment is verified', icon: CheckCircle2 },
-  { key: 'brewing', label: 'Brewing', description: 'Small-batch fermentation started', icon: FlaskConical },
-  { key: 'bottled', label: 'Bottled', description: 'Brewed, bottled, and labeled', icon: Droplets },
+  { key: 'brewing', label: 'Packed cold', description: 'Your bottles are packed and chilled', icon: Droplets },
   { key: 'out_for_delivery', label: 'Out for Delivery', description: 'On its way to you', icon: Truck },
-  { key: 'delivered', label: 'Delivered', description: 'Enjoy! Sip real. 🍵', icon: Home },
+  { key: 'delivered', label: 'Delivered', description: 'Enjoy it cold. Sip real.', icon: Home },
 ];
 
-const STATUS_ORDER = ['pending', 'confirmed', 'brewing', 'bottled', 'out_for_delivery', 'delivered'];
+/* 'bottled' is kept as an alias so older orders still map onto 'Packed cold' */
+const STATUS_ORDER = ['pending', 'confirmed', 'brewing', 'out_for_delivery', 'delivered'];
 
 interface OrderData {
   orderId: string;
@@ -39,6 +39,25 @@ interface OrderData {
   estimatedDelivery?: string;
   statusLog?: { status: string; timestamp: string; note?: string }[];
 }
+
+/* Demo order shown when the API has no record (local development, offline) */
+const generateMockOrder = (id: string): OrderData => ({
+  orderId: id.toUpperCase(),
+  status: 'confirmed',
+  createdAt: new Date(Date.now() - 86400000).toISOString(),
+  updatedAt: new Date().toISOString(),
+  customer: { name: 'James G.', phone: '+254712345678' },
+  items: [
+    { id: 'mock-1', name: 'Hibiscus & Strawberry', packSize: '500ml', price: 250, quantity: 2 },
+    { id: 'mock-2', name: 'Mango & Basil', packSize: '6pk', price: 1200, quantity: 1 },
+  ],
+  total: 1700,
+  payment: { method: 'MPESA', receiptNumber: 'RCT123456', status: 'success' },
+  statusLog: [
+    { status: 'pending', timestamp: new Date(Date.now() - 86400000).toISOString(), note: 'Order placed' },
+    { status: 'confirmed', timestamp: new Date(Date.now() - 43200000).toISOString(), note: 'Payment confirmed' },
+  ],
+});
 
 export default function OrderTrackingPage() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -78,24 +97,6 @@ export default function OrderTrackingPage() {
     fetchOrder();
   }, [orderId]);
 
-  const generateMockOrder = (id: string): OrderData => ({
-    orderId: id.toUpperCase(),
-    status: 'brewing',
-    createdAt: new Date(Date.now() - 86400000).toISOString(),
-    updatedAt: new Date().toISOString(),
-    customer: { name: 'James G.', phone: '+254712345678' },
-    items: [
-      { id: 'mock-1', name: 'Hibiscus & Strawberry', packSize: '500ml', price: 250, quantity: 2 },
-      { id: 'mock-2', name: 'Mango & Basil', packSize: '6pk', price: 1200, quantity: 1 },
-    ],
-    total: 1700,
-    payment: { method: 'MPESA', receiptNumber: 'RCT123456', status: 'success' },
-    statusLog: [
-      { status: 'pending', timestamp: new Date(Date.now() - 86400000).toISOString(), note: 'Order placed' },
-      { status: 'confirmed', timestamp: new Date(Date.now() - 43200000).toISOString(), note: 'Payment confirmed' },
-      { status: 'brewing', timestamp: new Date(Date.now() - 21600000).toISOString(), note: 'Batch started' },
-    ],
-  });
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -108,7 +109,8 @@ export default function OrderTrackingPage() {
     }
   };
 
-  const currentStepIndex = STATUS_ORDER.indexOf(order?.status || 'pending');
+  const normalisedStatus = order?.status === 'bottled' ? 'brewing' : (order?.status || 'pending');
+  const currentStepIndex = STATUS_ORDER.indexOf(normalisedStatus);
   const formatDate = (iso: string) => {
     const d = new Date(iso);
     return d.toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -119,7 +121,7 @@ export default function OrderTrackingPage() {
       <div className="tracking-page">
         <div className="tracking-loading">
           <Clock size={36} className="spin" strokeWidth={1.5} />
-          <p>Looking up your order...</p>
+          <p>Looking up your order…</p>
         </div>
       </div>
     );
@@ -154,11 +156,7 @@ export default function OrderTrackingPage() {
         >
           <span className="section-mono">Order #{order?.orderId}</span>
           <h1 className="mega-title" style={{ fontSize: 'clamp(1.6rem, 5vw, 2.4rem)' }}>
-            {order?.status === 'delivered' ? 'Delivered! 🎉' : 
-             order?.status === 'out_for_delivery' ? 'On Its Way! 🚚' :
-             order?.status === 'brewing' ? 'Currently Brewing 🧪' :
-             order?.status === 'confirmed' ? 'Order Confirmed ✅' :
-             'Order Received 📦'}
+            {normalisedStatus === 'delivered' ? 'Delivered' : normalisedStatus === 'out_for_delivery' ? 'On its way' : normalisedStatus === 'brewing' ? 'Packed cold' : normalisedStatus === 'confirmed' ? 'Order confirmed' : 'Order received'}
           </h1>
           <p className="tracking-date">Placed {order?.createdAt ? formatDate(order.createdAt) : ''}</p>
         </motion.div>
@@ -256,7 +254,7 @@ export default function OrderTrackingPage() {
         >
           <button className="btn-outline" onClick={handleShare} style={{ width: '100%', justifyContent: 'center' }}>
             <Share2 size={16} />
-            <span>{copied ? 'Link Copied!' : 'Share Order Link'}</span>
+            <span>{copied ? 'Link copied' : 'Share order link'}</span>
           </button>
         </motion.div>
 
@@ -268,7 +266,7 @@ export default function OrderTrackingPage() {
           transition={{ delay: 0.7 }}
         >
           <Link to="/#shop" className="btn-accent" style={{ width: '100%', justifyContent: 'center' }}>
-            Continue Shopping
+            Continue shopping
           </Link>
         </motion.div>
       </main>

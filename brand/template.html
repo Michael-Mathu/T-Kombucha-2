@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Té Kombucha: one template for link previews, feed posts and stories.
+  Open it with query parameters, e.g.
+    template.html?flavor=mango&format=feed
+  flavor: home | hibiscus | mango | lemon
+  format: og (1200x630) | feed (1080x1350, 4:5) | story (1080x1920, 9:16)
+  scripts/render-brand.mjs renders every combination to PNG.
+  Same look as the website: flavour colour blocks, arch photo, hard shadows, heavy serif.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Té brand template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF6E5;
+    --ink: #2A160C;
+    --bg: #F5A623;      /* flavour colour */
+    --fg: #2A160C;      /* text that reads on it */
+    --soft: #FFC55A;    /* lighter tone for shapes */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; font-variation-settings: 'SOFT' 100, 'WONK' 1; overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+  .canvas { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--bg); color: var(--fg); }
+  .blob { position: absolute; border-radius: 50%; background: var(--soft); opacity: .6; }
+  .headline { font-family: 'Fraunces', Georgia, serif; font-weight: 800; letter-spacing: -0.045em; line-height: .92; }
+  .headline i { font-style: italic; font-weight: 700; position: relative; white-space: nowrap; }
+  .headline i::after {
+    content: ''; position: absolute; left: -2%; right: -2%; bottom: -.14em; height: .22em; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 22 2, 38 18, 58 10 S 96 2, 116 10 S 156 18, 198 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 22 2, 38 18, 58 10 S 96 2, 116 10 S 156 18, 198 6' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .arch { position: absolute; background: var(--cream) center / cover no-repeat; border: 5px solid var(--ink); border-radius: 999px 999px 44px 44px; box-shadow: 16px 18px 0 var(--ink); }
+  .logo { position: absolute; display: block; height: auto; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 100px; background: var(--cream); border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); color: var(--ink); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .sticker { position: absolute; border-radius: 50%; background: var(--cream); color: var(--ink); border: 4px solid var(--ink); box-shadow: 0 7px 0 var(--ink); display: grid; place-items: center; rotate: -10deg; }
+  .sticker svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  .sticker text { font-family: 'DM Sans', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; fill: currentColor; }
+  .sticker span { font-family: 'Fraunces', serif; font-weight: 800; line-height: 1; }
+  .sub { font-weight: 600; line-height: 1.35; }
+
+  /* ---------- Link preview 1200x630 ---------- */
+  .og .blob.a { width: 620px; height: 620px; right: -140px; top: -220px; }
+  .og .blob.b { width: 260px; height: 260px; left: -90px; bottom: -110px; }
+  .og .logo { left: 72px; top: 52px; width: 92px; }
+  .og .headline { position: absolute; left: 72px; top: 196px; width: 640px; font-size: 104px; }
+  .og .sub { position: absolute; left: 72px; top: 430px; width: 560px; font-size: 30px; }
+  .og .chip { left: 72px; bottom: 50px; font-size: 17px; padding: 9px 18px; border-width: 3px; box-shadow: 0 5px 0 var(--ink); }
+  .og .arch { right: 96px; top: 70px; width: 390px; height: 490px; }
+  .og .sticker { width: 150px; height: 150px; right: 40px; top: 36px; }
+  .og .sticker span { font-size: 40px; }
+
+  /* ---------- Feed 1080x1350 ---------- */
+  .feed .blob.a { width: 760px; height: 760px; right: -260px; top: -280px; }
+  .feed .blob.b { width: 380px; height: 380px; left: -150px; bottom: 120px; }
+  .feed .headline { position: absolute; left: 84px; right: 84px; top: 92px; font-size: 136px; }
+  .feed .arch { left: 50%; translate: -50% 0; top: 468px; width: 560px; height: 690px; }
+  .feed .sticker { width: 200px; height: 200px; right: 96px; top: 430px; }
+  .feed .sticker span { font-size: 54px; }
+  .feed .logo { left: 84px; bottom: 76px; width: 118px; }
+  .feed .chip { right: 84px; bottom: 88px; font-size: 24px; }
+  .feed .sub { display: none; }
+
+  /* ---------- Story 1080x1920 (keep 250px top and 340px bottom clear) ---------- */
+  .story .blob.a { width: 900px; height: 900px; right: -340px; top: -200px; }
+  .story .blob.b { width: 520px; height: 520px; left: -220px; bottom: 260px; }
+  .story .headline { position: absolute; left: 84px; right: 84px; top: 290px; font-size: 150px; }
+  .story .arch { left: 50%; translate: -50% 0; top: 700px; width: 580px; height: 700px; }
+  .story .sticker { width: 220px; height: 220px; right: 120px; top: 650px; }
+  .story .sticker span { font-size: 60px; }
+  .story .logo { left: 84px; bottom: 356px; width: 118px; }
+  .story .chip { right: 84px; bottom: 372px; font-size: 24px; }
+  .story .sub { display: none; }
+</style>
+</head>
+<body>
+<div class="canvas" id="c">
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <img class="logo" id="logo" alt="Té Kombucha" src="../public/logo.png">
+  <h1 class="headline" id="headline"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="arch" id="photo"></div>
+  <div class="sticker">
+    <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#ring">Raw · Live · Brewed in Nairobi · </textPath></text></svg>
+    <span>Té</span>
+  </div>
+  <div class="chip" id="chip"></div>
+</div>
+<script>
+  /* To change a headline or colour, edit this table. `fg` is the text colour that reads on `bg`. */
+  const FLAVORS = {
+    home:     { photo: 'mango-basil',         bg: '#F5A623', fg: '#2A160C', soft: '#FFC55A', headline: 'Live balanced. <i>Sip real.</i>', sub: 'Small-batch kombucha brewed slowly in Nairobi.', chip: 'Raw · Live · Nairobi' },
+    hibiscus: { photo: 'hibiscus-strawberry', bg: '#C62F4A', fg: '#FFF6E5', soft: '#E0566B', headline: 'Tart hibiscus, <i>sweet strawberry.</i>', sub: 'A dry finish. Best at golden hour.', chip: 'Hibiscus &amp; Strawberry' },
+    mango:    { photo: 'mango-basil',         bg: '#F5A623', fg: '#2A160C', soft: '#FFC55A', headline: 'Ripe mango, <i>clean basil.</i>', sub: 'Our most refreshing bottle.', chip: 'Mango &amp; Basil' },
+    lemon:    { photo: 'lemon-ginger',        bg: '#A9C23F', fg: '#2A160C', soft: '#C6DD5C', headline: 'Sharp ginger, <i>bright lemon.</i>', sub: 'The morning bottle.', chip: 'Lemon &amp; Ginger' },
+  };
+  const q = new URLSearchParams(location.search);
+  const key = FLAVORS[q.get('flavor')] ? q.get('flavor') : 'home';
+  const format = ['og', 'feed', 'story'].includes(q.get('format')) ? q.get('format') : 'og';
+  const f = FLAVORS[key];
+
+  const root = document.documentElement.style;
+  root.setProperty('--bg', f.bg);
+  root.setProperty('--fg', f.fg);
+  root.setProperty('--soft', f.soft);
+
+  document.getElementById('c').classList.add(format);
+  document.getElementById('photo').style.backgroundImage = `url('../public/products/${f.photo}.webp')`;
+  document.getElementById('chip').innerHTML = f.chip;
+  document.getElementById('headline').innerHTML = f.headline;
+  document.getElementById('sub').textContent = f.sub;
+  // Light logo artwork on dark flavour colours
+  if (f.fg !== '#2A160C') document.getElementById('logo').src = '../public/logo-light.png';
+</script>
+</body>
+</html>

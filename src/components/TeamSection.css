@@ -1,93 +1,147 @@
 /* ============================================================
-   Team Section — Gigi-style dark minimalist
+   Team
    ============================================================ */
 
 .team-section {
   padding: var(--space-section) 0;
-  background: rgba(18, 18, 18, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: transparent;
   position: relative;
   overflow: hidden;
+}
+
+.team-section.is-compact {
+  padding: var(--space-lg) 0;
 }
 
 /* ─── Header ─── */
 .team-header {
   text-align: center;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .team-label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--tea);
 }
 
 .team-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  line-height: 0.95;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 650;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-align: center;
 }
 
-.team-title-accent {
-  color: var(--accent);
+.team-title em {
+  font-style: italic;
+  color: var(--accent-text);
 }
 
 .team-subtitle {
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.5);
-  max-width: 400px;
+  font-size: 1.0625rem;
+  color: var(--color-text-secondary);
+  max-width: 44ch;
   line-height: 1.5;
+  text-align: center;
 }
 
-/* ─── Grid ─── */
+/* ─── Compact strip (home) ─── */
+.team-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 40px;
+}
+
+.team-strip-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+}
+
+.team-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.member-initial-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tea) 16%, transparent);
+  color: var(--tea);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.strip-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.strip-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── Grid (about) ─── */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
   max-width: 1000px;
 }
 
-/* ─── Member Card ─── */
 .team-member {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 40px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.4s var(--ease-liquid);
+  align-items: flex-start;
+  text-align: left;
+  padding: 32px 24px;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--r-card);
+  background: var(--color-card-bg);
+  transition: transform 0.4s var(--ease-liquid), box-shadow 0.4s var(--ease-liquid);
 }
 
 .team-member:hover {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
   transform: translateY(-4px);
+  box-shadow: 0 20px 40px var(--shadow-subtle);
 }
 
-/* ─── Avatar ─── */
 .member-avatar {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), rgba(26, 139, 92, 0.3));
+  background: color-mix(in srgb, var(--tea) 16%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,106 +150,98 @@
 
 .member-initial {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #121212;
-  letter-spacing: -0.02em;
+  font-size: 1.375rem;
+  font-weight: 650;
+  color: var(--tea);
 }
 
-/* ─── Info ─── */
 .member-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
 }
 
 .member-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 650;
+  color: var(--color-text-primary);
+  text-align: left;
 }
 
 .member-role {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--accent);
+  letter-spacing: 0.1em;
+  color: var(--tea);
   display: block;
   margin-bottom: 12px;
 }
 
 .member-bio {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.45);
-  max-width: 30ch;
+  color: var(--color-text-secondary);
+  max-width: 32ch;
 }
-
-/* ─── Divider Line ─── */
-.member-line {
-  width: 40px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 100px;
-  margin-top: 20px;
-  transform-origin: center;
-  opacity: 0.4;
-}
-
-/* ============================================================
-   Responsive
-   ============================================================ */
 
 @media (max-width: 768px) {
   .team-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-    max-width: 400px;
+    max-width: 440px;
   }
 
-  .team-member {
-    padding: 32px 20px;
+  .team-strip-list {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-/* ============================================================
-   Light Mode Overrides
-   ============================================================ */
-[data-theme='light'] .team-section {
-  background: transparent;
+/* ─── Alive ─── */
+.team-title {
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
 }
 
-[data-theme='light'] .team-title {
-  color: #0f0f11;
+.team-title em {
+  color: var(--flavor-hibiscus);
 }
 
-[data-theme='light'] .team-subtitle {
-  color: #364541;
+.member-initial-sm,
+.member-avatar {
+  background: var(--flavor-mango);
+  color: var(--ink);
+  border: 2px solid var(--color-text-primary);
 }
 
-[data-theme='light'] .team-member {
-  border-color: rgba(18, 18, 18, 0.08);
-  background: rgba(18, 18, 18, 0.02);
+.member-initial {
+  color: var(--ink);
 }
 
-[data-theme='light'] .team-member:hover {
-  border-color: rgba(18, 18, 18, 0.15);
-  background: rgba(18, 18, 18, 0.04);
+.team-strip-item:nth-child(2) .member-initial-sm { background: var(--flavor-hibiscus); color: #fff; }
+.team-strip-item:nth-child(3) .member-initial-sm { background: var(--flavor-lemon); }
+.team-member:nth-child(2) .member-avatar { background: var(--flavor-hibiscus); }
+.team-member:nth-child(2) .member-initial { color: #fff; }
+.team-member:nth-child(3) .member-avatar { background: var(--flavor-lemon); }
+
+.team-member {
+  border: 2px solid var(--color-text-primary);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--color-text-primary);
 }
 
-[data-theme='light'] .member-name {
-  color: #0f0f11;
-  font-weight: 700;
+.team-member:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 12px 0 var(--color-text-primary);
 }
 
-[data-theme='light'] .member-bio {
-  color: #52635f;
+.strip-role,
+.member-role {
+  font-weight: 800;
 }

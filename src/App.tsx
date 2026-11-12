@@ -13,6 +13,10 @@ import Footer from './components/Footer';
 import EffervescenceCanvas from './components/EffervescenceCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
+import { useFlavorStore } from './store/useFlavorStore';
+import { Marquee } from './components/Alive';
+
+const TICKER = ['Raw & unfiltered', 'Live cultures', 'Brewed in Nairobi', 'Small batch', 'Real fruit', 'Nothing forced'];
 
 /* Lazy-loaded sub-pages — only fetched when the route is visited */
 const EventCalendarPage = React.lazy(() => import('./components/EventCalendarPage'));
@@ -28,7 +32,7 @@ const OrderTrackingPage = React.lazy(() => import('./components/OrderTrackingPag
 
 function PageLoader() {
   return (
-    <div style={{ padding: '6rem 2rem', textAlign: 'center', opacity: 0.4 }}>
+    <div style={{ padding: '6rem 2rem', textAlign: 'center', opacity: 0.6, color: 'var(--color-text-muted)' }}>
       Loading…
     </div>
   );
@@ -42,77 +46,93 @@ function PageTracker() {
   return null;
 }
 
+/* Pages that render with the full app shell (nav + footer + cart).
+   Defined at module level so a theme change does not remount the whole tree. */
+function AppShell({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
+  const { pathname } = useLocation();
+  const setActiveFlavor = useFlavorStore((s) => s.setActiveFlavor);
+  /* The hero has its own bubbles; the canvas runs on flavour pages only */
+  const showBubbles = pathname.startsWith('/flavor/');
+
+  /* Reset the bubble colour whenever the route changes */
+  useEffect(() => {
+    setActiveFlavor('default');
+  }, [pathname, setActiveFlavor]);
+
+  return (
+    <div className="app-shell">
+      {showBubbles && <EffervescenceCanvas />}
+      <MagneticNav theme={theme} toggleTheme={toggleTheme} />
+      <main>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={
+              <>
+                <HeroLiquidCanvas />
+                <Marquee items={TICKER} />
+                <section className="reveal-section">
+                  <FlavorCarousel />
+                </section>
+                <section className="reveal-section">
+                  <FulfillmentInfo />
+                </section>
+                <section className="reveal-section">
+                  <LivingBrew />
+                </section>
+                <section className="reveal-section">
+                  <TeamSection compact />
+                </section>
+                <section className="reveal-section">
+                  <ConnectionGrid />
+                </section>
+              </>
+            } />
+            <Route path="/events" element={<EventCalendarPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/partnership" element={<PartnershipPage />} />
+            <Route path="/wholesale" element={<Wholesale />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/flavor/:id" element={<FlavorDetailPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+      <CartDrawerSmooth />
+    </div>
+  );
+}
+
+/* Standalone pages (checkout, order tracking) render without the shell */
+function StandaloneRoute({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      {children}
+    </Suspense>
+  );
+}
+
 function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('te-theme') || 'light';
+      try {
+        const saved = localStorage.getItem('te-theme');
+        if (saved) return saved;
+      } catch { /* storage blocked */ }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     return 'light';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('te-theme', theme);
+    try { localStorage.setItem('te-theme', theme); } catch { /* storage blocked */ }
   }, [theme]);
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
-
-  /* Pages that render with the full app shell (nav + footer + cart) */
-  function AppShell() {
-    return (
-      <div className="app-shell">
-        <EffervescenceCanvas />
-        <MagneticNav theme={theme} toggleTheme={toggleTheme} />
-        <main>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={
-                <>
-                  <HeroLiquidCanvas />
-                  <section className="reveal-section">
-                    <FlavorCarousel />
-                  </section>
-                  <section className="reveal-section">
-                    <FulfillmentInfo />
-                  </section>
-                  <section className="reveal-section">
-                    <LivingBrew />
-                  </section>
-                  <section className="reveal-section">
-                    <TeamSection />
-                  </section>
-                  <section className="reveal-section">
-                    <ConnectionGrid />
-                  </section>
-                </>
-              } />
-              <Route path="/events" element={<EventCalendarPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/partnership" element={<PartnershipPage />} />
-              <Route path="/wholesale" element={<Wholesale />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/flavor/:id" element={<FlavorDetailPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-        <CartDrawerSmooth />
-      </div>
-    );
-  }
-
-  /* Standalone pages (checkout, order tracking) render without shell */
-  function StandaloneRoute({ children }: { children: React.ReactNode }) {
-    return (
-      <Suspense fallback={<PageLoader />}>
-        {children}
-      </Suspense>
-    );
-  }
 
   return (
     <ErrorBoundary>
@@ -122,7 +142,7 @@ function App() {
         <Routes>
           <Route path="/checkout" element={<StandaloneRoute><CheckoutPage /></StandaloneRoute>} />
           <Route path="/order/:orderId" element={<StandaloneRoute><OrderTrackingPage /></StandaloneRoute>} />
-          <Route path="*" element={<AppShell />} />
+          <Route path="*" element={<AppShell theme={theme} toggleTheme={toggleTheme} />} />
         </Routes>
       </Router>
     </ErrorBoundary>

@@ -67,7 +67,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-text-muted);
   transition: all var(--duration-smooth) var(--ease-liquid);
@@ -87,7 +87,7 @@
 
 .step-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -208,7 +208,7 @@
 
 .checkout-field label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -219,7 +219,7 @@
   padding: 12px 14px;
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 0.95rem;
   font-family: var(--font-sans);
   color: var(--color-text-primary);
@@ -341,7 +341,7 @@
 
 .payment-name {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--color-text-primary);
@@ -425,4 +425,21 @@
   .checkout-payment-methods {
     flex-direction: column;
   }
+}
+/* ─── Additions ─── */
+.checkout-logo-img {
+  height: 38px;
+  width: auto;
+}
+
+.checkout-pay-for {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin: -8px 0 16px;
+  text-align: left;
+}
+
+.checkout-pay-for strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }

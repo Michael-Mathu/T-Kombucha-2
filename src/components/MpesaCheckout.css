@@ -38,7 +38,7 @@
 .mpesa-input {
   width: 100%;
   padding: 14px 16px 14px 52px;
-  border-radius: 16px;
+  border-radius: 20px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-frosted);
   color: var(--effervescent-dark);
@@ -58,13 +58,13 @@
 }
 
 .mpesa-input.is-invalid {
-  border-color: #ff6b6b;
+  border-color: var(--flavor-hibiscus);
   box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
 }
 
 .mpesa-error-text {
   font-size: 0.75rem;
-  color: #ff6b6b;
+  color: var(--flavor-hibiscus);
   margin-top: 4px;
 }
 
@@ -75,7 +75,7 @@
   gap: 10px;
   width: 100%;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #25D366; /* M-Pesa / WhatsApp Green */
   color: #FFFFFF;
   font-weight: 600;
@@ -107,7 +107,7 @@
   padding: var(--space-xl) var(--space-md);
   background: var(--surface-frosted);
   border: 1px solid var(--border-subtle);
-  border-radius: 24px;
+  border-radius: 20px;
   animation: fadeIn 0.4s ease forwards;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .status-icon.error {
-  color: #ff6b6b;
+  color: var(--flavor-hibiscus);
 }
 
 .status-title {
@@ -169,7 +169,7 @@
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   color: var(--effervescent-dark);
-  border-radius: 100px;
+  border-radius: var(--r-pill);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;

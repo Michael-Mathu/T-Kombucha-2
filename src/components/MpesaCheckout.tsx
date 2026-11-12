@@ -4,12 +4,13 @@ import './MpesaCheckout.css';
 
 interface MpesaCheckoutProps {
   amount: number;
+  defaultPhone?: string;
   onSuccess?: (receiptNumber: string) => void;
   onCancel?: () => void;
 }
 
-export default function MpesaCheckout({ amount, onSuccess, onCancel }: MpesaCheckoutProps) {
-  const [phoneRaw, setPhoneRaw] = useState('');
+export default function MpesaCheckout({ amount, defaultPhone, onSuccess, onCancel }: MpesaCheckoutProps) {
+  const [phoneRaw, setPhoneRaw] = useState(defaultPhone ?? '');
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<'IDLE' | 'INITIATING' | 'POLLING' | 'SUCCESS' | 'FAILED'>('IDLE');
   const [checkoutId, setCheckoutId] = useState<string | null>(null);

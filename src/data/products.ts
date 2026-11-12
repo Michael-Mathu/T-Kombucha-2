@@ -13,8 +13,15 @@ export interface ProductSKU {
     benefit: string;
     ritual: string;
   };
+  /** One sentence for product cards */
+  short: string;
+  /** The flavour colour: used on the card, detail page, cart, social tiles */
   color: string;
+  /** Lifestyle photograph (used until a transparent cutout exists) */
   image: string;
+  /** Optional transparent bottle cutout, e.g. '/products/mango-basil-cutout.webp'.
+      When set, the hero and cards float the bottle on the flavour colour. */
+  cutout?: string;
   benefit: 'Focus' | 'Glow' | 'Digest';
   batchStatus: {
     daysInPrimary: number;
@@ -40,12 +47,13 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'hibiscus-strawberry',
     name: 'Hibiscus & Strawberry',
     description: {
-      taste: 'A moment of creative pause. "For when your mind is buzzing and you need a burst of bright, juicy clarity. Steep yourself in a sunset-hued glass of this blend—a vibrant companion to your morning journaling, a sketch break, or simply watching the city move from your window."',
-      benefit: 'Antioxidant-rich glow. A botanical infusion designed to brighten your complexion.',
-      ritual: 'Your moment, brewed. Best enjoyed at golden hour.'
+      taste: 'Tart hibiscus, then ripe strawberry, with a dry finish. A bright, juicy bottle for a slow morning, a sketchbook or a window seat.',
+      benefit: 'Floral, tart and clean, with a dry finish.',
+      ritual: 'Best at golden hour.'
     },
-    color: '#FF6B6B',
-    image: '/products/hibiscus-strawberry.jpg',
+    short: 'Tart hibiscus, sweet strawberry, a dry finish.',
+    color: '#B8273F',
+    image: '/products/hibiscus-strawberry.webp',
     benefit: 'Glow',
     batchStatus: {
       daysInPrimary: 12,
@@ -72,12 +80,13 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'mango-basil',
     name: 'Mango & Basil',
     description: {
-      taste: 'Fuel for the forward momentum. "When your to-do list is a challenge you can\'t wait to conquer. The lush sweetness of mango meets the crisp, herbaceous focus of basil—your crisp, herbal co-pilot for powering through deep work, your post-workout cool-down, or pre-presentation prep."',
-      benefit: 'Digestive harmony. A living ferment that supports gut health.',
-      ritual: 'Best served ice-cold after a midday yoga session.'
+      taste: 'Ripe mango with a clean, green basil finish. Our most refreshing bottle for deep work, post-workout or a long lunch.',
+      benefit: 'Tropical, balanced and never too sweet. Raw and live, with natural fizz.',
+      ritual: 'Best ice-cold after a midday walk.'
     },
-    color: '#FFD93D',
-    image: '/products/mango-basil.jpg',
+    short: 'Ripe mango, clean basil finish. Our most refreshing.',
+    color: '#E8A33D',
+    image: '/products/mango-basil.webp',
     benefit: 'Digest',
     batchStatus: {
       daysInPrimary: 9,
@@ -104,12 +113,13 @@ export const PRODUCTS: ProductSKU[] = [
     id: 'lemon-ginger',
     name: 'Lemon & Ginger',
     description: {
-      taste: 'Ritual of resilience. "For mornings that demand you show up, or for a gentler reset after a long day. This blend’s bright, sharp zest and warming kick is a daily reset button—bold enough for your morning routine, comforting enough for evening wind-down."',
-      benefit: 'Immunity ritual. Packed with live cultures and gingerols.',
-      ritual: 'The ultimate morning reset or the perfect afternoon pick-me-up.'
+      taste: 'Sharp ginger heat, brightened with fresh lemon. The one we drink to start a long day or reset after one.',
+      benefit: 'Warming, zesty and crisp, with a real ginger kick.',
+      ritual: 'The morning bottle, or the 4pm reset.'
     },
-    color: '#F4CE14',
-    image: '/products/lemon-ginger.jpg',
+    short: 'Sharp ginger heat, bright lemon. The morning bottle.',
+    color: '#9CB83C',
+    image: '/products/lemon-ginger.webp',
     benefit: 'Focus',
     batchStatus: {
       daysInPrimary: 14,
@@ -137,7 +147,7 @@ export const PRODUCTS: ProductSKU[] = [
 export const COMING_SOON = {
   name: 'Plum & Cardamom',
   flavorProfile: 'Stone Fruit & Aromatic Spice',
-  eta: 'June 2026',
+  eta: 'Coming soon',
   description: 'A sophisticated experimental batch featuring the deep sweetness of ripe plums balanced by the warm, citrusy notes of fresh cardamom.',
   color: '#6B3A5B'
 };

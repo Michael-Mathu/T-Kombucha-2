@@ -9,53 +9,50 @@ export default function FulfillmentInfo() {
   return (
     <section className="fulfillment-section" id="fulfillment">
       <div className="container">
-        <motion.div 
+        <motion.div
           className="fulfillment-grid"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
         >
-          {/* Column 1: Delivery */}
           <div className="fulfillment-col">
-            <div className="fulfillment-icon-wrap">
-              <Truck size={24} strokeWidth={1.5} />
+            <Truck className="fulfillment-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <h3 className="fulfillment-title">Nairobi delivery</h3>
+              <p className="fulfillment-text">
+                <strong>KSh 300</strong> flat, or <strong>free over KSh 3,000</strong>. Free pickup at our Nairobi brewery.
+              </p>
             </div>
-            <h3 className="fulfillment-title">Nairobi Delivery</h3>
-            <p className="fulfillment-text">
-              KSh 300 flat rate or free over KSh 3000. Free self-pickup available at our Nairobi brewery.
-            </p>
           </div>
 
-          {/* Column 2: Wholesale */}
           <div className="fulfillment-col">
-            <div className="fulfillment-icon-wrap">
-              <MessageSquare size={24} strokeWidth={1.5} />
+            <MessageSquare className="fulfillment-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <h3 className="fulfillment-title">Events and bulk</h3>
+              <p className="fulfillment-text">
+                Planning an event?{' '}
+                <a
+                  href={`https://wa.me/${cleanPhone}?text=Hello,%20I'd%20like%20to%20ask%20about%20a%20bulk%20order.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fulfillment-link"
+                >
+                  Message us on WhatsApp
+                </a>{' '}
+                for partner pricing.
+              </p>
             </div>
-            <h3 className="fulfillment-title">Wholesale & Bulk</h3>
-            <p className="fulfillment-text">
-              Planning an event or bulk order?{' '}
-              <a 
-                href={`https://wa.me/${cleanPhone}?text=Hello,%20I'd%20like%20to%20inquire%20about%20wholesale%20kombucha.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fulfillment-link"
-              >
-                Chat with our Concierge
-              </a>{' '}
-              for partner pricing.
-            </p>
           </div>
 
-          {/* Column 3: Freshness */}
           <div className="fulfillment-col">
-            <div className="fulfillment-icon-wrap">
-              <Snowflake size={24} strokeWidth={1.5} />
+            <Snowflake className="fulfillment-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <h3 className="fulfillment-title">Keep it cold</h3>
+              <p className="fulfillment-text">
+                Raw and live. Refrigerate under <strong>4°C</strong> and drink within <strong>30 days</strong>.
+              </p>
             </div>
-            <h3 className="fulfillment-title">Keep It Cold</h3>
-            <p className="fulfillment-text">
-              Raw & live kombucha. Keep refrigerated under 4°C, best enjoyed within 30 days.
-            </p>
           </div>
         </motion.div>
       </div>

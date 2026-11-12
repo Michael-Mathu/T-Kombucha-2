@@ -1,23 +1,14 @@
 /* ============================================================
-   Living Brew — Gigi-style dark bento grid
+   Process — the one dark moment on the home page.
+   Deep tea brown with paper text and amber numbers, in both themes.
    ============================================================ */
 
 .living-brew {
   padding: var(--space-section) 0;
-  background: rgba(18, 18, 18, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--band-bg);
+  color: var(--band-text);
   position: relative;
   overflow: hidden;
-}
-
-/* Dark gradient overlay */
-.living-brew::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 18, 18, 0.4), rgba(10, 10, 10, 0.4), rgba(18, 18, 18, 0.4));
-  z-index: 0;
 }
 
 .living-brew .container {
@@ -27,225 +18,203 @@
 
 /* ─── Section Header ─── */
 .brew-header {
-  text-align: center;
-  margin-bottom: var(--space-lg);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: var(--space-md);
+  width: 100%;
+  max-width: 62ch;
+  align-self: flex-start;
 }
 
 .brew-label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--band-accent);
 }
 
 .brew-title {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.03em;
-  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 650;
+  color: var(--band-text);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-align: left;
 }
 
-.brew-title-line {
-  width: 48px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 100px;
-  margin-top: 8px;
-  transform-origin: center;
+.brew-title em {
+  font-style: italic;
+  color: var(--band-accent);
 }
 
-/* ─── Bento Grid ─── */
+.brew-intro {
+  font-size: 1.0625rem;
+  color: var(--band-muted);
+  max-width: 52ch;
+}
+
+/* ─── Steps ─── */
 .brew-bento {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
   width: 100%;
 }
 
-/* ─── Bento Card ─── */
 .bento-card {
   position: relative;
-  cursor: pointer;
-}
-
-.bento-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: 20px;
-  opacity: 0;
-  filter: blur(8px);
-  transition: opacity 0.5s;
-  pointer-events: none;
-}
-
-.bento-card:hover .bento-glow {
-  opacity: 1;
 }
 
 .bento-inner {
   position: relative;
-  background: rgba(26, 26, 26, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  background: rgba(245, 242, 234, 0.05);
+  border: 1px solid rgba(245, 242, 234, 0.14);
+  border-radius: var(--r-card);
   padding: 24px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
   height: 100%;
-  min-height: 200px;
-  overflow: hidden;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.4s;
+  min-height: 260px;
   text-align: left;
-  align-items: flex-start;
+  transition: border-color 0.4s, background 0.4s;
 }
 
 .bento-card:hover .bento-inner {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(232, 163, 61, 0.55);
+  background: rgba(245, 242, 234, 0.08);
 }
 
-/* Icon */
-.bento-icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+.bento-top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-/* Stat */
-.bento-stat {
+.bento-number {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 2rem;
   line-height: 1;
-  margin-bottom: 4px;
+  color: var(--band-accent);
 }
 
-/* Title */
+.bento-icon {
+  color: var(--band-muted);
+}
+
 .bento-title {
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 650;
+  color: var(--band-text);
   text-align: left;
 }
 
-/* Description */
+.bento-stat {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--band-accent);
+  letter-spacing: 0.02em;
+}
+
 .bento-desc {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.45);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  color: var(--band-muted);
+  line-height: 1.55;
   flex: 1;
-  text-align: left;
 }
 
-/* Detail */
 .bento-detail {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: rgba(255, 255, 255, 0.3);
-  letter-spacing: 0.03em;
-  margin-top: 8px;
-  text-align: left;
-}
-
-/* Bottom accent line */
-.bento-line {
-  height: 2px;
-  border-radius: 100px;
-  margin-top: 16px;
-  transform-origin: left;
-  width: 100%;
+  font-size: 0.75rem;
+  color: rgba(245, 242, 234, 0.62);
+  letter-spacing: 0.02em;
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 242, 234, 0.14);
 }
 
 /* ============================================================
    Responsive
    ============================================================ */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .brew-bento {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
+  /* Stack as a numbered list on phones */
   .brew-bento {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .bento-inner {
-    padding: 18px;
-    min-height: 180px;
-  }
-
-  .bento-stat {
-    font-size: 1.5rem;
-  }
-
-  .bento-desc {
-    font-size: 0.7rem;
+    min-height: 0;
+    padding: 20px;
   }
 }
 
-@media (max-width: 380px) {
-  .brew-bento {
-    grid-template-columns: 1fr;
-  }
+/* ─── Alive ─── */
+.brew-title {
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
 }
 
-/* ============================================================
-   Light Mode Overrides
-   ============================================================ */
-[data-theme='light'] .living-brew {
-  background: transparent;
+.brew-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 246, 229, 0.16);
+  margin-bottom: 24px;
+  overflow: hidden;
 }
 
-[data-theme='light'] .living-brew::before {
-  display: none;
+.brew-progress-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--band-accent);
+  transform-origin: left;
 }
 
-[data-theme='light'] .brew-title {
-  color: #0f0f11;
+.bento-inner {
+  border: 2px solid rgba(255, 246, 229, 0.3);
+  border-radius: 24px;
+  background: rgba(255, 246, 229, 0.04);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
 
-[data-theme='light'] .bento-inner {
-  background: rgba(18, 18, 18, 0.03);
-  border: 1px solid rgba(18, 18, 18, 0.08);
+.bento-number {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
-[data-theme='light'] .bento-card:hover .bento-inner {
-  border-color: rgba(18, 18, 18, 0.15);
-  background: rgba(18, 18, 18, 0.05);
+/* Hover flips the card to mango */
+.bento-card:hover .bento-inner {
+  background: var(--band-accent);
+  border-color: var(--band-accent);
 }
 
-[data-theme='light'] .bento-stat {
-  color: #0f0f11;
+.bento-card:hover :is(.bento-number, .bento-title, .bento-desc, .bento-detail, .bento-stat, .bento-icon) {
+  color: var(--ink);
 }
 
-[data-theme='light'] .bento-title {
-  color: #000000;
-  font-weight: 700;
+.bento-card:hover .bento-detail {
+  border-top-color: rgba(42, 22, 12, 0.3);
 }
 
-[data-theme='light'] .bento-desc {
-  color: #364541;
-}
-
-[data-theme='light'] .bento-detail {
-  color: #52635f;
+.bento-stat {
+  font-weight: 800;
 }

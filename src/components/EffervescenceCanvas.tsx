@@ -1,12 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { useFlavorStore, type Flavor } from '../store/useFlavorStore';
 
+/* Flavour colours match the tokens in index.css so bubbles agree with the cards */
 const FLAVOR_COLORS: Record<Flavor, { r: number, g: number, b: number }> = {
-  default: { r: 255, g: 255, b: 255 },
-  mango: { r: 255, g: 165, b: 0 }, // Saturated orange-yellow
-  hibiscus: { r: 255, g: 20, b: 147 }, // Deep pink / Magenta
-  lemon: { r: 50, g: 205, b: 50 }, // Vivid lime green
+  default: { r: 21, g: 122, b: 80 },   // leaf green (swapped for the light-on-dark leaf in dark mode)
+  mango: { r: 232, g: 163, b: 61 },
+  hibiscus: { r: 184, g: 39, b: 63 },
+  lemon: { r: 156, g: 184, b: 60 },
 };
+const DEFAULT_DARK = { r: 95, g: 203, b: 149 };
+
+const defaultForTheme = () =>
+  document.documentElement.getAttribute('data-theme') === 'dark' ? DEFAULT_DARK : FLAVOR_COLORS.default;
 
 class Bubble {
   x: number = 0;
@@ -45,12 +50,12 @@ class Bubble {
 export default function EffervescenceCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeFlavor = useFlavorStore((s) => s.activeFlavor);
-  const currentColor = useRef(FLAVOR_COLORS.default);
-  const targetColor = useRef(FLAVOR_COLORS.default);
+  const currentColor = useRef({ ...FLAVOR_COLORS.default });
+  const targetColor = useRef({ ...FLAVOR_COLORS.default });
   const alphaRef = useRef(0.15);
 
   useEffect(() => {
-    targetColor.current = FLAVOR_COLORS[activeFlavor];
+    targetColor.current = activeFlavor === 'default' ? defaultForTheme() : FLAVOR_COLORS[activeFlavor];
   }, [activeFlavor]);
 
   useEffect(() => {
@@ -63,7 +68,8 @@ export default function EffervescenceCanvas() {
     const style = getComputedStyle(document.documentElement);
     alphaRef.current = parseFloat(style.getPropertyValue('--bubble-alpha')) || 0.15;
 
-    let animationFrameId: number;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationFrameId = 0;
     let particles: Bubble[] = [];
     const particleCount = window.innerWidth < 768 ? 40 : 100;
 
@@ -87,6 +93,11 @@ export default function EffervescenceCanvas() {
     const animate = () => {
       const baseAlpha = alphaRef.current;
 
+      // Follow the theme while no flavour is active
+      if (useFlavorStore.getState().activeFlavor === 'default') {
+        targetColor.current = defaultForTheme();
+      }
+
       // Smooth color transition
       currentColor.current.r += (targetColor.current.r - currentColor.current.r) * 0.05;
       currentColor.current.g += (targetColor.current.g - currentColor.current.g) * 0.05;
@@ -102,17 +113,25 @@ export default function EffervescenceCanvas() {
         
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = colorStr + `${p.opacity * baseAlpha * 6})`; 
+        ctx.fillStyle = colorStr + `${p.opacity * baseAlpha * 5})`; 
         ctx.fill();
       });
 
-      animationFrameId = requestAnimationFrame(animate);
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const onVisibility = () => {
+      if (reduceMotion) return;
+      if (document.hidden) cancelAnimationFrame(animationFrameId);
+      else animationFrameId = requestAnimationFrame(animate);
     };
 
     animate();
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
@@ -128,7 +147,7 @@ export default function EffervescenceCanvas() {
         height: '100%',
         pointerEvents: 'none',
         zIndex: 0,
-        opacity: 0.6
+        opacity: 0.7
       }}
     />
   );

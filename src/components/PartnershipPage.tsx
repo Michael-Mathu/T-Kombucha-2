@@ -25,12 +25,12 @@ export default function PartnershipPage() {
   };
 
   return (
-    <div className="partnership-page noise-overlay">
+    <div className="partnership-page page-band band-mango">
       <div className="container">
         <header className="page-header">
           <Link to="/" className="back-link">
             <ChevronLeft size={20} />
-            Back to Brews
+            Back to home
           </Link>
           
           <motion.div 
@@ -38,22 +38,45 @@ export default function PartnershipPage() {
             animate={{ opacity: 1, y: 0 }}
             className="hero-centered"
           >
-            <span className="section-badge">Partnership</span>
-            <h1 className="mega-title">Stock the <span className="accent">Ritual</span></h1>
+            <span className="section-badge">Stockists</span>
+            <h1 className="mega-title">Stock the <span className="accent squiggle">ritual.</span></h1>
             <p className="text-body readable-block">
-              Bring living culture to your café, studio, or shop. Small-batch, direct-delivery, and a commitment to urban wellness.
+              Bring live, small-batch kombucha to your café, studio or shop. We deliver direct, packed cold, and we keep it simple to reorder.
             </p>
             
             <div className="hero-actions">
-              <a href="#apply" className="btn-accent">Apply Now</a>
+              <a href="#apply" className="btn-accent">Apply to stock Té</a>
               <button className="btn-outline" onClick={() => setIsLoginOpen(true)}>
-                Already a partner? Sign In
+                Already a partner? Sign in
               </button>
             </div>
           </motion.div>
         </header>
 
+        {/* What you get + how it works */}
+        <section className="partner-value" aria-labelledby="partner-value-title">
+          <h2 id="partner-value-title" className="partner-value-title">What stocking Té looks like</h2>
+          <div className="partner-grid">
+            <div className="partner-card">
+              <h3>Direct delivery</h3>
+              <p>We bring it to you, packed cold, so every bottle arrives the way we bottled it.</p>
+            </div>
+            <div className="partner-card">
+              <h3>Easy reordering</h3>
+              <p>A partner portal lets you build and repeat orders in a few taps, in cases or kegs.</p>
+            </div>
+            <div className="partner-card">
+              <h3>Materials for your team</h3>
+              <p>Menu inserts, product photos and brand guidelines, so Té looks right on your shelf.</p>
+            </div>
+          </div>
 
+          <ol className="partner-steps">
+            <li><span>Apply</span> Tell us about your space below. It takes a minute.</li>
+            <li><span>Taste</span> We get in touch, share wholesale pricing and bring samples.</li>
+            <li><span>Order</span> Sign in to the partner portal and place your first order.</li>
+          </ol>
+        </section>
 
         {/* Application Form */}
         <section className="application-section" id="apply">
@@ -67,7 +90,7 @@ export default function PartnershipPage() {
                   key="success"
                 >
                   <CheckCircle size={64} className="icon-success" />
-                  <h2>Your application is brewing</h2>
+                  <h2>Application received</h2>
                   <p>We've received your details. Our team will review your space and be in touch within 24 hours.</p>
                   <Link to="/" className="btn-accent">Return Home</Link>
                 </motion.div>
@@ -79,26 +102,30 @@ export default function PartnershipPage() {
                   key="form"
                 >
                   <div className="form-header">
-                    <h2>Stockist Application</h2>
-                    <p>Tell us about your business and we'll help you find the right fit.</p>
+                    <h2>Stockist application</h2>
+                    <p>A few details and we'll be in touch. We can talk volumes and pricing once we speak.</p>
                   </div>
 
                   <form onSubmit={handleFormSubmit} className="stockist-form">
                     <div className="form-row">
                       <div className="input-group">
-                        <label>Your Name</label>
-                        <input 
-                          type="text" 
-                          required 
+                        <label htmlFor="sf-name">Your name</label>
+                        <input
+                          id="sf-name"
+                          type="text"
+                          required
+                          autoComplete="name"
                           value={data.name}
                           onChange={(e) => updateField('name', e.target.value)}
                         />
                       </div>
                       <div className="input-group">
-                        <label>Business Name</label>
-                        <input 
-                          type="text" 
-                          required 
+                        <label htmlFor="sf-business">Business name</label>
+                        <input
+                          id="sf-business"
+                          type="text"
+                          required
+                          autoComplete="organization"
                           value={data.businessName}
                           onChange={(e) => updateField('businessName', e.target.value)}
                         />
@@ -107,8 +134,9 @@ export default function PartnershipPage() {
 
                     <div className="form-row">
                       <div className="input-group">
-                        <label>Business Type</label>
-                        <select 
+                        <label htmlFor="sf-type">Business type</label>
+                        <select
+                          id="sf-type"
                           value={data.businessType}
                           onChange={(e) => updateField('businessType', e.target.value)}
                         >
@@ -120,63 +148,46 @@ export default function PartnershipPage() {
                         </select>
                       </div>
                       <div className="input-group">
-                        <label>Est. Monthly Volume</label>
-                        <select
-                          value={data.monthlyVolume}
-                          onChange={(e) => updateField('monthlyVolume', e.target.value)}
-                        >
-                          <option>1-5 cases</option>
-                          <option>5-15 cases</option>
-                          <option>15+ cases</option>
-                          <option>Kegs only</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="form-row">
-                      <div className="input-group">
-                        <label>Email Address</label>
-                        <input 
-                          type="email" 
-                          required 
-                          value={data.email}
-                          onChange={(e) => updateField('email', e.target.value)}
-                        />
-                      </div>
-                      <div className="input-group">
-                        <label>Phone Number</label>
-                        <input 
-                          type="tel" 
-                          required 
+                        <label htmlFor="sf-phone">Phone (WhatsApp if you can)</label>
+                        <input
+                          id="sf-phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
                           value={data.phone}
                           onChange={(e) => updateField('phone', e.target.value)}
                         />
                       </div>
                     </div>
 
-                    <div className="input-group">
-                      <label>Delivery Neighborhood</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. Westlands, Kilimani..."
-                        value={data.neighborhood}
-                        onChange={(e) => updateField('neighborhood', e.target.value)}
-                      />
-                    </div>
-
-                    <div className="input-group">
-                      <label>Tell us about your space</label>
-                      <textarea 
-                        rows={4}
-                        value={data.aboutSpace}
-                        onChange={(e) => updateField('aboutSpace', e.target.value)}
-                      />
+                    <div className="form-row">
+                      <div className="input-group">
+                        <label htmlFor="sf-email">Email</label>
+                        <input
+                          id="sf-email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={data.email}
+                          onChange={(e) => updateField('email', e.target.value)}
+                        />
+                      </div>
+                      <div className="input-group">
+                        <label htmlFor="sf-hood">Neighbourhood (optional)</label>
+                        <input
+                          id="sf-hood"
+                          type="text"
+                          placeholder="e.g. Westlands, Kilimani"
+                          value={data.neighborhood}
+                          onChange={(e) => updateField('neighborhood', e.target.value)}
+                        />
+                      </div>
                     </div>
 
                     <button type="submit" className="btn-accent form-submit" disabled={isSubmitting}>
                       {isSubmitting ? <Loader2 className="spin" size={20} /> : (
                         <>
-                          Submit Application
+                          Submit application
                           <ArrowRight size={20} />
                         </>
                       )}

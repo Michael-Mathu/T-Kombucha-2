@@ -1,211 +1,211 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import './HeroLiquidCanvas.css';
 import { PRODUCTS } from '../data/products';
+import { SpinSticker, WaveEdge } from './Alive';
+
+/* Each flavour paints the whole hero. `fg` is the text colour that reads on it. */
+const STAGE: Record<string, { bg: string; fg: string; soft: string; word: string }> = {
+  'hibiscus-strawberry': { bg: '#C62F4A', fg: '#FFF6E5', soft: '#E0566B', word: 'bright.' },
+  'mango-basil': { bg: '#F5A623', fg: '#2A160C', soft: '#FFC55A', word: 'real.' },
+  'lemon-ginger': { bg: '#A9C23F', fg: '#2A160C', soft: '#C6DD5C', word: 'sharp.' },
+};
+
+const INK = '#2A160C';
+const spring = { type: 'spring', stiffness: 260, damping: 24 } as const;
 
 export default function HeroLiquidCanvas() {
-  const blobRef = useRef<SVGCircleElement>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(1); // 1 is Mango & Basil
+  const [index, setIndex] = useState(1); // Mango & Basil first
+  const [auto, setAuto] = useState(true);
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
 
+  /* Rotate flavours until the visitor picks one themselves */
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % PRODUCTS.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, []);
+    if (!auto || reduceMotion) return;
+    const t = setInterval(() => setIndex((p) => (p + 1) % PRODUCTS.length), 5000);
+    return () => clearInterval(t);
+  }, [auto, reduceMotion]);
 
-  useEffect(() => {
-    // Subtle mouse-parallax on desktop
-    const onMove = (e: MouseEvent) => {
-      if (!blobRef.current) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 30;
-      const y = (e.clientY / window.innerHeight - 0.5) * 30;
-      blobRef.current.style.transform = `translate(${x}px, ${y}px)`;
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
+  const product = PRODUCTS[index];
+  const stage = STAGE[product.id] ?? STAGE['mango-basil'];
 
-  const stagger = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-    },
-  };
+  /* Parallax: the decorative shapes drift as the hero scrolls away */
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const driftSlow = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const driftFast = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const archLift = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
-  const ease = [0.23, 1, 0.32, 1] as const;
+  /* Rising bubbles: fixed positions so they do not jump between renders */
+  const bubbles = useMemo(
+    () =>
+      Array.from({ length: 16 }, (_, i) => ({
+        left: `${(i * 61 + 7) % 100}%`,
+        size: 8 + ((i * 37) % 22),
+        delay: `${((i * 0.83) % 7).toFixed(2)}s`,
+        duration: `${7 + ((i * 1.7) % 6)}s`,
+      })),
+    []
+  );
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.9, ease },
-    },
-  };
-
-  const productReveal = {
-    hidden: { opacity: 0, scale: 0.8, rotate: -10 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: { duration: 1.1, ease, delay: 0.4 },
-    },
+  const pick = (i: number) => {
+    setAuto(false);
+    setIndex(i);
   };
 
   return (
-    <section className="hero noise-overlay">
-      {/* Ambient gradient background */}
-      <div className="hero-ambient" />
+    <motion.section
+      ref={ref}
+      className="hero"
+      animate={{ backgroundColor: stage.bg, color: stage.fg }}
+      transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+      style={{ '--hero-fg': stage.fg, '--hero-soft': stage.soft } as React.CSSProperties}
+    >
+      {/* Decorative shapes */}
+      <motion.div className="hero-shape hero-shape-a" style={{ y: driftSlow, background: stage.soft }} aria-hidden="true" />
+      <motion.div className="hero-shape hero-shape-b" style={{ y: driftFast, background: stage.soft }} aria-hidden="true" />
 
-      {/* SVG living blob (subtle background accent) */}
-      <svg className="hero-svg" viewBox="0 0 800 800" aria-hidden="true">
-        <defs>
-          <filter id="ferment" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.012"
-              numOctaves="4"
-              result="noise"
-              seed="2"
-            >
-              <animate
-                attributeName="seed"
-                from="0"
-                to="100"
-                dur="30s"
-                repeatCount="indefinite"
-              />
-            </feTurbulence>
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="35"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-          <radialGradient id="brew-gradient" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PRODUCTS[currentImageIndex].color} stopOpacity="0.15" style={{ transition: 'stop-color 1s ease' }} />
-            <stop offset="50%" stopColor="var(--brew-copper)" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="var(--base)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle
-          ref={blobRef}
-          cx="400"
-          cy="400"
-          r="280"
-          fill="url(#brew-gradient)"
-          filter="url(#ferment)"
-          className="hero-blob"
-        />
-      </svg>
+      <div className="hero-bubbles" aria-hidden="true">
+        {bubbles.map((b, i) => (
+          <span
+            key={i}
+            style={{ left: b.left, width: b.size, height: b.size, animationDelay: b.delay, animationDuration: b.duration }}
+          />
+        ))}
+      </div>
 
-      {/* Hero Content — Gigi-style 2-column */}
       <div className="hero-content">
-        <motion.div
-          className="hero-grid"
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Left Column — Copy */}
-          <div className="hero-copy">
-            <motion.div className="section-badge" variants={fadeUp}>
-              CRAFT BREWED KOMBUCHA
-            </motion.div>
+        <div className="hero-grid">
+          {/* Copy */}
+          <motion.div
+            className="hero-copy"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } }}
+          >
+            <motion.span
+              className="hero-kicker"
+              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: spring } }}
+            >
+              Raw kombucha · brewed in Nairobi
+            </motion.span>
 
-            <div className="hero-headline-wrap">
-              <motion.h1 className="mega-title hero-headline" variants={fadeUp}>
-                Live Balanced,<br />
-                <span className="accent">Sip Real.</span>
-              </motion.h1>
-            </div>
-
-            <motion.p className="hero-subhead" variants={fadeUp}>
-              Craft brewed for the city that breathes. Raw culture. No shortcuts.
+            <motion.h1
+              className="hero-headline"
+              variants={{ hidden: { opacity: 0, y: 36 }, visible: { opacity: 1, y: 0, transition: spring } }}
+            >
+              Live balanced.
               <br />
-              Welcome to your ritual.
+              Sip{' '}
+              <span className="hero-word-slot">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.em
+                    key={stage.word}
+                    className="hero-word squiggle"
+                    initial={{ opacity: 0, y: 28, rotate: 4 }}
+                    animate={{ opacity: 1, y: 0, rotate: 0 }}
+                    exit={{ opacity: 0, y: -24, rotate: -4 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                  >
+                    {stage.word}
+                  </motion.em>
+                </AnimatePresence>
+              </span>
+            </motion.h1>
+
+            <motion.p
+              className="hero-subhead"
+              variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: spring } }}
+            >
+              Small-batch kombucha brewed slowly in Nairobi. Live cultures,
+              real fruit, nothing forced.
             </motion.p>
 
-            <motion.div className="hero-cta-row" variants={fadeUp}>
-              <a href="#shop" className="btn-accent">
-                Explore Flavors
-                <svg className="cta-arrow" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+            <motion.div
+              className="hero-cta-row"
+              variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: spring } }}
+            >
+              <a href="#shop" className="btn-accent hero-btn-primary">
+                Shop flavours
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a href="#process" className="btn-outline">
-                The Living Brew
+              <a href="#process" className="btn-outline hero-btn-secondary">
+                How it's brewed
               </a>
             </motion.div>
 
-            <motion.div className="feature-pills" variants={fadeUp}>
-              <span className="feature-pill">Live Probiotics</span>
-              <span className="feature-pill">Raw & Unfiltered</span>
-              <span className="feature-pill">Small Batch</span>
-              <span className="feature-pill">Nairobi Made</span>
+            {/* Flavour picker */}
+            <motion.div
+              className="hero-picker"
+              role="group"
+              aria-label="Choose a flavour"
+              variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: spring } }}
+            >
+              {PRODUCTS.map((p, i) => (
+                <button
+                  key={p.id}
+                  className={`hero-pick ${i === index ? 'is-active' : ''}`}
+                  onClick={() => pick(i)}
+                  aria-pressed={i === index}
+                >
+                  <i style={{ background: STAGE[p.id]?.bg ?? p.color }} />
+                  {p.name}
+                </button>
+              ))}
             </motion.div>
-          </div>
-
-          {/* Right Column — Product Image */}
-          <motion.div className="hero-product" variants={productReveal}>
-            <div 
-              className="hero-product-glow" 
-              style={{ background: PRODUCTS[currentImageIndex].color, transition: 'background 1s ease' }}
-            />
-            
-            {/* Placeholder shim prevents layout shift */}
-            <div
-              className="hero-product-img"
-              aria-hidden="true"
-              style={{
-                visibility: 'hidden',
-                position: 'relative',
-                width: '100%',
-                maxWidth: '380px',
-                aspectRatio: '1 / 1',
-              }}
-            />
-
-            {PRODUCTS.map((product, index) => (
-              <motion.img
-                key={product.id}
-                src={product.image}
-                alt={`Té · Kombucha — ${product.name}`}
-                className="hero-product-img"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                initial={false}
-                animate={{ opacity: currentImageIndex === index ? 1 : 0 }}
-                transition={{ duration: 0.8 }}
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                  pointerEvents: currentImageIndex === index ? 'auto' : 'none',
-                }}
-              />
-            ))}
           </motion.div>
-        </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          className="hero-scroll-indicator"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
-        >
-          <div className="scroll-indicator">
-            <div className="scroll-dot" />
-          </div>
-        </motion.div>
+          {/* Product arch */}
+          <motion.div className="hero-product" style={{ y: reduceMotion ? 0 : archLift }}>
+            <div className="hero-arch">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.img
+                  key={product.id}
+                  src={product.cutout ?? product.image}
+                  alt={`Té · Kombucha ${product.name}`}
+                  className={`hero-arch-img ${product.cutout ? 'is-cutout' : ''}`}
+                  width={800}
+                  height={800}
+                  initial={{ opacity: 0, y: 60, scale: 1.08 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -40, scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+                />
+              </AnimatePresence>
+            </div>
+
+            <motion.div
+              className="hero-sticker"
+              initial={{ scale: 0, rotate: -40 }}
+              animate={{ scale: 1, rotate: -8 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.5 }}
+            >
+              <SpinSticker text="Raw · Live · Brewed in Nairobi · " />
+            </motion.div>
+
+            <Link to={`/flavor/${product.id}`} className="hero-now-pouring">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={product.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  Now pouring <strong>{product.name}</strong>
+                </motion.span>
+              </AnimatePresence>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </motion.div>
+        </div>
       </div>
-    </section>
+
+      <div className="hero-wave">
+        <WaveEdge from="transparent" to={INK} />
+      </div>
+    </motion.section>
   );
 }
