@@ -8,6 +8,7 @@ import FulfillmentInfo from './components/FulfillmentInfo';
 import LivingBrew from './components/LivingBrew';
 import TeamSection from './components/TeamSection';
 import ConnectionGrid from './components/ConnectionGrid';
+import AskUs from './components/AskUs';
 import CartDrawerSmooth from './components/CartDrawerSmooth';
 import Footer from './components/Footer';
 import EffervescenceCanvas from './components/EffervescenceCanvas';
@@ -82,6 +83,7 @@ function AppShell({ theme, toggleTheme }: { theme: string; toggleTheme: () => vo
                 <section className="reveal-section">
                   <TeamSection compact />
                 </section>
+                <AskUs />
                 <section className="reveal-section">
                   <ConnectionGrid />
                 </section>

@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createOrder, generateOrderId } from '../utils/orders.js';
+import { hasPersistentStore } from '../utils/kv.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
@@ -13,7 +14,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Missing required fields: customer.name, customer.phone, items, total' });
     }
 
-    const orderId = generateOrderId();
+    // Keep the code the customer already sees (and that is in the email)
+    const sent = String(req.body.orderId ?? '');
+    const orderId = /^TK-[A-Z0-9]{4,6}$/.test(sent) ? sent : generateOrderId();
 
     const order = await createOrder({
       orderId,
@@ -31,6 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     return res.status(200).json({
       success: true,
+      persisted: hasPersistentStore,
       orderId: order.orderId,
       createdAt: order.createdAt,
       status: order.status,

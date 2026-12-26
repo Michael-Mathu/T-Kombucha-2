@@ -17,14 +17,14 @@ export default function PrivacyPage() {
           <div className="header-content">
             <span className="section-badge">Legal</span>
             <h1 className="mega-title">Privacy <span className="accent">Policy</span></h1>
-            <p className="page-subtitle">Last updated: May 2026</p>
+            <p className="page-subtitle">Last updated: December 2026</p>
           </div>
         </header>
 
         <div className="legal-content">
           <section>
             <h2>Information We Collect</h2>
-            <p>When you visit our site, we may collect basic analytics data including pages viewed, browser type, and device information. When you place an order or contact us via WhatsApp, we collect your name, phone number, and delivery address as needed to fulfill your order.</p>
+            <p>When you visit our site, we may collect basic analytics data including pages viewed, browser type, and device information. When you place an order, ask us a question, apply to stock Té or join our email list, we collect what you type: name, phone number, email and delivery address. Website forms are emailed to us through Web3Forms, a third-party form service, so your details pass through their systems. If you order on WhatsApp, WhatsApp also processes your message.</p>
           </section>
 
           <section>

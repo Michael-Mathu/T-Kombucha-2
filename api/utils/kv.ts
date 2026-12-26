@@ -4,32 +4,29 @@
  * Falls back to in-memory cache for local development.
  */
 
-const useMemoryFallback = !process.env.KV_URL;
+import { kv as vercelKv } from '@vercel/kv';
 
-let vercelKv: any;
-if (!useMemoryFallback) {
-  // Dynamic import to avoid crashing if not installed locally
-  try {
-    vercelKv = require('@vercel/kv');
-  } catch {
-    // fall through to memory
-  }
-}
+/* Real storage only when the KV variables exist; otherwise memory (local dev).
+   Memory is lost between serverless calls, so it is never treated as a record. */
+export const hasPersistentStore = Boolean(
+  process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN
+);
+const useMemoryFallback = !hasPersistentStore;
 
 const memoryCache = new Map<string, any>();
 const memoryTimeouts = new Map<string, NodeJS.Timeout>();
 
 export const kv = {
   get: async (key: string) => {
-    if (vercelKv?.kv && !useMemoryFallback) {
-      return vercelKv.kv.get(key);
+    if (!useMemoryFallback) {
+      return vercelKv.get(key);
     }
     return memoryCache.get(key);
   },
 
   set: async (key: string, value: any, options?: { ex: number }) => {
-    if (vercelKv?.kv && !useMemoryFallback) {
-      return vercelKv.kv.set(key, value, options);
+    if (!useMemoryFallback) {
+      return vercelKv.set(key, value, options);
     }
     memoryCache.set(key, value);
     if (options?.ex) {
@@ -41,8 +38,8 @@ export const kv = {
   },
 
   del: async (key: string) => {
-    if (vercelKv?.kv && !useMemoryFallback) {
-      return vercelKv.kv.del(key);
+    if (!useMemoryFallback) {
+      return vercelKv.del(key);
     }
     memoryCache.delete(key);
     const existing = memoryTimeouts.get(key);

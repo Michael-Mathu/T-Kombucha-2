@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, Minus, Plus, ArrowRight, MessageCircle } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
-import { BRAND } from '../data/brand';
 import './CartDrawerSmooth.css';
 
 const FREE_DELIVERY_OVER = 3000;
@@ -21,7 +20,6 @@ export default function CartDrawerSmooth() {
   const incrementQty = useCartStore((s) => s.incrementQty);
   const decrementQty = useCartStore((s) => s.decrementQty);
   const removeItem = useCartStore((s) => s.removeItem);
-  const clearCart = useCartStore((s) => s.clearCart);
   const cartTotal = useCartStore((s) => s.cartTotal());
   const cartCount = useCartStore((s) => s.cartCount());
 
@@ -51,15 +49,10 @@ export default function CartDrawerSmooth() {
     navigate('/checkout');
   };
 
+  /* Goes through checkout so we have a name and phone for the order */
   const handleWhatsApp = () => {
-    const itemList = items
-      .map((item) => `- ${item.quantity}x ${item.name} (${item.packSize === '500ml' ? '500ml bottle' : '6-pack'}) @ KSh ${item.price} each`)
-      .join('%0A');
-    const message = `Té · Kombucha order:%0A%0A${itemList}%0A%0ATotal: KSh ${cartTotal}%0A%0APlease confirm delivery details.`;
-    const cleanPhone = BRAND.whatsapp.replace(/\D/g, '');
-    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank', 'noopener');
-    clearCart();
     closeCart();
+    navigate('/checkout', { state: { method: 'WHATSAPP' } });
   };
 
   return (

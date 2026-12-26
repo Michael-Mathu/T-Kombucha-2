@@ -31,7 +31,7 @@ export interface Order {
   items: OrderItem[];
   total: number;
   payment: {
-    method: 'MPESA' | 'AIRTEL' | 'WHATSAPP';
+    method: 'MPESA' | 'AIRTEL' | 'WHATSAPP' | 'LATER';
     transactionRef?: string;
     receiptNumber?: string;
     status: 'pending' | 'success' | 'failed';

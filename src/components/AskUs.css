@@ -1,0 +1,73 @@
+.ask-section {
+  padding: var(--space-lg) 0;
+  scroll-margin-top: 90px;
+}
+
+.ask-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--color-card-bg);
+  border: 2px solid var(--color-text-primary);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--color-text-primary);
+  padding: var(--space-card-padding);
+}
+
+.ask-title {
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.ask-title em { color: var(--flavor-hibiscus); }
+
+.ask-card form { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.ask-card .input-group { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+
+.ask-card :is(input[type='text'], textarea) {
+  width: 100%;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+
+.ask-card textarea { resize: vertical; }
+
+.ask-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+
+.ask-topics { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-topics legend { font-weight: 700; font-size: 0.875rem; margin-bottom: 8px; color: var(--color-text-primary); }
+
+.ask-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--color-text-primary);
+  border-radius: var(--r-pill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.ask-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.ask-chip.is-active { background: var(--flavor-mango); color: var(--ink); border-color: var(--ink); }
+.ask-chip:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.ask-trap { position: absolute; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+.ask-error { color: var(--flavor-hibiscus); font-size: 0.8125rem; font-weight: 600; }
+.ask-note { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+.ask-fail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ask-fail p { width: 100%; }
+
+.ask-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: 1.125rem; }
+
+@media (max-width: 640px) {
+  .ask-row { grid-template-columns: 1fr; }
+}

@@ -6,6 +6,7 @@ import {
   Droplets, Truck, Home, Share2, ArrowLeft 
 } from 'lucide-react';
 import './OrderTrackingPage.css';
+import { whatsappLink } from '../utils/sendMail';
 
 import type { ComponentType } from 'react';
 
@@ -40,24 +41,7 @@ interface OrderData {
   statusLog?: { status: string; timestamp: string; note?: string }[];
 }
 
-/* Demo order shown when the API has no record (local development, offline) */
-const generateMockOrder = (id: string): OrderData => ({
-  orderId: id.toUpperCase(),
-  status: 'confirmed',
-  createdAt: new Date(Date.now() - 86400000).toISOString(),
-  updatedAt: new Date().toISOString(),
-  customer: { name: 'James G.', phone: '+254712345678' },
-  items: [
-    { id: 'mock-1', name: 'Hibiscus & Strawberry', packSize: '500ml', price: 250, quantity: 2 },
-    { id: 'mock-2', name: 'Mango & Basil', packSize: '6pk', price: 1200, quantity: 1 },
-  ],
-  total: 1700,
-  payment: { method: 'MPESA', receiptNumber: 'RCT123456', status: 'success' },
-  statusLog: [
-    { status: 'pending', timestamp: new Date(Date.now() - 86400000).toISOString(), note: 'Order placed' },
-    { status: 'confirmed', timestamp: new Date(Date.now() - 43200000).toISOString(), note: 'Payment confirmed' },
-  ],
-});
+const NOT_FOUND = "We couldn't find that order online. Message us on WhatsApp with your order code and we'll check it.";
 
 export default function OrderTrackingPage() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -82,13 +66,13 @@ export default function OrderTrackingPage() {
           if (data.success && data.order) {
             setOrder(data.order);
           } else {
-            setOrder(generateMockOrder(id));
+            setError(NOT_FOUND);
           }
         } else {
-          setOrder(generateMockOrder(id));
+          setError(NOT_FOUND);
         }
       } catch {
-        setOrder(generateMockOrder(id));
+        setError(NOT_FOUND);
       } finally {
         setLoading(false);
       }
@@ -132,7 +116,8 @@ export default function OrderTrackingPage() {
       <div className="tracking-page">
         <div className="tracking-error">
           <p>{error}</p>
-          <Link to="/" className="btn-accent">Back to Home</Link>
+          <a href={whatsappLink(`Hi Té, can you check my order ${(orderId ?? '').toUpperCase()}?`)} target="_blank" rel="noopener noreferrer" className="btn-accent">Ask on WhatsApp</a>
+          <Link to="/" className="btn-outline">Back to home</Link>
         </div>
       </div>
     );
@@ -234,7 +219,7 @@ export default function OrderTrackingPage() {
           {order?.payment && (
             <div className="details-payment">
               <span className="details-payment-label">
-                Payment via {order.payment.method === 'MPESA' ? 'M-Pesa' : order.payment.method === 'AIRTEL' ? 'Airtel Money' : 'WhatsApp'}
+                Payment via {order.payment.method === 'MPESA' ? 'M-Pesa' : order.payment.method === 'AIRTEL' ? 'Airtel Money' : order.payment.method === 'WHATSAPP' ? 'WhatsApp' : 'arrangement with us'}
               </span>
               {order.payment.receiptNumber && (
                 <span className="details-payment-receipt">

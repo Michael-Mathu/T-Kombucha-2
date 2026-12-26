@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BRAND } from '../data/brand';
 import { Marquee } from './Alive';
+import { sendMail, isEmail } from '../utils/sendMail';
 
 import './Footer.css';
 
@@ -12,33 +13,35 @@ export default function Footer() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<SignupStatus>('idle');
   const [message, setMessage] = useState('');
+  const [trap, setTrap] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!isEmail(email)) {
       setStatus('error');
       setMessage('Please enter a valid email address.');
       return;
     }
+    const done = () => {
+      setStatus('done');
+      setMessage("You're on the list. We'll write when a new batch is ready.");
+      setEmail('');
+    };
+    if (trap) return done(); // bot
     setStatus('sending');
+    const address = email.trim();
     try {
-      const res = await fetch('/api/subscribe', {
+      await sendMail({ subject: 'New email signup', email: address, Signup: address });
+      // Second record when a database is connected; never blocks the signup
+      fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.success) {
-        setStatus('done');
-        setMessage("You're on the list. We'll write when a new batch is ready.");
-        setEmail('');
-      } else {
-        setStatus('error');
-        setMessage(data.error || 'Something went wrong. Please try again.');
-      }
+        body: JSON.stringify({ email: address }),
+      }).catch(() => {});
+      done();
     } catch {
       setStatus('error');
-      setMessage('Could not reach the server. Please try again, or message us on WhatsApp.');
+      setMessage('That did not send. Please try again, or message us on WhatsApp.');
     }
   };
 
@@ -64,6 +67,7 @@ export default function Footer() {
 
         {/* ─── Email Signup ─── */}
         <motion.form
+          method="post"
           className="footer-signup"
           onSubmit={handleSubmit}
           noValidate
@@ -72,6 +76,7 @@ export default function Footer() {
           viewport={{ once: true }}
           transition={{ delay: 0.15, duration: 0.7 }}
         >
+          <input className="signup-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
           <div className="signup-row">
             <label htmlFor="footer-email" className="sr-only">Email address</label>
             <input
@@ -133,7 +138,7 @@ export default function Footer() {
             <Link to="/about">Our story</Link>
             <Link to="/partnership">Stockists</Link>
             <Link to="/events">Events</Link>
-            <a href={`mailto:${BRAND.email}`}>Contact</a>
+            <Link to="/#ask">Ask us</Link>
           </div>
 
           <div className="footer-col">

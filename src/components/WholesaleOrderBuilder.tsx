@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, MessageSquare, ArrowRight, Trash2 } from 'lucide-react';
 import { useWholesaleCartStore } from '../store/useWholesaleCartStore';
 import { useWholesaleAuthStore } from '../store/useWholesaleAuthStore';
-import { BRAND } from '../data/brand';
+import { sendMail, whatsappLink, newOrderCode } from '../utils/sendMail';
 import './WholesaleOrderBuilder.css';
 
 interface WholesaleOrderBuilderProps {
@@ -17,13 +17,22 @@ export default function WholesaleOrderBuilder({ isOpen, onClose }: WholesaleOrde
   const cartTotal = total();
 
   const handleWhatsAppSubmit = () => {
+    const code = newOrderCode();
     const itemList = items
       .map((item) => `${item.quantity}x ${item.name} (${item.variant})`)
-      .join('%0A');
-    
-    const message = `Wholesale Order Request - ${partnerName}%0A%0AItems:%0A${itemList}%0A%0ATotal Est: KSh ${cartTotal}%0A%0APlease confirm delivery cycle.`;
-    
-    window.open(`https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}?text=${message}`, '_blank');
+      .join('\n');
+
+    const message = `Wholesale order ${code} - ${partnerName}\n\n${itemList}\n\nTotal est: KSh ${cartTotal}\n\nPlease confirm delivery cycle.`;
+
+    window.open(whatsappLink(message), '_blank', 'noopener');
+    sendMail({
+      subject: `Wholesale order ${code} from ${partnerName}`,
+      'Order code': code,
+      Partner: partnerName ?? undefined,
+      'Order details': itemList,
+      'Estimated total': `KSh ${cartTotal.toLocaleString('en-KE')}`,
+      Received: new Date().toLocaleString('en-KE'),
+    }).catch((e) => console.warn('Wholesale email not sent:', e.message));
     clearCart();
     onClose();
   };

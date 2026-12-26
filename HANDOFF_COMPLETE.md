@@ -20,7 +20,8 @@ React 19, Vite 8, TypeScript, Framer Motion, Zustand, React Router, Lucide icons
 - **Process:** deep espresso band, five numbered steps, scroll progress line, hover flips a card to mango.
 - **Team:** compact founders strip linking to the story.
 - **Connect:** green WhatsApp block plus Instagram, TikTok and email cards.
-- **Footer:** espresso band, working newsletter form, link grid, watermark.
+- **Ask us:** topic chips and message form, emailed to the inbox.
+- **Footer:** espresso band, newsletter form, link grid, watermark.
 
 ### Pages
 - **Flavour detail:** arch image, tasting notes (no health claims), size selector, buying box, founder note, sticky buy bar on phones.
@@ -28,15 +29,16 @@ React 19, Vite 8, TypeScript, Framer Motion, Zustand, React Router, Lucide icons
 - **About:** manifesto and full team.
 - **Partnership:** what stocking involves, three steps, short application form.
 - **Wholesale portal:** partner sign-in, bulk catalogue, order builder, history.
-- **Checkout:** Bag, Details, Pay, Done; M-Pesa, Airtel Money, WhatsApp. Order tracking page.
+- **Checkout:** Bag, Details, Send, Done; emailed order or WhatsApp. M-Pesa is off until configured. Order tracking needs Vercel KV.
 - **404 and legal pages.**
 
 ### Cart
-A slide-out drawer (bottom sheet on phones) that lists items with quantity controls, a free-delivery progress bar, Checkout, and an "Order on WhatsApp instead" shortcut. Payment happens on `/checkout` only.
+A slide-out drawer (bottom sheet on phones) that lists items with quantity controls, a free-delivery progress bar, Checkout, and an "Order on WhatsApp instead" shortcut. Orders are sent from `/checkout` only.
 
 ### Backend (`/api`)
 - `orders/create`, `orders/[id]`: order records and tracking.
-- `mpesa/*`, `airtel-money/*`: payment push, status and webhook (Airtel is a mock).
+- `mail`: hands the Web3Forms key to the site.
+- `mpesa/*`, `airtel-money/*`: payment push, status and webhook (M-Pesa is off; Airtel is a mock and not offered).
 - `subscribe`: newsletter addresses stored in KV.
 
 ### Brand kit
@@ -68,4 +70,6 @@ A slide-out drawer (bottom sheet on phones) that lists items with quantity contr
 
 ## Deployment
 
-Pushing to `main` on GitHub deploys to Vercel when the project is connected. Environment variables are listed in `.env.example` (M-Pesa, Airtel, KV). The site needs the KV variables in production for orders and newsletter signups to persist.
+Pushing to `main` deploys to the Vercel projects `t-kombucha-2` and `te-kombucha-2`. The older `te-kombucha` project (te-kombucha.vercel.app) is connected to a different repository and does not receive these changes.
+
+Orders and messages need `WEB3FORMS_KEY` in the Vercel project, then a redeploy. See the README.

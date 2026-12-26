@@ -52,15 +52,36 @@ Needs Edge or Chrome installed (set `BROWSER_PATH` otherwise) and internet the f
 Link previews go to `public/og/`, social files to `brand/export/`.
 To change a headline, edit the `FLAVORS` object at the bottom of `brand/template.html`.
 
+## Orders and messages by email
+
+Every order, "Ask us" message, stockist application, wholesale request and email signup is sent to one inbox through [Web3Forms](https://web3forms.com). The browser sends it directly; `/api/mail` hands the page the access key so the key is not in the repository.
+
+To switch it on:
+
+1. The inbox owner creates a free access key at web3forms.com (250 emails a month).
+2. Add it in Vercel as `WEB3FORMS_KEY` (production), then redeploy.
+
+```bash
+npx vercel@latest env add WEB3FORMS_KEY production
+```
+
+```bash
+npx vercel@latest deploy --prod
+```
+
+Until the key is set, forms say they could not send and offer WhatsApp.
+
 ## Checkout
 
-Bag → Details → Pay → Done. Details come first so the M-Pesa or Airtel prompt goes to the number the customer just typed.
-The cart drawer only reviews the bag; payment happens on `/checkout`.
+Bag, Details, Send, Done. No payment is taken on the site: the order is emailed and the team arranges payment. Visitors can also send the order on WhatsApp (it is emailed too). A failed email keeps the bag and offers WhatsApp.
 
-## Newsletter
+Delivery is KSh 300, free over KSh 3,000; pickup is free.
 
-The footer form posts to `/api/subscribe`, which stores addresses in Vercel KV (in memory locally).
-Export them from the KV dashboard (`subscribers` key).
+M-Pesa Express is off. Turn it on with `VITE_ENABLE_MPESA=true` only after Daraja credentials and Vercel KV are configured. Airtel Money is not offered (the API is a simulation).
+
+## Database (optional)
+
+With Vercel KV connected, orders are also saved and customers get a tracking link. Without it, the email is the only record.
 
 ## Optional environment
 

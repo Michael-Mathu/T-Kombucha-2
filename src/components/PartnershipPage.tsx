@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { usePageTitle } from '../utils/usePageTitle';
 import { useApplicationStore } from '../store/useApplicationStore';
 import WholesaleLoginModal from './WholesaleLoginModal';
+import { whatsappLink } from '../utils/sendMail';
 import './PartnershipPage.css';
 
 
@@ -17,7 +18,7 @@ import './PartnershipPage.css';
 export default function PartnershipPage() {
   usePageTitle('Stock the Ritual');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const { data, updateField, submitApplication, isSubmitting, isSubmitted } = useApplicationStore();
+  const { data, updateField, submitApplication, isSubmitting, isSubmitted, error } = useApplicationStore();
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +107,7 @@ export default function PartnershipPage() {
                     <p>A few details and we'll be in touch. We can talk volumes and pricing once we speak.</p>
                   </div>
 
-                  <form onSubmit={handleFormSubmit} className="stockist-form">
+                  <form method="post" onSubmit={handleFormSubmit} className="stockist-form">
                     <div className="form-row">
                       <div className="input-group">
                         <label htmlFor="sf-name">Your name</label>
@@ -183,6 +184,14 @@ export default function PartnershipPage() {
                         />
                       </div>
                     </div>
+
+                    {error && (
+                      <p className="form-send-error" role="alert">
+                        That did not send. Try again, or{' '}
+                        <a href={whatsappLink(`Stockist application: ${data.businessName}, ${data.name}, ${data.phone}`)} target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.
+                      </p>
+                    )}
+                    <p className="form-privacy">Your details are emailed to us through Web3Forms and only used to reply to you.</p>
 
                     <button type="submit" className="btn-accent form-submit" disabled={isSubmitting}>
                       {isSubmitting ? <Loader2 className="spin" size={20} /> : (

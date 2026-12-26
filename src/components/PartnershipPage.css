@@ -221,3 +221,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.form-send-error { color: var(--flavor-hibiscus); font-weight: 600; }
+.form-send-error a { color: inherit; }
+.form-privacy { font-size: 0.8125rem; color: var(--color-text-muted); }

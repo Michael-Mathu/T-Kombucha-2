@@ -116,13 +116,17 @@ When a `cutout` (transparent WebP) is set, the hero, cards and flavour page show
 
 ### 6. Checkout and orders
 
-Bag, Details, Pay, Done. `CheckoutPage` validates details first, then offers M-Pesa, Airtel Money or WhatsApp. M-Pesa and Airtel receive the details phone number as `defaultPhone`. WhatsApp opens a prefilled chat and records a pending order.
+Bag, Details, Send, Done. `CheckoutPage` creates an order code (`TK-XXXXX`), emails the order with `sendMail()` and only then shows success. A copy is posted to `/api/orders/create`; the tracking link appears only when the server reports `persisted: true` (Vercel KV connected). The tracking page never shows placeholder data.
 
-`POST /api/orders/create` saves the order (status `pending`); `GET /api/orders/[id]` serves tracking. Tracking steps: Order placed, Confirmed, Packed cold, Out for delivery, Delivered. The old `bottled` status is an alias for Packed cold.
+The total includes delivery: KSh 300, free over KSh 3,000, nothing for pickup.
 
-### 7. Newsletter
+M-Pesa Express is behind `VITE_ENABLE_MPESA`. Airtel Money is not offered because `api/airtel-money` is a simulation.
 
-`POST /api/subscribe` validates the address and stores it in KV under `subscriber:<email>` and appends it to the `subscribers` list. KV falls back to memory locally.
+### 7. Email
+
+`src/utils/sendMail.ts` posts to Web3Forms from the browser. `api/mail.ts` returns `WEB3FORMS_KEY` to same-origin requests only. `vercel.json` allows `https://api.web3forms.com` in `connect-src`. Senders: checkout, `AskUs`, the stockist form, the wholesale order builder and the footer signup. Public forms carry a hidden honeypot field.
+
+`/api/subscribe` keeps a second copy of signups when KV is connected.
 
 ### 8. Bubble canvas
 
